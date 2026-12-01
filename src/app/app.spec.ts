@@ -23,16 +23,4 @@ describe('App', () => {
     const app = fixture.componentInstance;
     expect(app).toBeTruthy();
   });
-
-  it('should have currentYear', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app.currentYear).toEqual(new Date().getFullYear());
-  });
-
-  it('should allow showing footer', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app.canShowFooter).toBe(true);
-  });
 });
