@@ -17,7 +17,12 @@ import {
 } from 'keycloak-angular';
 import { HttpInterceptorFn, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { environment } from '../environments/environment';
-import { SecuredHomeTestComponent } from './component/secured-home-test.component/secured-home-test.component';
+import { MainComponent } from './component/main/main.component';
+import { NgOptimizedImage } from '@angular/common';
+import { MonthPipe } from './pipe/month.pipe';
+import { SignedPercentPipe } from './pipe/signed.percent.pipe';
+import { TimeAgoPipe } from './pipe/time.ago.pipe';
+import { FormsModule } from '@angular/forms';
 
 const escapedApiUrl = environment.apiUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -35,8 +40,8 @@ export const httpTargetInterceptor: HttpInterceptorFn = (req, next) => {
 };
 
 @NgModule({
-    declarations: [App, HomeComponent, SecuredHomeTestComponent],
-    imports: [BrowserModule, AppRoutingModule, MatDrawerContainer, MatDrawer],
+    declarations: [App, HomeComponent, MainComponent, MonthPipe, SignedPercentPipe, TimeAgoPipe],
+    imports: [BrowserModule, AppRoutingModule, MatDrawerContainer, MatDrawer, NgOptimizedImage, FormsModule],
     providers: [
         provideBrowserGlobalErrorListeners(),
         provideKeycloak({

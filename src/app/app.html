@@ -1,13 +1,23 @@
-<mat-drawer-container class="container" autosize>
-    <mat-drawer #mainMenu class="sidenav" disableClose="false">
-<!--        <app-main-menu [matMenu]="mainMenu"></app-main-menu>-->
-    </mat-drawer>
+<div class="content">
+    <router-outlet></router-outlet>
 
-<!--    <app-header *ngIf="showMainLayout()"></app-header>-->
-    <div class="content" [class.simple]="!showMainLayout">
-        <router-outlet></router-outlet>
-    </div>
-    <footer *ngIf="canShowFooter">
-        <span>© 2025 - {{ currentYear }} DoPoluchki. Все права зарегистрированы. 18+</span>
-    </footer>
-</mat-drawer-container>
+    <!-- Нижняя навигация -->
+    <nav class="bottom-nav">
+        <a class="bottom-nav__item" [routerLink]="['/main']" routerLinkActive="bottom-nav__item--active">
+            <img ngSrc="/assets/icons/nav-home.svg" alt="home" height="22" width="22"/>
+            <span>Главная</span>
+        </a>
+        <a class="bottom-nav__item" [routerLink]="['/marketplaces']" routerLinkActive="bottom-nav__item--active">
+            <img ngSrc="/assets/icons/nav-search.svg" alt="Markets" height="22" width="22"/>
+            <span>Маркеты</span>
+        </a>
+        <a class="bottom-nav__item" [routerLink]="['/cart']" routerLinkActive="bottom-nav__item--active">
+            <img ngSrc="/assets/icons/nav-shopping-cart.svg" alt="Shopping cart" height="22" width="22"/>
+            <span>Корзина</span>
+        </a>
+        <a class="bottom-nav__item" [routerLink]="['/profile']" routerLinkActive="bottom-nav__item--active">
+            <img ngSrc="/assets/icons/nav-profile.svg" alt="Profile" height="22" width="22"/>
+            <span>Профиль</span>
+        </a>
+    </nav>
+</div>

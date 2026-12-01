@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from "./component/home.component/home.component";
-import { SecuredHomeTestComponent } from "./component/secured-home-test.component/secured-home-test.component";
 import { UserGuard } from "./security/user.guard";
+import { MainComponent } from './component/main/main.component';
 
 
 const routes: Routes = [
@@ -11,8 +11,8 @@ const routes: Routes = [
         component: HomeComponent
     },
     {
-        path: 'test-secured',
-        component: SecuredHomeTestComponent,
+        path: 'main',
+        component: MainComponent,
         canActivate: [UserGuard]
     }
 ];

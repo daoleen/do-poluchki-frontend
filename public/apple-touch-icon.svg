@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180">
+    <!-- Фон (скруглённый квадрат — iOS сам до скруглит, но оставим для превью) -->
+    <rect width="180" height="180" rx="40" fill="#FF7A3D"/>
+
+    <!-- Тележка -->
+    <path d="M30 55h20l15 70h65l10-40H55"
+          fill="none"
+          stroke="#fff"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+    <!-- Колёса -->
+    <circle cx="70" cy="145" r="8" fill="#fff"/>
+    <circle cx="120" cy="145" r="8" fill="#fff"/>
+
+    <!-- Ценник -->
+    <path d="M95 65l20-20 25 25-20 20z" fill="#FFD23F"/>
+    <circle cx="115" cy="55" r="4" fill="#E85A1F"/>
+
+    <!-- Символ % -->
+    <text x="115" y="97"
+          font-family="Arial, Helvetica, sans-serif"
+          font-size="30"
+          font-weight="900"
+          fill="#2D2A32"
+          text-anchor="middle">%</text>
+</svg>

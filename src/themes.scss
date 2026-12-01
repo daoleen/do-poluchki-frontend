@@ -11,38 +11,38 @@
 @use 'styles/variables' as *;
 
 
-$my-palette: (
-        primary: $primary,
-        warn: $warn,
+$do-poluchki-palette: (
+        primary: $accent-strong,
+        warn: $accent-strong,
         accent: $accent,
-        50: red,
-        100: red,
-        200: red,
-        300: red,
-        400: red,
-        500: red,
-        600: red,
-        700: red,
-        800: red,
-        900: red,
+        50: #FFF3EA,
+        100: #FFE0CC,
+        200: #FFC998,
+        300: #FFB473,
+        400: #FF9550,
+        500: #FF7A3D,
+        600: #E85A1F,
+        700: #CF642B,
+        800: #63371D,
+        900: #32271F,
         contrast: (
-                50: #ffbbbb,
-                100: #ffbbbb,
-                200: #ffbbbb,
-                300: #ffbbbb,
-                400: #ffbbbb,
-                500: #ffbbbb,
-                600: #ffbbbb,
-                700: #ffbbbb,
-                800: #ffbbbb,
-                900: #ffbbbb
+                50: rgba(0, 0, 0, 0.87),
+                100: rgba(0, 0, 0, 0.87),
+                200: rgba(0, 0, 0, 0.87),
+                300: rgba(0, 0, 0, 0.87),
+                400: $main-dark,
+                500: $card-white,
+                600: $card-white,
+                700: $card-white,
+                800: $card-white,
+                900: $card-white
         )
 );
 
 
-$my-primary: mat.define-palette($my-palette, primary);
-$my-accent: mat.define-palette($my-palette, accent);
-$my-warn: mat.define-palette($my-palette, warn);
+$my-primary: mat.define-palette($do-poluchki-palette, primary);
+$my-accent: mat.define-palette($do-poluchki-palette, accent);
+$my-warn: mat.define-palette($do-poluchki-palette, warn);
 
 $my-theme: mat.define-light-theme((
         color: (
