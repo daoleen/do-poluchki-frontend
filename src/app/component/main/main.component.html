@@ -1,0 +1,103 @@
+<div class="main-page">
+
+    <!-- Приветствие -->
+    <section class="greeting">
+        <div *ngIf="user" class="greeting__avatar">
+            <img *ngIf="user.avatar" [src]="user.avatar" alt="Аватар" class="rounded-full w-10 h-10" />
+        </div>
+        <div class="greeting__text">
+            <h3 class="greeting__title">Привет, {{ user?.name }}!</h3>
+            <span class="greeting__subtitle">До получки — с выгодой</span>
+        </div>
+        <button class="greeting__notifications" type="button" aria-label="Уведомления · 2 новых">
+            <img src="/assets/icons/notifications.svg" alt="New notifications" />
+            <span class="greeting__notifications-dot"></span>
+        </button>
+    </section>
+
+    <!-- Обзор экономии -->
+    <section *ngIf="savingsSummary" class="savings">
+        <div class="savings__header">
+            <span class="savings__label">Вы сэкономили в {{ savingsSummary.month | month:'prepositional' }}</span>
+            <select class="savings__month" [(ngModel)]="savingsSummary.month" (ngModelChange)="onMonthChanged($event)">
+                <option *ngFor="let month of months" [value]="month">{{ month | month: 'nominative' }}</option>
+            </select>
+        </div>
+        <div class="savings__amount">
+            <span class="savings__value">{{ savingsSummary.savings | number: '1.2-2' }}</span>
+            <span class="savings__currency">{{ savingsSummary.currency }}</span>
+        </div>
+        <div class="savings__dynamics">
+            <span>↗&nbsp;&nbsp;{{ savingsSummary.dynamics | signedPercent }} за месяц</span>
+        </div>
+        <p class="savings__note">Кошелёк говорит спасибо!</p>
+        <div class="savings__breakdown">
+            <div class="savings__store" *ngFor="let store of savingsSummary.storeSavings">
+                <span class="savings__store-name">{{ store.shop }}</span>
+                <span class="savings__store-amount">{{ store.amount | number: '1.2-2' }}</span>
+                <div class="savings__track">
+                    <div class="savings__progress" [style.width.%]="store.percent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Быстрые действия -->
+    <section class="quick-actions">
+        <a *ngIf="shoppingCartInfo" class="quick-actions__card quick-actions__card--cart" [routerLink]="['/']">
+            <div class="quick-actions__icon">
+                <img ngSrc="/assets/icons/shopping-cart.svg" alt="Shopping cart" height="19" width="19"/>
+            </div>
+            <img class="quick-actions__open" ngSrc="/assets/icons/arrow-right.svg" alt="Open shopping card" height="18" width="18"/>
+            <span class="quick-actions__title">Моя корзина</span>
+            <span class="quick-actions__subtitle">{{ shoppingCartInfo.count }} товаров · {{ shoppingCartInfo.amount }} {{ shoppingCartInfo.currency }}</span>
+        </a>
+        <a class="quick-actions__card quick-actions__card--search" [routerLink]="['/']">
+            <div class="quick-actions__icon">
+                <img ngSrc="/assets/icons/search.svg" alt="Search" height="19" width="19"/>
+            </div>
+            <img class="quick-actions__open" ngSrc="/assets/icons/arrow-right.svg" alt="Open find screen" height="18" width="18"/>
+            <span class="quick-actions__title">Найти дешевле</span>
+            <span class="quick-actions__subtitle">Сравним цены за вас</span>
+        </a>
+    </section>
+
+    <!-- Изменения цен -->
+    <section *ngIf="pricesDropSummary" class="price-drops">
+        <div class="price-drops__header">
+            <h3 class="price-drops__title">Цены стали ниже</h3>
+            <a class="price-drops__all" [routerLink]="['/']">Все</a>
+        </div>
+        <span class="price-drops__updated">В избранном · обновлено {{ pricesDropSummary.lastUpdateDate | timeAgo }}</span>
+
+        <div class="price-drops__card" *ngFor="let item of pricesDropSummary.items">
+            <img class="price-drops__photo" [src]="item.image" [alt]="'Фото · ' + item.name" />
+            <div class="price-drops__info">
+                <span class="price-drops__name">{{ item.name }}</span>
+                <span class="price-drops__meta">{{ item.description }} · {{ item.marketplace }}</span>
+                <div class="price-drops__prices">
+                    <span class="price-drops__price">{{ item.price | number: '1.2-2' }}</span>
+                    <span class="price-drops__currency">{{ item.currency }}</span>
+                    <span class="price-drops__old-price">{{ item.oldPrice | number: '1.2-2' }}</span>
+                    <span class="price-drops__discount">
+                        <img ngSrc="/assets/icons/arrow-stroke-down.svg" alt="Price change direction" height="10" width="10"/>
+                        <span>−{{ item.discountPercent }}%</span>
+                    </span>
+                </div>
+                <div *ngIf="item.goalPriceReached" class="price-drops__note">
+                    <img ngSrc="/assets/icons/note-check.svg" alt="Note check" height="13" width="13"/>
+                    <span>Целевая цена достигнута</span>
+                </div>
+                <div *ngIf="!item.goalPriceReached" class="price-drops__note">
+                    <img ngSrc="/assets/icons/note-check.svg" alt="Note check" height="13" width="13"/>
+                    <span>Минус 8,30 BYN — уже приятно</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="price-drops__tracking">
+            <img ngSrc="/assets/icons/check-circle.svg" alt="Check circle" height="18" width="18"/>
+            <span>Следим за {{ pricesDropSummary.trackedItemsCount }} товарами. Выгодное не упустим!</span>
+        </div>
+    </section>
+</div>

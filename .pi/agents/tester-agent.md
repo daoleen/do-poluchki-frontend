@@ -1,7 +1,7 @@
 ---
 name: tester-agent
 description: Специализированный субагент-тестировщик. Создает unit- и E2E-тесты в соответствии с требованиями ТЗ, запускает их и проверяет результаты.
-model: google/gemini-3.5-flash-lite
+model: codestral-2508
 tools: read, edit, write, bash, grep, find, ls
 ---
 

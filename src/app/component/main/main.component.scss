@@ -1,0 +1,519 @@
+@use "../../../styles/variables" as *;
+
+
+.main-page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+  background: $bg-warm;
+  color: $main-dark;
+}
+
+.greeting {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 76px;
+  padding: 12px 20px 16px;
+  box-sizing: border-box;
+}
+
+.greeting__avatar {
+  width: 65px;
+  height: 65px;
+  border-radius: 30px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.greeting__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.greeting__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.greeting__title {
+  font-family: $font-main;
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 26px;
+  color: $main-dark;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.greeting__subtitle {
+  font-family: $font-main;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 15px;
+  color: $text-muted;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.greeting__notifications {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 22px;
+  background: $card-white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.greeting__notifications svg {
+  width: 22px;
+  height: 22px;
+}
+
+.greeting__notifications-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $accent-strong;
+}
+
+.savings {
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 40px);
+  margin: 8px 20px 0;
+  padding: 18px 20px 20px;
+  box-sizing: border-box;
+  background: $banner-orange;
+  border-radius: 28px;
+}
+
+.savings__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.savings__label {
+  font-family: $font-main;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 18px;
+  color: $brown-dark;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.savings__month {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 12px;
+  background: $banner-orange-light;
+  border: 1px solid #f1b47d;
+  border-radius: 12px;
+  font-family: "Manrope", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 14px;
+  color: #63371D;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.savings__month svg {
+  width: 12px;
+  height: 12px;
+}
+
+.savings__amount {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.savings__value {
+  font-family: $font-main;
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 50px;
+  color: $main-dark;
+}
+
+.savings__currency {
+  font-family: $font-main;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 20px;
+  color: $brown-dark;
+}
+
+.savings__dynamics {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 5px 11px;
+  background: $banner-chip;
+  border-radius: 12px;
+  font-family: $font-main;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 15px;
+  color: $brown-dark;
+}
+
+.savings__note {
+  margin: 12px 0 0;
+  font-family: $font-main;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 17px;
+  color: $brown-dark;
+}
+
+.savings__breakdown {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.savings__store {
+  display: flex;
+  flex-direction: column;
+  width: calc((100% - 20px) / 3);
+  min-width: 0;
+}
+
+.savings__store-name {
+  font-family: $font-main;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 15px;
+  color: $brown-dark;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.savings__store-amount {
+  margin-top: 4px;
+  font-family: $font-main;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 20px;
+  color: $main-dark;
+}
+
+.savings__track {
+  margin-top: 6px;
+  height: 4px;
+  border-radius: 2px;
+  background: $banner-track;
+  overflow: hidden;
+}
+
+.savings__progress {
+  height: 100%;
+  border-radius: 2px;
+  background: $green-track;
+}
+
+.quick-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: calc(100% - 40px);
+  margin: 16px 20px 0;
+}
+
+.quick-actions__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: calc((100% - 12px) / 2);
+  height: 98px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border-radius: 22px;
+  background: $card-white;
+  outline: 1px solid $card-border;
+  outline-offset: -1px;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.quick-actions__card--cart .quick-actions__icon {
+  background: #FFF0DF;
+}
+
+.quick-actions__card--search {
+  background: $olive-bg;
+  outline: none;
+}
+
+.quick-actions__card--search .quick-actions__icon {
+  background: $olive-icon;
+}
+
+.quick-actions__icon {
+  width: 31px;
+  height: 31px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.quick-actions__icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.quick-actions__open {
+  position: absolute;
+  top: 17px;
+  right: 16px;
+  width: 18px;
+  height: 18px;
+}
+
+.quick-actions__title {
+  margin-top: 6px;
+  font-family: $font-main;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 19px;
+  color: $main-dark;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quick-actions__subtitle {
+  margin-top: 5px;
+  font-family: $font-main;
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 13px;
+  color: $text-muted;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.quick-actions__card--search .quick-actions__subtitle {
+  color: $olive-text;
+}
+
+.price-drops {
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 40px);
+  margin: 24px 20px 0;
+}
+
+.price-drops__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price-drops__title {
+  font-family: $font-main;
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 26px;
+  color: $main-dark;
+  margin: 0;
+}
+
+.price-drops__all {
+  font-family: $font-main;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 17px;
+  color: $accent-soft;
+  text-decoration: none;
+}
+
+.price-drops__updated {
+  margin-top: 9px;
+  font-family: $font-main;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 15px;
+  color: $text-muted;
+}
+
+.price-drops__card {
+  display: flex;
+  margin-top: 23px;
+  padding: 12px 10px;
+  box-sizing: border-box;
+  background: $card-white;
+  border-radius: 21px;
+  outline: 1px solid $card-border;
+  outline-offset: -1px;
+  overflow: hidden;
+}
+
+.price-drops__photo {
+  width: 76px;
+  height: 80px;
+  border-radius: 15px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.price-drops__info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  margin-left: 12px;
+}
+
+.price-drops__name {
+  font-family: $font-main;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  color: $main-dark;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.price-drops__meta {
+  margin-top: 5px;
+  font-family: $font-main;
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 13px;
+  color: $text-muted;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.price-drops__prices {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.price-drops__price {
+  font-family: $font-main;
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 25px;
+  color: $main-dark;
+}
+
+.price-drops__currency {
+  margin-left: 5px;
+  font-family: $font-main;
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 13px;
+  color: $main-dark;
+}
+
+.price-drops__old-price {
+  margin-left: 14px;
+  font-family: $font-main;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 14px;
+  color: $text-faded;
+  text-decoration: line-through;
+}
+
+.price-drops__discount {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 5px 8px;
+  background: $green-bg;
+  border-radius: 12px;
+  font-family: $font-main;
+  font-weight: 800;
+  font-size: 10px;
+  line-height: 15px;
+  color: $green-dark;
+  flex-shrink: 0;
+}
+
+.price-drops__discount svg {
+  width: 10px;
+  height: 10px;
+}
+
+.price-drops__note {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-family: $font-main;
+  font-weight: 600;
+  font-size: 9px;
+  line-height: 12px;
+  color: $green-dark;
+}
+
+.price-drops__note span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.price-drops__note svg {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+}
+
+.price-drops__tracking {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+.price-drops__tracking svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.price-drops__tracking span {
+  font-family: $font-main;
+  font-weight: 500;
+  font-size: 10px;
+  line-height: 13px;
+  color: $text-muted;
+}

@@ -3,74 +3,78 @@
 
 html, body {
   height: 100%;
-  background-color: $white;
+  background-color: #fffdfd;
 }
 
 
 body {
-  @extend .body;
+  font-family: $font-main;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 18px;
   margin: 0;
-  color: $main;
+  color: $main-dark;
   height: 100%;
 }
 
 h1 {
-  font-family: 'Andika', serif;
+  font-family: $font-main;
   font-style: normal;
-  font-weight: 400;
-  font-size: 48px;
-  line-height: 72px;
-  color: $main;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 40px;
+  color: $main-dark;
   margin: 0;
 }
 
 h2 {
-  font-family: 'Andika', serif;
+  font-family: $font-main;
   font-style: normal;
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 45px;
-  color: $main;
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 30px;
+  color: $main-dark;
   margin: 0;
 }
 
 h3 {
-  font-family: 'Andika', serif;
+  font-family: $font-main;
   font-style: normal;
-  font-weight: 400;
-  font-size: 24px;
-  line-height: 36px;
-  color: $main;
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 26px;
+  color: $main-dark;
   margin: 0;
 }
 
 h4 {
-  font-family: 'Andika', serif;
+  font-family: $font-main;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 700;
   font-size: 17px;
   line-height: 25px;
-  color: $main;
+  color: $main-dark;
   margin: 0;
 }
 
 h5 {
-  font-family: 'Andika', serif;
+  font-family: $font-main;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 600;
   font-size: 12px;
   line-height: 18px;
-  color: $main;
+  color: $main-dark;
   margin: 0;
 }
 
 h6 {
-  font-family: 'Andika', serif;
+  font-family: $font-main;
   font-style: normal;
-  font-weight: 400;
+  font-weight: 600;
   font-size: 10px;
   line-height: 15px;
-  color: $main;
+  color: $main-dark;
   margin: 0;
 }
 
@@ -79,7 +83,7 @@ p {
 }
 
 button.mdc-button, a.mdc-button {
-  font-family: 'Montserrat', serif;
+  font-family: $font-main;
   font-style: normal;
   font-weight: 500;
   font-size: 12px;
@@ -97,7 +101,7 @@ mat-form-field {
 
 mat-paginator {
   & .mat-mdc-text-field-wrapper {
-    border-bottom: 1px solid $main;
+    border-bottom: 1px solid $main-dark;
   }
   & .mdc-notched-outline__leading {
     border: none;
@@ -150,15 +154,15 @@ app-not-found {
   align-items: center;
 
   .btn-filter {
-    color: $outline !important;
+    color: $text-muted !important;
   }
 
   .btn-reset-filters {
-    color: $main !important;
+    color: $main-dark !important;
   }
 
   .filter-active {
-    color: $accent !important;
+    color: $accent-strong !important;
   }
 }
 

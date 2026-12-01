@@ -1,7 +1,7 @@
 ---
 name: coder-agent
 description: Специализированный субагент-разработчик. Реализует код по готовому ТЗ, проверяет компиляцию и успешную сборку проекта (build).
-model: google/gemini-3.5-flash
+model: qwen3-coder-30b-a3b-instruct
 tools: read, edit, write, bash, grep, find, ls
 ---
 

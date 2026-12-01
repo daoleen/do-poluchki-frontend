@@ -10,13 +10,25 @@
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
+          "type": "component",
           "style": "scss",
           "standalone": false
         },
         "@schematics/angular:directive": {
+          "type": "directive",
           "standalone": false
         },
+        "@schematics/angular:service": {
+          "type": "service"
+        },
+        "@schematics/angular:guard": {
+          "typeSeparator": "."
+        },
+        "@schematics/angular:interceptor": {
+          "typeSeparator": "."
+        },
         "@schematics/angular:pipe": {
+          "typeSeparator": ".",
           "standalone": false
         }
       },

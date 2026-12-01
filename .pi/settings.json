@@ -1,5 +1,5 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "defaultProvider": "google",
-  "defaultModel": "gemini-3.5-flash-lite"
+  "defaultProvider": "provod",
+  "defaultModel": "glm-5.3-flash"
 }
