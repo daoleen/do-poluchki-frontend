@@ -3,13 +3,13 @@
 ## 1. Функционал приложения
 **DoPoluchki Frontend** — клиентская часть веб-приложения на Angular.
 - **Аутентификация**: Keycloak (`keycloak-angular`, `keycloak-js`).
-- **Ролевая модель**: `ROLE_USER`, `ROLE_ADMIN`, `UserGuard`.
-- **Сервисы**: `UserService`, `HomeService`, `ErrorProcessorService`, `ServiceLocatorService`, `UserPrincipal`.
-- **Маршруты**: `/` (главная / `HomeComponent`), `/main` (`MainComponent`), `/test-secured` (защищенный раздел / `SecuredHomeTestComponent`).
-- **Компоненты интерфейса**: 
-  - `App` (`app.html`, `app.scss`) — корневой компонент со скелетом приложения (Angular Material `mat-drawer-container`, боковая панель `mat-drawer`, область контента и подвал).
-  - `MainComponent` (`main.component.ts/.html/.scss`) — компонент главного экрана и верстки на основе дизайн-макетов.
-  - `HomeComponent`, `SecuredHomeTestComponent`.
+- **Ролевая модель**: `ROLE_USER`, `ROLE_ADMIN`, `UserGuard` (роут `/main` требует входа — при отсутствии роли выполняется `userService.login()`).
+- **Сервисы**: `UserService`, `HomeService`, `ErrorProcessorService`, `ServiceLocatorService`, `MarketService`, `SavingsService`, `ShoppingCartService`, `UserPrincipal`.
+- **Маршруты**: `/` (главная / `HomeComponent`), `/main` (`MainComponent`, защищён `UserGuard`; роут `/test-secured` удалён).
+- **Компоненты интерфейса**:
+  - `App` (`app.html`, `app.scss`) — корневой компонент со скелетом приложения: `<div class="content">` с `router-outlet` и нижняя навигация `.bottom-nav` (Главная `/main`, Маркеты `/marketplaces`, Корзина `/cart`, Профиль `/profile`); футер и mat-drawer-скелет удалены.
+  - `MainComponent` (`main.component.ts/.html/.scss`) — компонент главного экрана и верстки на основе дизайн-макетов (OnPush), использует `MonthPipe`, `SignedPercentPipe`, `TimeAgoPipe` и сервисы `UserService`, `SavingsService`, `ShoppingCartService`, `MarketService`.
+  - `HomeComponent`.
 
 ## 2. Технологический стек
 - **Фреймворк**: Angular 22+ (`@angular/core`, `@angular/router`, `@angular/forms`, `@angular/material`)

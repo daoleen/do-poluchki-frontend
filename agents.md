@@ -7,3 +7,4 @@
 - **[Архитектура и стек](docs/architecture.md)** — стек технологий, структура и команды запуска.
 - **[Рабочий процесс и субагенты](docs/agents-workflow.md)** — описание субагентов (`coder-agent`, `tester-agent`, `docs-agent`).
 - **[Руководство по тестированию](docs/testing.md)** — запуск unit- и E2E-тестов (`Vitest`, `Playwright`).
+- **[Главная страница и верстка (DP-6)](docs/main-page.md)** — документация по структуре главной страницы, компоненту `MainComponent`, палитре цветов и дизайн-токенам (Figma), пайпам (`MonthPipe`, `SignedPercentPipe`, `TimeAgoPipe`).
