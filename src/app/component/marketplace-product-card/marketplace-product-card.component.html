@@ -1,0 +1,30 @@
+<!-- Свёрнутые карточки товаров -->
+<section *ngIf="!product.expanded" class="marketplaces__products">
+    <article class="marketplaces__product-card" (click)="onClick()">
+        <img class="marketplaces__product-photo" [src]="product.photo" [alt]="product.name">
+        <div class="marketplaces__product-body">
+                            <span class="marketplaces__market-tag"
+                                  [class.marketplaces__market-tag--ozon]="product.marketplaceType === MarketplaceType.OZON"
+                                  [class.marketplaces__market-tag--wb]="product.marketplaceType === MarketplaceType.WILDBERRIES"
+                                  [class.marketplaces__market-tag--vek]="product.marketplaceType === MarketplaceType.VEK21"
+                            >
+                                {{ product.marketplaceType }}
+                            </span>
+
+            <div class="marketplaces__product-title">{{ product.name }}</div>
+            <div class="marketplaces__product-target">
+                <ng-container *ngIf="product.targetPriceReached"><span class="material-icons">done</span> Цель достигнута!</ng-container>
+                <ng-container *ngIf="product.targetPrice && !product.targetPriceReached">Цель: {{ product.targetPrice }} {{ product.currency }}</ng-container>
+            </div>
+            <div class="marketplaces__product-prices">
+                <span class="marketplaces__product-price">{{ product.price }}</span>
+                <span class="marketplaces__product-currency">{{ product.currency }}</span>
+                <span class="marketplaces__product-old-price">{{ product.oldPrice }}</span>
+                <span class="marketplaces__discount">{{ product.discountPercent }}%</span>
+            </div>
+        </div>
+        <img class="marketplaces__product-chart"
+             [src]="product.targetPriceReached ? '/assets/icons/chart-mini-green.svg' : '/assets/icons/chart-mini-orange.svg'"
+             alt="Динамика цены">
+    </article>
+</section>

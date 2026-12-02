@@ -5,10 +5,11 @@
 - **Аутентификация**: Keycloak (`keycloak-angular`, `keycloak-js`).
 - **Ролевая модель**: `ROLE_USER`, `ROLE_ADMIN`, `UserGuard` (роут `/main` требует входа — при отсутствии роли выполняется `userService.login()`).
 - **Сервисы**: `UserService`, `HomeService`, `ErrorProcessorService`, `ServiceLocatorService`, `MarketService`, `SavingsService`, `ShoppingCartService`, `UserPrincipal`.
-- **Маршруты**: `/` (главная / `HomeComponent`), `/main` (`MainComponent`, защищён `UserGuard`; роут `/test-secured` удалён).
+- **Маршруты**: `/` (главная / `HomeComponent`), `/main` (`MainComponent`, защищён `UserGuard`), `/marketplaces` (`MarketplacesComponent`, защищён `UserGuard`).
 - **Компоненты интерфейса**:
   - `App` (`app.html`, `app.scss`) — корневой компонент со скелетом приложения: `<div class="content">` с `router-outlet` и нижняя навигация `.bottom-nav` (Главная `/main`, Маркеты `/marketplaces`, Корзина `/cart`, Профиль `/profile`); футер и mat-drawer-скелет удалены.
   - `MainComponent` (`main.component.ts/.html/.scss`) — компонент главного экрана и верстки на основе дизайн-макетов (OnPush), использует `MonthPipe`, `SignedPercentPipe`, `TimeAgoPipe` и сервисы `UserService`, `SavingsService`, `ShoppingCartService`, `MarketService`.
+  - `MarketplacesComponent` (`marketplaces.component.ts/.html/.scss`) — компонент экрана «Маркеты» и верстки по дизайн-макетам (OnPush), включает демо-свитчер на 6 состояний (`none/ozon/wb/vek/ozon-wb/all`, сигналы + computed), мок-данные (10 товаров, 3 маркетплейса), статические SVG-иконки в `public/assets/`. Подробнее см. [docs/marketplaces-page.md](marketplaces-page.md).
   - `HomeComponent`.
 
 ## 2. Технологический стек

@@ -1,0 +1,572 @@
+@use "../../../styles/variables" as *;
+
+.marketplaces {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: 16px;
+    box-sizing: border-box;
+    background: $bg-warm;
+    color: $main-dark;
+    font-family: $font-main;
+}
+
+/* Демо-переключатель состояний */
+
+.marketplaces__demo {
+    margin: 12px 16px 0;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #fff0db, #ffe8d1);
+    border: 1.5px dashed $accent;
+    border-radius: 14px;
+}
+
+.marketplaces__demo-title {
+    margin-bottom: 6px;
+    font-weight: 700;
+    font-size: 11px;
+    line-height: 14px;
+    color: $accent-strong;
+}
+
+.marketplaces__demo-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+}
+
+.marketplaces__demo-btn {
+    padding: 7px 4px;
+    background: $card-white;
+    border: 1.5px solid $card-border;
+    border-radius: 10px;
+    font-family: $font-main;
+    font-weight: 600;
+    font-size: 10px;
+    line-height: 1.2;
+    color: $main-dark;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.marketplaces__demo-btn--active {
+    background: $accent;
+    border-color: $accent;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(255, 122, 61, 0.35);
+}
+
+.marketplaces__demo-btn:active {
+    transform: scale(0.98);
+}
+
+/* Шапка */
+
+.marketplaces__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px 14px;
+}
+
+.marketplaces__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.marketplaces__title {
+    margin: 0;
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 32px;
+    letter-spacing: -0.5px;
+    color: $main-dark;
+}
+
+.marketplaces__subtitle {
+    margin: 0;
+    font-weight: 500;
+    font-size: 11px;
+    line-height: 14px;
+    color: $text-muted;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.marketplaces__add {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 16px;
+    background: $banner-orange;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    img {
+        width: 22px;
+        height: 22px;
+        display: block;
+    }
+}
+
+.marketplaces__add:active {
+    transform: scale(0.98);
+}
+
+/* Empty state */
+
+.marketplaces__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 20px 30px;
+    text-align: center;
+}
+
+.marketplaces__empty-illustration {
+    width: 220px;
+    height: 220px;
+    margin-bottom: 8px;
+    animation: marketplaces-float 3s ease-in-out infinite;
+}
+
+.marketplaces__empty-illustration img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+@keyframes marketplaces-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.marketplaces__empty-title {
+    margin: 0 0 8px;
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: -0.3px;
+    color: $main-dark;
+}
+
+.marketplaces__empty-subtitle {
+    margin: 0 0 14px;
+    padding: 0 8px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 21px;
+    color: $text-muted;
+}
+
+.marketplaces__benefits {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin: 0 0 18px;
+}
+
+.marketplaces__benefit-chip {
+    padding: 5px 10px;
+    background: $card-white;
+    border: 1.5px solid $card-border;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 11px;
+    line-height: 15px;
+    color: $main-dark;
+    cursor: pointer;
+}
+
+.marketplaces__benefit-chip > .material-icons {
+  vertical-align: middle; /* или text-bottom */
+  font-size: 12px;        /* под размер вашего текста */
+  margin-bottom: 3px;
+}
+
+.marketplaces__connect-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.marketplaces__connect-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 12px 14px;
+    box-sizing: border-box;
+    background: $card-white;
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(255, 122, 61, 0.12);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.15s;
+    overflow: hidden;
+}
+
+.marketplaces__connect-btn:active {
+    transform: scale(0.98);
+}
+
+.marketplaces__connect-btn--ozon {
+    border-left: 5px solid #005bff;
+}
+
+.marketplaces__connect-btn--wb {
+    border-left: 5px solid #cb11ab;
+}
+
+.marketplaces__connect-btn--vek {
+    border-left: 5px solid #00a651;
+}
+
+.marketplaces__connect-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.marketplaces__connect-btn--ozon .marketplaces__connect-logo {
+    background: #edf3ff;
+}
+
+.marketplaces__connect-btn--wb .marketplaces__connect-logo {
+    background: #fbeaf6;
+}
+
+.marketplaces__connect-btn--vek .marketplaces__connect-logo {
+    background: #e6f7ed;
+}
+
+.marketplaces__connect-logo img {
+    width: 30px;
+    height: 30px;
+    display: block;
+}
+
+.marketplaces__connect-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.marketplaces__connect-name {
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 19px;
+    color: $main-dark;
+}
+
+.marketplaces__connect-desc {
+    font-weight: 500;
+    font-size: 11px;
+    line-height: 14px;
+    color: $text-muted;
+}
+
+.marketplaces__connect-arrow {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.marketplaces__connect-btn--ozon .marketplaces__connect-arrow {
+    background: #edf3ff;
+}
+
+.marketplaces__connect-btn--wb .marketplaces__connect-arrow {
+    background: #fbeaf6;
+}
+
+.marketplaces__connect-btn--vek .marketplaces__connect-arrow {
+    background: #e6f7ed;
+}
+
+.marketplaces__connect-arrow img {
+    width: 14px;
+    height: 14px;
+}
+
+.marketplaces__empty-footer {
+    margin: 0;
+    padding: 0 10px;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 18px;
+    color: $text-muted;
+}
+
+.marketplaces__empty-lock {
+    width: 14px;
+    height: 14px;
+    vertical-align: -2px;
+    margin-right: 4px;
+}
+
+.marketplaces__highlight {
+    color: $accent-strong;
+    font-weight: 600;
+}
+
+/* Auth-баннеры */
+
+.marketplaces__banners {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 16px 10px;
+}
+
+.marketplaces__banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    background: $card-white;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(255, 122, 61, 0.12);
+}
+
+.marketplaces__banner--connected {
+    border-left: 4px solid #4caf50;
+}
+
+.marketplaces__banner--disconnected {
+    border: 1.5px dashed $card-border;
+    background: linear-gradient(135deg, #ffffff, #fff8ec);
+}
+
+.marketplaces__banner-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.marketplaces__banner-logo--ozon {
+    background: #edf3ff;
+}
+
+.marketplaces__banner-logo--wb {
+    background: #fbeaf6;
+}
+
+.marketplaces__banner-logo--vek {
+    background: #e6f7ed;
+}
+
+.marketplaces__banner-logo img {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+
+.marketplaces__banner-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex: 1;
+    min-width: 0;
+}
+
+.marketplaces__banner-name {
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 17px;
+    color: $main-dark;
+}
+
+.marketplaces__banner-desc {
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 13px;
+    color: $text-muted;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.marketplaces__banner-badge {
+    padding: 3px 7px;
+    border-radius: 7px;
+    background: $green-bg;
+    font-weight: 700;
+    font-size: 9px;
+    line-height: 12px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    color: $green-dark;
+    flex-shrink: 0;
+}
+
+.marketplaces__banner-connect {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 9px;
+    background: $accent;
+    font-family: $font-main;
+    font-weight: 700;
+    font-size: 11px;
+    line-height: 14px;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.marketplaces__banner-connect:active {
+    transform: scale(0.98);
+}
+
+/* Поиск */
+
+.marketplaces__search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 4px 16px 12px;
+    padding: 12px 14px;
+    background: $card-white;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(255, 122, 61, 0.12);
+}
+
+.marketplaces__search-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.marketplaces__search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: $font-main;
+    font-weight: 500;
+    font-size: 14px;
+    color: $main-dark;
+
+    &::placeholder {
+        color: $text-muted;
+    }
+}
+
+/* Таб-фильтры */
+
+.marketplaces__tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.marketplaces__tab {
+    padding: 8px 14px;
+    background: $card-white;
+    border: 1.5px solid $card-border;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 16px;
+    white-space: nowrap;
+    color: $main-dark;
+    cursor: pointer;
+}
+
+.marketplaces__tab--active {
+    background: $main-dark;
+    border-color: $main-dark;
+    color: #ffffff;
+}
+
+.marketplaces__tab--ozon {
+    color: #3663ce;
+}
+
+.marketplaces__tab--wb {
+    color: #a13a99;
+}
+
+.marketplaces__tab--vek {
+    color: #00a651;
+}
+
+.marketplaces__sort {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+
+/* Уведомления о цене */
+
+.marketplaces__notifications {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 24px 8px;
+}
+
+.marketplaces__notifications-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.marketplaces__notifications-title {
+    font-weight: 700;
+    font-size: 11px;
+    line-height: 14px;
+    color: #765b44;
+}
+
+.marketplaces__notifications-subtitle {
+    margin-top: 5px;
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 13px;
+    color: $text-muted;
+}

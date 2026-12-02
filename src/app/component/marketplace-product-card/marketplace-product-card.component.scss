@@ -1,0 +1,309 @@
+@use "../../../styles/variables" as *;
+
+
+/* Бейдж маркетплейса */
+
+.marketplaces__market-tag {
+  display: inline-block;
+  align-self: flex-start;
+  margin-bottom: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 10px;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+
+.marketplaces__market-tag--ozon {
+  background: #edf3ff;
+  color: #3663ce;
+}
+
+.marketplaces__market-tag--wb {
+  background: #fbeaf6;
+  color: #a13a99;
+}
+
+.marketplaces__market-tag--vek {
+  background: #e6f7ed;
+  color: #00a651;
+}
+
+
+
+.marketplaces__products {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 16px 20px;
+  cursor: pointer;
+}
+
+.marketplaces__product-card {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  box-sizing: border-box;
+  background: $card-white;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(255, 122, 61, 0.12);
+}
+
+.marketplaces__product-photo {
+  width: 78px;
+  height: 86px;
+  border-radius: 15px;
+  object-fit: cover;
+  object-position: center;
+  flex-shrink: 0;
+}
+
+.marketplaces__product-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+  padding-right: 60px;
+}
+
+.marketplaces__product-title {
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 17px;
+  color: $main-dark;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.marketplaces__product-target {
+  margin-top: 4px;
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 14px;
+  color: $text-muted;
+}
+
+.marketplaces__product-target > .material-icons {
+  vertical-align: middle; /* или text-bottom */
+  font-size: 16px;        /* под размер вашего текста */
+  margin-bottom: 3px;
+}
+
+
+.marketplaces__product-prices {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.marketplaces__product-price {
+  font-weight: 800;
+  font-size: 18px;
+  line-height: 22px;
+  letter-spacing: -0.3px;
+  color: $main-dark;
+}
+
+.marketplaces__product-currency {
+  font-weight: 700;
+  font-size: 10px;
+  color: $main-dark;
+}
+
+.marketplaces__product-old-price {
+  font-weight: 500;
+  font-size: 12px;
+  color: $text-faded;
+  text-decoration: line-through;
+}
+
+.marketplaces__product-chart {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 60px;
+  height: 28px;
+}
+
+
+
+.marketplaces__discount {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: $green-bg;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 15px;
+  color: $green-dark;
+}
+
+.marketplaces__discount--expanded {
+  margin-left: auto;
+  padding: 5px 10px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.marketplaces__goal-reached {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 14px;
+  color: $green-dark;
+
+  img {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+}
+
+.marketplaces__divider {
+  height: 1px;
+  margin: 16px 0;
+  background: #f2ebe3;
+}
+
+.marketplaces__chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.marketplaces__chart-title {
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 15px;
+  color: $main-dark;
+}
+
+.marketplaces__chart-period {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  background: #f7f4ee;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 10px;
+  line-height: 13px;
+  color: $text-muted;
+
+  img {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+.marketplaces__chart {
+  margin-top: 12px;
+}
+
+.marketplaces__chart img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.marketplaces__chart-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-weight: 500;
+  font-size: 9px;
+  line-height: 12px;
+  color: $text-faded;
+}
+
+.marketplaces__target-price {
+  margin-top: 16px;
+}
+
+.marketplaces__target-label {
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 14px;
+  color: #765b44;
+}
+
+.marketplaces__target-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.marketplaces__target-field {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex: 1;
+  height: 42px;
+  padding: 0 13px;
+  box-sizing: border-box;
+  background: $bg-warm;
+  border: 1px solid #e8d7c4;
+  border-radius: 12px;
+}
+
+.marketplaces__target-value {
+  font-weight: 800;
+  font-size: 16px;
+  color: $main-dark;
+}
+
+.marketplaces__target-currency {
+  font-weight: 700;
+  font-size: 10px;
+  color: $text-muted;
+}
+
+.marketplaces__target-save {
+  width: 118px;
+  height: 42px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 12px;
+  background: $banner-orange;
+  font-family: $font-main;
+  font-weight: 800;
+  font-size: 12px;
+  color: $brown-dark;
+  cursor: pointer;
+}
+
+.marketplaces__target-save:active {
+  transform: scale(0.98);
+}
+
+.marketplaces__open-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 27px;
+  margin-top: 14px;
+  background: #fff0df;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 11px;
+  color: #ad592a;
+
+  img {
+    width: 14px;
+    height: 14px;
+  }
+}
