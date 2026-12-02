@@ -23,6 +23,11 @@ import { MonthPipe } from './pipe/month.pipe';
 import { SignedPercentPipe } from './pipe/signed.percent.pipe';
 import { TimeAgoPipe } from './pipe/time.ago.pipe';
 import { FormsModule } from '@angular/forms';
+import { MarketplacesComponent } from './component/marketplaces/marketplaces.component';
+import { MarketplaceProductExpandedCardComponent } from './component/marketplace-product-expanded-card/marketplace-product-expanded-card.component';
+import { MarketplaceProductCardComponent } from './component/marketplace-product-card/marketplace-product-card.component';
+import { InfiniteScrollDirective } from './directive/infinite.scroll.directive';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 const escapedApiUrl = environment.apiUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -40,8 +45,27 @@ export const httpTargetInterceptor: HttpInterceptorFn = (req, next) => {
 };
 
 @NgModule({
-    declarations: [App, HomeComponent, MainComponent, MonthPipe, SignedPercentPipe, TimeAgoPipe],
-    imports: [BrowserModule, AppRoutingModule, MatDrawerContainer, MatDrawer, NgOptimizedImage, FormsModule],
+    declarations: [
+        App,
+        HomeComponent,
+        MainComponent,
+        MonthPipe,
+        SignedPercentPipe,
+        TimeAgoPipe,
+        MarketplacesComponent,
+        MarketplaceProductExpandedCardComponent,
+        MarketplaceProductCardComponent,
+        InfiniteScrollDirective,
+    ],
+    imports: [
+        BrowserModule,
+        AppRoutingModule,
+        MatDrawerContainer,
+        MatDrawer,
+        NgOptimizedImage,
+        FormsModule,
+        MatProgressSpinner,
+    ],
     providers: [
         provideBrowserGlobalErrorListeners(),
         provideKeycloak({

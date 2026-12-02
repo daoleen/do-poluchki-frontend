@@ -1,0 +1,202 @@
+<div class="marketplaces">
+
+    <!-- Шапка -->
+    <header class="marketplaces__header">
+        <div class="marketplaces__heading">
+            <h1 class="marketplaces__title">Маркеты</h1>
+            <p *ngIf="!hasConnectedMarketplaces" class="marketplaces__subtitle">Подключи маркеты — начнём экономить</p>
+            <p *ngIf="hasConnectedMarketplaces" class="marketplaces__subtitle">4 товара · проверено сегодня в 09:30</p>
+        </div>
+        <button type="button" class="marketplaces__add" aria-label="Добавить товар по ссылке">
+            <img src="/assets/icons/plus.svg" alt="Добавить товар по ссылке">
+        </button>
+    </header>
+
+    <!-- Состояние «нигде»: empty state -->
+    <section *ngIf="!hasConnectedMarketplaces" class="marketplaces__empty">
+        <div class="marketplaces__empty-illustration">
+            <img src="/assets/icons/empty-marketplaces.svg" alt="Иллюстрация: сумка и монеты">
+        </div>
+        <h2 class="marketplaces__empty-title">Подключи маркеты — начнём экономить 💸</h2>
+        <p class="marketplaces__empty-subtitle">Пока тут пусто, как кошелёк 25-го числа. Авторизуйся в Ozon, Wildberries и 21vek — мы будем следить за ценами за тебя.</p>
+
+        <div class="marketplaces__benefits">
+            <span class="marketplaces__benefit-chip"><span class="material-icons">adjust</span> Целевые цены</span>
+            <span class="marketplaces__benefit-chip"><span class="material-icons">show_chart</span> Графики 30 дней</span>
+            <span class="marketplaces__benefit-chip">🔔 Push и Telegram</span>
+        </div>
+
+        <div class="marketplaces__connect-buttons">
+            <button *ngFor="let mtype of notConnectedMarketplaceTypes" type="button"
+                class="marketplaces__connect-btn"
+                [class.marketplaces__connect-btn--ozon]="mtype === MarketplaceType.OZON"
+                [class.marketplaces__connect-btn--wb]="mtype === MarketplaceType.WILDBERRIES"
+                [class.marketplaces__connect-btn--vek]="mtype === MarketplaceType.VEK21"
+            >
+                <ng-container *ngIf="mtype === MarketplaceType.OZON">
+                    <span class="marketplaces__connect-logo">
+                        <img src="/assets/icons/market-ozon.svg" alt="Логотип Ozon" />
+                    </span>
+
+                    <span class="marketplaces__connect-info">
+                        <span class="marketplaces__connect-name">Подключить OZON</span>
+                        <span class="marketplaces__connect-desc">Электроника, одежда, мелочи</span>
+                    </span>
+                </ng-container>
+
+                <ng-container *ngIf="mtype === MarketplaceType.WILDBERRIES">
+                    <span class="marketplaces__connect-logo">
+                        <img src="/assets/icons/market-wb.svg" alt="Логотип Wildberries" />
+                    </span>
+
+                    <span class="marketplaces__connect-info">
+                        <span class="marketplaces__connect-name">Подключить WB</span>
+                        <span class="marketplaces__connect-desc">Ловим скидки и распродажи</span>
+                    </span>
+                </ng-container>
+
+                <ng-container *ngIf="mtype === MarketplaceType.VEK21">
+                    <span class="marketplaces__connect-logo">
+                        <img src="/assets/icons/market-vek.svg" alt="Логотип 21vek" />
+                    </span>
+
+                    <span class="marketplaces__connect-info">
+                        <span class="marketplaces__connect-name">Подключить 21vek</span>
+                        <span class="marketplaces__connect-desc">Крупная техника и бытовуха</span>
+                    </span>
+                </ng-container>
+
+                <span class="marketplaces__connect-arrow">
+                    <img src="/assets/icons/arrow-right.svg" alt="">
+                </span>
+            </button>
+        </div>
+
+        <p class="marketplaces__empty-footer">
+            <img class="marketplaces__empty-lock" src="/assets/icons/lock.svg" alt="">
+            Данные передаются по защищённому каналу.<br />
+            Мы <span class="marketplaces__highlight">не храним</span> твои пароли — только токены доступа.
+        </p>
+    </section>
+
+
+    <!-- Состояния с подключёнными маркетами -->
+    <ng-container *ngIf="hasConnectedMarketplaces">
+
+        <!-- Auth-баннеры маркетплейсов -->
+        <section class="marketplaces__banners">
+            <div *ngFor="let connectedMarketplace of connectedMarketplaces" class="marketplaces__banner marketplaces__banner--connected">
+                <ng-container *ngIf="connectedMarketplace.type === MarketplaceType.OZON">
+                    <span class="marketplaces__banner-logo marketplaces__banner-logo--ozon">
+                        <img src="/assets/icons/market-ozon.svg" alt="Логотип Ozon">
+                    </span>
+                    <span class="marketplaces__banner-info">
+                        <span class="marketplaces__banner-name">Ozon</span>
+                        <span class="marketplaces__banner-desc">Подключён · {{ connectedMarketplace.trackingItemsCount }} товаров</span>
+                    </span>
+                </ng-container>
+
+                <ng-container *ngIf="connectedMarketplace.type === MarketplaceType.WILDBERRIES">
+                    <span class="marketplaces__banner-logo marketplaces__banner-logo--wb">
+                        <img src="/assets/icons/market-wb.svg" alt="Логотип Wildberries">
+                    </span>
+                    <span class="marketplaces__banner-info">
+                        <span class="marketplaces__banner-name">Wildberries</span>
+                        <span class="marketplaces__banner-desc">Подключён · {{ connectedMarketplace.trackingItemsCount }} товаров</span>
+                    </span>
+                </ng-container>
+
+                <ng-container *ngIf="connectedMarketplace.type === MarketplaceType.VEK21">
+                    <span class="marketplaces__banner-logo marketplaces__banner-logo--vek">
+                        <img src="/assets/icons/market-ozon.svg" alt="Логотип 21vek">
+                    </span>
+                    <span class="marketplaces__banner-info">
+                        <span class="marketplaces__banner-name">21vek</span>
+                        <span class="marketplaces__banner-desc">Подключён · {{ connectedMarketplace.trackingItemsCount }} товаров</span>
+                    </span>
+                </ng-container>
+                <span class="marketplaces__banner-badge">Active</span>
+            </div>
+
+
+            <div *ngFor="let pendingMarketplaceType of notConnectedMarketplaceTypes" class="marketplaces__banner marketplaces__banner--disconnected">
+                <ng-container *ngIf="pendingMarketplaceType === MarketplaceType.OZON">
+                    <span class="marketplaces__banner-logo marketplaces__banner-logo--ozon">
+                        <img src="/assets/icons/market-ozon.svg" alt="Логотип Ozon">
+                    </span>
+                    <span class="marketplaces__banner-info">
+                        <span class="marketplaces__banner-name">Ozon</span>
+                        <span class="marketplaces__banner-desc">Подключи - сравним цены</span>
+                    </span>
+                </ng-container>
+
+                <ng-container *ngIf="pendingMarketplaceType === MarketplaceType.WILDBERRIES">
+                    <span class="marketplaces__banner-logo marketplaces__banner-logo--wb">
+                        <img src="/assets/icons/market-wb.svg" alt="Логотип Wildberries">
+                    </span>
+                    <span class="marketplaces__banner-info">
+                        <span class="marketplaces__banner-name">Wildberries</span>
+                        <span class="marketplaces__banner-desc">Подключи - сравним цены</span>
+                    </span>
+                </ng-container>
+
+                <ng-container *ngIf="pendingMarketplaceType === MarketplaceType.VEK21">
+                    <span class="marketplaces__banner-logo marketplaces__banner-logo--vek">
+                        <img src="/assets/icons/market-vek.svg" alt="Логотип 21vek">
+                    </span>
+                    <span class="marketplaces__banner-info">
+                        <span class="marketplaces__banner-name">21vek</span>
+                        <span class="marketplaces__banner-desc">Подключи - сравним цены</span>
+                    </span>
+                </ng-container>
+
+                <button type="button" class="marketplaces__banner-connect">Подключить</button>
+            </div>
+        </section>
+
+        <!-- Поиск -->
+        <section class="marketplaces__search">
+            <img class="marketplaces__search-icon" src="/assets/icons/search.svg" alt="">
+            <input class="marketplaces__search-input" type="text" readonly placeholder="Название или ссылка на товар" aria-label="Поиск товара" />
+        </section>
+
+        <!-- Таб-фильтры -->
+        <section class="marketplaces__tabs">
+
+            <span class="marketplaces__tab" [class.marketplaces__tab--active]="!selectedMarketplaceType">Все · {{ totalMarketplacesTrackedItemsCount }}</span>
+            <span *ngFor="let mp of connectedMarketplaces" class="marketplaces__tab"
+                  [class.marketplaces__tab--active]="mp.type === selectedMarketplaceType"
+                  [class.marketplaces__tab--ozon]="mp.type !== selectedMarketplaceType && mp.type === MarketplaceType.OZON"
+                  [class.marketplaces__tab--wb]="mp.type !== selectedMarketplaceType && mp.type === MarketplaceType.WILDBERRIES"
+                  [class.marketplaces__tab--vek]="mp.type !== selectedMarketplaceType && mp.type === MarketplaceType.VEK21"
+            >
+                {{ mp.type }} · {{ mp.trackingItemsCount }}
+            </span>
+
+            <img class="marketplaces__sort" src="/assets/icons/sort.svg" alt="Настроить сортировку">
+        </section>
+
+
+        <ng-container *ngIf="productsSlice?.hasContent()">
+            <ng-container *ngFor="let product of productsSlice.content; trackBy: trackByProductId">
+                <app-marketplace-product-expanded-card *ngIf="product.expanded" [product]="product"></app-marketplace-product-expanded-card>
+                <app-marketplace-product-card *ngIf="!product.expanded" [product]="product"></app-marketplace-product-card>
+            </ng-container>
+
+            <!-- Триггер подгрузки следующей страницы -->
+            <div *ngIf="productsSlice.hasNext()" appInfiniteScroll (scrolled)="loadNextProductsSlice()" class="scroll-loader">
+                <mat-spinner *ngIf="isProductsSliceLoading"></mat-spinner>
+            </div>
+        </ng-container>
+
+
+        <!-- Уведомления о цене -->
+        <section class="marketplaces__notifications">
+            <img class="marketplaces__notifications-icon" src="/assets/icons/bell.svg" alt="">
+            <div class="marketplaces__notifications-text">
+                <div class="marketplaces__notifications-title">Проверяем цены каждый день</div>
+                <div class="marketplaces__notifications-subtitle">Достигнем цели — пришлём Push и в Telegram</div>
+            </div>
+        </section>
+    </ng-container>
+</div>

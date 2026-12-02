@@ -1,0 +1,62 @@
+<section class="marketplaces__expanded-card" (click)="onClick()">
+    <div class="marketplaces__expanded-head">
+        <img class="marketplaces__expanded-photo" [src]="product.photo" [alt]="product.name">
+        <div class="marketplaces__expanded-info">
+            <span class="marketplaces__market-tag"
+                  [class.marketplaces__market-tag--ozon]="product.marketplaceType === MarketplaceType.OZON"
+                  [class.marketplaces__market-tag--wb]="product.marketplaceType === MarketplaceType.WILDBERRIES"
+                  [class.marketplaces__market-tag--vek]="product.marketplaceType === MarketplaceType.VEK21"
+            >
+                {{ product.marketplaceType }}
+            </span>
+
+            <div class="marketplaces__expanded-name">{{ product.name }}</div>
+            <div class="marketplaces__expanded-subtitle">{{ product.subtitle }}</div>
+            <div *ngIf="product.targetPrice" class="marketplaces__expanded-subtitle marketplaces__expanded-subtitle--extra">Цель: {{ product.targetPrice }} {{ product.currency }}</div>
+        </div>
+        <img class="marketplaces__expanded-heart" src="/assets/icons/heart.svg" alt="В избранном">
+    </div>
+
+    <div class="marketplaces__expanded-prices">
+        <span class="marketplaces__expanded-price">{{ product.price }}</span>
+        <span class="marketplaces__expanded-currency">{{ product.currency }}</span>
+        <span class="marketplaces__expanded-old-price">{{ product.oldPrice }}</span>
+        <span class="marketplaces__discount marketplaces__discount--expanded">↓ {{ product.discountPercent }}%</span>
+    </div>
+
+    <div *ngIf="product.targetPriceReached" class="marketplaces__goal-reached">
+        <img src="/assets/icons/check-green.svg" alt="">
+        <span>Есть! Цена уже ниже вашей цели</span>
+    </div>
+
+    <div class="marketplaces__divider"></div>
+
+    <div class="marketplaces__chart-header">
+        <span class="marketplaces__chart-title">Динамика цены</span>
+        <span class="marketplaces__chart-period">30 дней
+                            <img src="/assets/icons/chevron-down.svg" alt="">
+                        </span>
+    </div>
+
+    <div class="marketplaces__chart">
+        <img src="/assets/icons/chart-price-full.svg" alt="График цены за 30 дней">
+        <div class="marketplaces__chart-labels">
+            <span>1 июн</span>
+            <span>30 июн</span>
+        </div>
+    </div>
+
+    <div class="marketplaces__target-price"  (click)="$event.stopPropagation();">
+        <span class="marketplaces__target-label">Ваша целевая цена</span>
+        <div class="marketplaces__target-controls">
+            <input type="number" class="marketplaces__target-field" />
+            <span class="marketplaces__target-currency">{{ product.currency }}</span>
+            <button type="button" class="marketplaces__target-save">Сохранить</button>
+        </div>
+    </div>
+
+    <div class="marketplaces__open-banner">
+        Пора брать! Открыть в маркетплейсе
+        <img src="/assets/icons/external-link.svg" alt="">
+    </div>
+</section>
