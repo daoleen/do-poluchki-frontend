@@ -1,0 +1,93 @@
+<div class="collector-hunter">
+  <!-- Шапка -->
+  <div class="collector-hunter__header">
+    <div class="collector-hunter__header-logo">
+      <img src="/assets/images/collector/logo.svg" alt="Логотип" width="26" height="26">
+    </div>
+    <div>
+      <h1 class="collector-hunter__header-title">Охотник за ценами</h1>
+      <div class="collector-hunter__header-subtitle">Помогай другим экономить — получай награды</div>
+    </div>
+  </div>
+
+  <div class="collector-hunter__container">
+    <!-- Уровень -->
+    <div *ngIf="userLevel" class="collector-hunter__level-card">
+      <div class="collector-hunter__level-medal">
+        <img src="{{ userLevel.level.image }}" alt="Медаль уровня" width="36" height="36">
+      </div>
+      <div class="collector-hunter__level-body">
+        <div class="collector-hunter__level-title">Твой уровень</div>
+        <div class="collector-hunter__level-name">{{ userLevel.level.name }}</div>
+        <div class="collector-hunter__level-progress">
+          <div class="collector-hunter__level-progress-bar" style="width: {{ userLevel.progress }}%"></div>
+        </div>
+
+        <div *ngIf="!userLevel.nextLevel" class="collector-hunter__level-stats">
+          <span>{{ userLevel.score }} очков</span>
+          <span>«{{ userLevel.level.name }}»</span>
+        </div>
+        <div *ngIf="userLevel.nextLevel" class="collector-hunter__level-stats">
+          <span>{{ userLevel.score }} из {{ userLevel.nextLevel.score }} очков</span>
+          <span>До «{{ userLevel.nextLevel.name }}» →</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Совет -->
+    <div class="collector-hunter__tip-card">
+      <div class="collector-hunter__tip-icon">
+        <img src="/assets/images/collector/tip-icon.svg" alt="Совет" width="22" height="22">
+      </div>
+      <div class="collector-hunter__tip-text">
+        <b>Совет дня:</b> загружай цены сразу после покупки — чеки ещё горячие, а мы быстрее обработаем.
+          <!-- Двойные баллы за первые 3 цены дня! -->
+      </div>
+    </div>
+
+    <!-- Способы загрузки -->
+    <div class="collector-hunter__section-title">Как загрузить цену?</div>
+    <div class="collector-hunter__methods-grid">
+      <div class="collector-hunter__method-card" *ngFor="let method of collectMethods">
+        <div class="collector-hunter__method-icon">
+          <img [src]="method.icon" [alt]="method.title" width="64" height="64">
+        </div>
+        <div class="collector-hunter__method-info">
+          <div class="collector-hunter__method-title">{{ method.title }}</div>
+          <div class="collector-hunter__method-desc">{{ method.description }}</div>
+        </div>
+        <div class="collector-hunter__method-reward">
+          <img src="/assets/images/collector/coin.svg" alt="Монета" width="16" height="16">
+          +{{ method.reward }}
+        </div>
+      </div>
+    </div>
+
+    <!-- История -->
+      <ng-container *ngIf="historySlice?.hasContent()">
+        <div class="collector-hunter__section-title">Твои подвиги сегодня</div>
+
+        <div class="collector-hunter__history-card" *ngFor="let reward of historySlice.content">
+          <div class="collector-hunter__history-thumb">
+            <img [src]="reward.imageUrl" [alt]="reward.title" width="48" height="48">
+          </div>
+          <div class="collector-hunter__history-info">
+            <div class="collector-hunter__history-title">{{ reward.title }}</div>
+            <div class="collector-hunter__history-meta">{{ reward.date | timeAgo }} · {{ reward.meta }}</div>
+          </div>
+          <div class="collector-hunter__history-reward">
+            <img src="/assets/images/collector/coin.svg" alt="Монета" width="14" height="14">
+            +{{ reward.reward }}
+          </div>
+        </div>
+
+        <!-- Триггер подгрузки следующей страницы -->
+        <div *ngIf="historySlice.hasNext()" appInfiniteScroll (scrolled)="loadNextHistorySlice()" class="scroll-loader">
+            <mat-spinner *ngIf="isHistorySliceLoading"></mat-spinner>
+        </div>
+
+      </ng-container>
+
+  </div>
+</div>

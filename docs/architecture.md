@@ -5,12 +5,13 @@
 - **Аутентификация**: Keycloak (`keycloak-angular`, `keycloak-js`).
 - **Ролевая модель**: `ROLE_USER`, `ROLE_ADMIN`, `UserGuard` (роут `/main` требует входа — при отсутствии роли выполняется `userService.login()`).
 - **Сервисы**: `UserService`, `HomeService`, `ErrorProcessorService`, `ServiceLocatorService`, `MarketService`, `SavingsService`, `ShoppingCartService`, `UserPrincipal`.
-- **Маршруты**: `/` (главная / `HomeComponent`), `/main` (`MainComponent`, защищён `UserGuard`), `/marketplaces` (`MarketplacesComponent`, защищён `UserGuard`), `/cart` (`ProductCartComponent`, без `UserGuard`).
+- **Маршруты**: `/` (главная / `HomeComponent`), `/main` (`MainComponent`, защищён `UserGuard`), `/marketplaces` (`MarketplacesComponent`, защищён `UserGuard`), `/cart` (`ProductCartComponent`, без `UserGuard`), `/collector/hunter` (`CollectorHunterComponent`, без `UserGuard`).
 - **Компоненты интерфейса**:
   - `App` (`app.html`, `app.scss`) — корневой компонент со скелетом приложения: `<div class="content">` с `router-outlet` и нижняя навигация `.bottom-nav` (Главная `/main`, Маркеты `/marketplaces`, Корзина `/cart`, Профиль `/profile`); футер и mat-drawer-скелет удалены.
   - `MainComponent` (`main.component.ts/.html/.scss`) — компонент главного экрана и верстки на основе дизайн-макетов (OnPush), использует `MonthPipe`, `SignedPercentPipe`, `TimeAgoPipe` и сервисы `UserService`, `SavingsService`, `ShoppingCartService`, `MarketService`.
   - `MarketplacesComponent` (`marketplaces.component.ts/.html/.scss`) — компонент экрана «Маркеты» и верстки по дизайн-макетам (OnPush), включает демо-свитчер на 6 состояний (`none/ozon/wb/vek/ozon-wb/all`, сигналы + computed), мок-данные (10 товаров, 3 маркетплейса), статические SVG-иконки в `public/assets/`. Подробнее см. [docs/marketplaces-page.md](marketplaces-page.md).
   - `ProductCartComponent` (`product-cart.component.ts/.html/.scss`) — компонент экрана «Корзина и сравнение цен» и верстки по дизайн-макетам (`OnPush`, `standalone: false`, статические данные в шаблоне, распределение по магазинам, интерактивная карта маршрута `route-map.svg`, сравнение цен на товары). Подробнее см. [docs/product-cart-page.md](product-cart-page.md).
+  - `CollectorHunterComponent` (`collector-hunter.component.ts/.html/.scss`) — компонент экрана «Охотник за ценами» и верстки по дизайн-макетам (`OnPush`, `standalone: false`, мок-данные в шаблоне). Подробнее см. [docs/collector-page.md](collector-page.md).
   - `HomeComponent`.
 
 ## 2. Технологический стек

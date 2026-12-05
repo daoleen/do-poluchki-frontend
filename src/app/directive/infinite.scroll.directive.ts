@@ -15,6 +15,10 @@ export class InfiniteScrollDirective implements OnInit, OnDestroy {
 
 
     ngOnInit(): void {
+        if (typeof IntersectionObserver === 'undefined') {
+            return;
+        }
+
         this.observer = new IntersectionObserver(([entry]) => {
             if (entry.isIntersecting) {
                 this.scrolled.emit();
@@ -26,6 +30,8 @@ export class InfiniteScrollDirective implements OnInit, OnDestroy {
 
 
     ngOnDestroy(): void {
-        this.observer.disconnect();
+        if (this.observer) {
+            this.observer.disconnect();
+        }
     }
 }

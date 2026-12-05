@@ -5,6 +5,7 @@ import { UserGuard } from "./security/user.guard";
 import { MainComponent } from './component/main/main.component';
 import { MarketplacesComponent } from './component/marketplaces/marketplaces.component';
 import { ProductCartComponent } from './component/product-cart/product-cart.component';
+import { CollectorModule } from './component/collector/collector-module';
 
 
 const routes: Routes = [
@@ -25,6 +26,11 @@ const routes: Routes = [
     {
         path: 'cart',
         component: ProductCartComponent,
+        canActivate: [UserGuard]
+    },
+    {
+        path: 'collector',
+        loadChildren: () => CollectorModule,
         canActivate: [UserGuard]
     }
 ];

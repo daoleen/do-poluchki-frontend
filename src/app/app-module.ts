@@ -98,6 +98,10 @@ export const httpTargetInterceptor: HttpInterceptorFn = (req, next) => {
         provideHttpClient(withInterceptors([httpTargetInterceptor, includeBearerTokenInterceptor])),
     ],
     bootstrap: [App],
+    exports: [
+        InfiniteScrollDirective,
+        TimeAgoPipe
+    ]
 })
 export class AppModule {
     constructor(private injector: Injector) {

@@ -45,7 +45,7 @@ export class MarketplacesComponent implements OnInit {
 
 
     loadNextProductsSlice(): void {
-        console.log('loading next page...');
+        // console.log('loading next page...');
 
         if (this.isProductsSliceLoading) {
             return; // уже идет подгрузка
