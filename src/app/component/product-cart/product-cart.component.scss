@@ -502,6 +502,11 @@
     border-radius: 22px;
     border: 1px solid $card-border;
     padding: 12px;
+    margin-bottom: 12px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
 
   &__comparison-icon {
@@ -581,6 +586,9 @@
     width: 5px;
     height: 5px;
     margin-right: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   &__price-shop {
@@ -608,12 +616,14 @@
     white-space: nowrap;
   }
 
-  &__price-amount {
-    flex-shrink: 0;
-    font-weight: 800;
-    font-size: 10px;
-    color: $main-dark;
-    white-space: nowrap;
+  &__price-disclaimer {
+    font-size: 9px;
+    font-weight: 500;
+    color: #9B8D80;
+    margin-top: 6px;
+    margin-left: 8px;
+    margin-bottom: 4px;
+    line-height: 1.2;
   }
 
   &__photo-button {
