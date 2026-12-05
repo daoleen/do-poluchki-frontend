@@ -28,6 +28,10 @@ import { MarketplaceProductExpandedCardComponent } from './component/marketplace
 import { MarketplaceProductCardComponent } from './component/marketplace-product-card/marketplace-product-card.component';
 import { InfiniteScrollDirective } from './directive/infinite.scroll.directive';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { ProductCartComponent } from './component/product-cart/product-cart.component';
+import { PricePipe } from './pipe/price.pipe';
+import { ProductUnitPipe } from './pipe/product.unit.pipe';
+import { RelativeDatePipe } from './pipe/relative.date.pipe';
 
 const escapedApiUrl = environment.apiUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -56,6 +60,10 @@ export const httpTargetInterceptor: HttpInterceptorFn = (req, next) => {
         MarketplaceProductExpandedCardComponent,
         MarketplaceProductCardComponent,
         InfiniteScrollDirective,
+        ProductCartComponent,
+        PricePipe,
+        ProductUnitPipe,
+        RelativeDatePipe,
     ],
     imports: [
         BrowserModule,

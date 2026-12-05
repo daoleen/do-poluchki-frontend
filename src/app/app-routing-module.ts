@@ -4,6 +4,7 @@ import { HomeComponent } from "./component/home.component/home.component";
 import { UserGuard } from "./security/user.guard";
 import { MainComponent } from './component/main/main.component';
 import { MarketplacesComponent } from './component/marketplaces/marketplaces.component';
+import { ProductCartComponent } from './component/product-cart/product-cart.component';
 
 
 const routes: Routes = [
@@ -19,6 +20,11 @@ const routes: Routes = [
     {
         path: 'marketplaces',
         component: MarketplacesComponent,
+        canActivate: [UserGuard]
+    },
+    {
+        path: 'cart',
+        component: ProductCartComponent,
         canActivate: [UserGuard]
     }
 ];

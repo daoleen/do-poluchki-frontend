@@ -6,7 +6,7 @@ import { EnumUtil } from '../../util/enum.util';
 import { ConnectedMarketplaceInfo } from '../../domain/connected.marketplace.info';
 import { Pageable } from '../../domain/pageable';
 import { Slice } from '../../domain/slice';
-import { MarketplaceProduct } from '../../domain/MarketplaceProduct';
+import { MarketplaceProduct } from '../../domain/marketplace.product';
 import { Direction } from '../../enums/direction';
 import { MarketplaceProductModel } from '../../model/MarketplaceProductModel';
 
