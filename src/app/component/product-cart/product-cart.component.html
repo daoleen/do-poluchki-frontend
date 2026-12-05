@@ -70,35 +70,41 @@
       <a href="#" class="product-cart__stores-configure">Настроить</a>
     </div>
 
-
-    <div *ngFor="let shopItems of shoppingCart.shopItemsList; let i = index"
-         (click)="onShopItemsClicked(shopItems)">
-    <div class="product-cart__store-card">
-      <div *ngIf="shopItems.shopDivision.shop.logo" class="product-cart__store-route">
-          <img [src]="shopItems.shopDivision.shop.logo" alt="{{ shopItems.shopDivision.shop.name }}" />
-      </div>
-      <div *ngIf="!shopItems.shopDivision.shop.logo" class="product-cart__store-route" [style.background-color]="getRouteColor(i)">
-          <div class="product-cart__store-badge">{{ i + 1 }}</div>
-      </div>
-      <div class="product-cart__store-name">{{ shopItems.shopDivision.shop.name }}</div>
-      <span class="product-cart__store-products">{{ shopItems.productsCount }} товара</span>
-      <span class="product-cart__store-amount">{{ shopItems.itemsTotalSum | price: shoppingCart.firstCurrency}}</span>
-      <img *ngIf="shopItems.shopDivision.id !== expandedShopItems?.shopDivision.id" ngSrc="/assets/icons/arrow-right.svg" alt="arrow-right" height="12" width="12"/>
-      <img *ngIf="shopItems.shopDivision.id === expandedShopItems?.shopDivision.id" ngSrc="/assets/icons/arrow-down.svg" alt="arrow-down" height="12" width="12"/>
-    </div>
-
-        <!-- Цены -->
-      <div *ngIf="shopItems.shopDivision.id === expandedShopItems?.shopDivision.id">
-          <div *ngFor="let productItem of shopItems.items; let idx = index" class="product-cart__price-marker">
-              <svg width="5" height="5" viewBox="0 0 5 5" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="2.5" cy="2.5" r="2.5" [attr.fill]="routeColors[idx]" />
-              </svg>
-              <span>{{ productItem.product.product.name }} · {{ productItem.product.product.unitCount | productUnit:productItem.product.product.unit }}</span>
-              <span>{{ productItem.count }} товара</span>
-              <span>{{ productItem.product.price | price:productItem.product.currency }}</span>
+    <div class="product-cart__stores-list">
+      <div *ngFor="let shopItems of shoppingCart.shopItemsList; let i = index"
+           class="product-cart__store-item-wrapper"
+           [class.product-cart__store-item-wrapper--expanded]="shopItems.shopDivision.id === expandedShopItems?.shopDivision.id">
+        <div class="product-cart__store-card" (click)="onShopItemsClicked(shopItems)">
+          <div *ngIf="shopItems.shopDivision.shop.logo" class="product-cart__store-route">
+              <img [src]="shopItems.shopDivision.shop.logo" alt="{{ shopItems.shopDivision.shop.name }}" />
           </div>
+          <div *ngIf="!shopItems.shopDivision.shop.logo" class="product-cart__store-route" [style.background-color]="getRouteColor(i)">
+              <div class="product-cart__store-badge">{{ i + 1 }}</div>
+          </div>
+          <div class="product-cart__store-name">{{ shopItems.shopDivision.shop.name }}</div>
+          <span class="product-cart__store-products">{{ shopItems.productsCount }} товара</span>
+          <span class="product-cart__store-amount">{{ shopItems.itemsTotalSum | price: shoppingCart.firstCurrency}}</span>
+          <img *ngIf="shopItems.shopDivision.id !== expandedShopItems?.shopDivision.id" class="product-cart__store-chevron-icon" ngSrc="/assets/icons/arrow-right.svg" alt="arrow-right" height="12" width="12"/>
+          <img *ngIf="shopItems.shopDivision.id === expandedShopItems?.shopDivision.id" class="product-cart__store-chevron-icon" ngSrc="/assets/icons/arrow-down.svg" alt="arrow-down" height="12" width="12"/>
+        </div>
+
+        <!-- Разворачивающийся список товаров магазина -->
+        <div class="product-cart__store-dropdown" *ngIf="shopItems.shopDivision.id === expandedShopItems?.shopDivision.id">
+            <div *ngFor="let productItem of shopItems.items; let idx = index" class="product-cart__store-product-row">
+                <div class="product-cart__store-product-marker">
+                    <svg width="6" height="6" viewBox="0 0 6 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="3" cy="3" r="3" [attr.fill]="routeColors[idx % routeColors.length]" />
+                    </svg>
+                </div>
+                <span class="product-cart__store-product-name">{{ productItem.product.product.name }}</span>
+                <span class="product-cart__store-product-unit">{{ productItem.product.product.unitCount | productUnit:productItem.product.product.unit }}</span>
+                <span class="product-cart__store-product-count">{{ productItem.count }} шт.</span>
+                <span class="product-cart__store-product-price">{{ productItem.product.price | price:productItem.product.currency }}</span>
+            </div>
+        </div>
       </div>
     </div>
+  </div>
 
   <!-- Карта маршрута -->
   <div class="product-cart__route">
