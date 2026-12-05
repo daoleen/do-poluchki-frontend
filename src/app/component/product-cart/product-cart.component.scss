@@ -3,7 +3,7 @@
 
 .product-cart {
   box-sizing: border-box;
-  padding: 0 16px 88px; // 16px боковые отступы, 88px отступ под bottom-nav
+  padding: 0 16px 24px; // уменьшили отступ снизу
   font-family: $font-main;
   color: $main-dark;
 
@@ -674,7 +674,7 @@
 
   &__footer {
     margin-top: 16px;
-    padding-bottom: 16px;
+    padding-bottom: 8px;
   }
 
   &__action-button {
