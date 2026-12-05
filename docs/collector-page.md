@@ -7,17 +7,20 @@
 ## 🏗 Архитектура и структура компонента
 
 1. **Компонент (`src/app/component/collector/collector-hunter/`)**:
-   - **`CollectorHunterComponent`**: Работает в режиме `ChangeDetectionStrategy.OnPush`, `standalone: false`.
-   - **Маршрут**: Добавлен роут `/collector/hunter` в `src/app/app-routing-module.ts`, связывающий путь с `CollectorHunterComponent`.
-   - **Логика и данные**: Статическая верстка без сложной логики; мок-данные (methods, history) загружены в поля класса компонента (`methods` и `history`) и встроены в шаблон.
-   - **Модуль**: Объявлен в `CollectorModule` (`src/app/component/collector/collector-module.ts`).
+   - **`CollectorHunterComponent`**: Работает в режиме `ChangeDetectionStrategy.OnPush`, `standalone: false`, реализует `OnInit`.
+   - **Маршрут**: Добавлен лениво загружаемый роут `/collector` через `CollectorModule` в `src/app/app-routing-module.ts`, защищенный `UserGuard`.
+   - **Модели и домены**: Добавлены классы `PriceCollectMethod`, `PriceCollectorReward`, `RewardLevel`, `UserRewardLevel`, а также энум `PriceCollectMethodType`.
+   - **Сервисы**: Добавлен `RewardService` для получения уровня пользователя, списка методов и постраничной истории подвигов (`getRecentRewards`).
+   - **Пагинация и скролл**: Интегрирован `InfiniteScrollDirective` и `MatProgressSpinner` с постраничной подгрузкой истории подвигов через слайсы (`Slice<PriceCollectorReward>`).
+   - **Пайпы**: Используется `TimeAgoPipe` для форматирования даты в истории.
+   - **Модуль**: Объявлен в `CollectorModule` (`src/app/component/collector/collector-module.ts`), импортирует `AppModule` для доступа к общим пайпам и директивам.
 
 2. **Структура и секции шаблона (`collector-hunter.component.html`)**:
-   - **Шапка экрана**: Заголовок и логотип (из `public/assets/images/collector/logo.svg`).
-   - **Карточка уровня «Цена-мастер»**: Отображает текущий уровень и прогресс (`327/500`).
-   - **Карточка «Совет дня»**: С иконкой-вопросом (из `public/assets/images/collector/tip-icon.svg`).
-   - **Секция «Как загрузить цену?»**: С тремя способами (фото ценника, скан штрихкода, QR-код чека), с наградами (+5, +3, +10).
-   - **Секция «Твои подвиги сегодня»**: С тремя записями истории, каждая с наградой, иконками (из `public/assets/images/collector/history-*`).
+   - **Шапка экрана**: Заголовок и логотип.
+   - **Карточка уровня**: Динамически отображает уровень пользователя (`userLevel.level.name`), медаль, прогресс-бар и очки до следующего уровня.
+   - **Карточка «Совет дня»**: Совет для коллекционеров цен.
+   - **Секция «Как загрузить цену?»**: Динамический список способов загрузки (`collectMethods`) с наградами.
+   - **Секция «Твои подвиги сегодня»**: Динамический список истории с постраничной подгрузкой (`InfiniteScrollDirective`).
 
 ---
 
@@ -48,13 +51,13 @@
 
 ## 🚏 Маршрутизация
 
-- Добавлен роут `/collector/hunter` в `src/app/app-routing-module.ts`, связывающий путь с `CollectorHunterComponent`.
-- Роут **не защищен** `UserGuard` (доступен без обязательной авторизации).
+- Добавлен роут `/collector` (`loadChildren: () => CollectorModule`) в `src/app/app-routing-module.ts`.
+- Роут защищен `UserGuard`.
 - `CollectorHunterComponent` объявлен в `CollectorModule` (`src/app/component/collector/collector-module.ts`).
 
 ---
 
 ## 🧪 Скооп и тестирование
 
-- **Скоуп**: Исключительно статическая верстка экрана «Охотник за ценами» по дизайн-макетам. Логика загрузки цен, API-сервисы и динамическое состояние будут реализованы в последующих тикетах.
-- **Тестирование**: Unit- и E2E-тесты для экрана «Охотник за ценами» выполняются в рамках общих задач тестирования.
+- **Скоуп**: Реализация бизнес-логики, доменных моделей, сервиса `RewardService`, динамической подгрузки методов, уровня пользователя и истории подвигов с бесконечным скроллом для экрана «Охотник за ценами».
+- **Тестирование**: Unit-тест для `CollectorHunterComponent` (`collector-hunter.component.spec.ts`) и `RewardService` (`reward.service.spec.ts`). Тест компонента замокан с учётом `provideHttpClient`, `Keycloak` и необходимых пайпов/директив.
