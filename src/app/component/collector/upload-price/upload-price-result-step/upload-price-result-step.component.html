@@ -1,0 +1,58 @@
+<div class="result-step">
+    <div class="upload-price__header-row">
+        <div class="upload-price__title-ico">
+            <img src="/assets/images/collector/result-check.svg" alt="Успех" width="22" height="22">
+        </div>
+        <h2 class="upload-price__title">Распознали!</h2>
+    </div>
+    <div class="upload-price__sub">Проверь данные — если что-то не так, можно поправить</div>
+
+    <div class="result-step__card">
+        <div class="result-step__row">
+            <div class="result-step__field">
+                <div class="result-step__label">Название товара</div>
+                <input class="result-step__value" type="text" [(ngModel)]="result.name">
+            </div>
+        </div>
+        <div class="result-step__row">
+            <div class="result-step__field">
+                <div class="result-step__label">Цена</div>
+                <input class="result-step__value result-step__value--price" type="text" [(ngModel)]="result.price">
+            </div>
+            <div class="result-step__confidence">
+                <img src="/assets/images/collector/check.svg" alt="" width="10" height="10">
+                {{ result.priceConfidence }}%
+            </div>
+        </div>
+        <div class="result-step__row">
+            <div class="result-step__field">
+                <div class="result-step__label">Штрихкод</div>
+                <input class="result-step__value result-step__value--barcode" type="text" [(ngModel)]="result.barcode">
+            </div>
+            <div class="result-step__confidence">
+                <img src="/assets/images/collector/check.svg" alt="" width="10" height="10">
+                {{ result.barcodeConfidence }}%
+            </div>
+        </div>
+    </div>
+
+    <div class="result-step__shops">
+        <div class="result-step__shops-title">
+            <img src="/assets/images/collector/location-pin.svg" alt="" width="14" height="14">
+            Где куплено?
+        </div>
+        <div class="result-step__shop-list">
+            <button *ngFor="let shop of availableShops" type="button" class="result-step__shop-chip"
+                    [class.active]="selectedShop === shop"
+                    (click)="selectShop(shop)"
+            >
+                {{ shop.name }}
+            </button>
+        </div>
+    </div>
+
+    <button class="upload-price__submit-btn" type="button" (click)="onSubmit()">
+        Отправить цену
+        <span class="upload-price__bonus-tag">+{{ reward }} ₽</span>
+    </button>
+</div>

@@ -1,0 +1,27 @@
+<div class="success-step">
+    <div class="upload-price__header-row">
+        <div class="upload-price__title-ico">
+            <img src="/assets/images/collector/party.svg" alt="Успех" width="22" height="22">
+        </div>
+        <h2 class="upload-price__title">Супер! Цена принята</h2>
+    </div>
+    <div class="upload-price__sub">Ты помогаешь другим экономить.<br>Спасибо, что делишься!</div>
+
+    <div class="success-step__ico">
+        <img src="/assets/images/collector/success-check.svg" alt="Успех" width="44" height="44">
+    </div>
+
+    <div class="success-step__reward">
+        <div class="success-step__reward-ico">
+            <img src="/assets/images/collector/reward-clock.svg" alt="Награда" width="28" height="28">
+        </div>
+        <div>
+            <div class="success-step__reward-pts">+{{ reward }} очков</div>
+            <div *ngIf="rewardLevel?.nextLevel" class="success-step__reward-txt">До уровня «{{ rewardLevel.nextLevel.name }}» осталось {{ rewardLevel.nextLevel.score - rewardLevel.score }}</div>
+        </div>
+    </div>
+
+    <button class="upload-price__submit-btn" type="button" (click)="finished.emit()">
+        Отлично, поехали дальше!
+    </button>
+</div>

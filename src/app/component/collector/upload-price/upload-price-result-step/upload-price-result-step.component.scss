@@ -1,0 +1,188 @@
+@use '../../../../../styles/variables' as *;
+
+:host {
+    display: block;
+}
+
+.upload-price__header-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.upload-price__title-ico {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, $banner-chip, $banner-orange);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    img {
+        display: block;
+    }
+}
+
+.upload-price__title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    padding-right: 40px;
+}
+
+.upload-price__sub {
+    font-size: 13px;
+    color: $text-muted;
+    margin-bottom: 18px;
+    line-height: 1.4;
+}
+
+.upload-price__submit-btn {
+    width: 100%;
+    background: linear-gradient(135deg, $accent, $accent-strong);
+    color: $card-white;
+    border: none;
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 6px 20px rgba(255, 122, 61, 0.35);
+    transition: transform 0.15s;
+    font-family: $font-main;
+    outline: none;
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+.upload-price__bonus-tag {
+    background: $banner-orange;
+    color: $brown-dark;
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.result-step__card {
+    background: $card-white;
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 20px rgba(255, 122, 61, 0.12);
+}
+
+.result-step__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid $card-border;
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.result-step__field {
+    flex: 1;
+    min-width: 0;
+}
+
+.result-step__label {
+    font-size: 12px;
+    color: $text-muted;
+    margin-bottom: 2px;
+}
+
+.result-step__value {
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    background: transparent;
+    color: $main-dark;
+    width: 100%;
+    text-align: right;
+    font-family: $font-main;
+    outline: none;
+
+    &:focus {
+        background: $bg-warm;
+        border-radius: 6px;
+        padding: 4px 8px;
+        margin: -4px -8px;
+    }
+
+    &--price {
+        color: $accent;
+        font-size: 18px;
+    }
+
+    &--barcode {
+        font-family: monospace;
+        font-size: 13px;
+    }
+}
+
+.result-step__confidence {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: $green-bg;
+    color: $green-dark;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 8px;
+    margin-left: 8px;
+    flex-shrink: 0;
+}
+
+.result-step__shops {
+    background: $card-white;
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+.result-step__shops-title {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    color: $text-muted;
+    margin-bottom: 10px;
+}
+
+.result-step__shop-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.result-step__shop-chip {
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: $olive-bg;
+    border: 1.5px solid transparent;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: $font-main;
+    color: $main-dark;
+
+    &.active {
+        background: $accent;
+        color: $card-white;
+        border-color: $accent-strong;
+    }
+}

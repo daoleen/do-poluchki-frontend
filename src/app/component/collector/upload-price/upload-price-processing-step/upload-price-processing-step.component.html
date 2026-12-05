@@ -1,0 +1,29 @@
+<div class="processing-step">
+    <div class="upload-price__header-row">
+        <div class="upload-price__title-ico">
+            <img ngSrc="/assets/images/collector/scan.svg" alt="Распознавание" width="22" height="22">
+        </div>
+        <h2 class="upload-price__title">Распознаём...</h2>
+    </div>
+    <div class="upload-price__sub">Немножко магии OCR</div>
+
+    <img *ngIf="fileUrl" class="processing-step__preview" [src]="fileUrl" alt="Превью ценника">
+
+    <div class="processing-step__spinner"></div>
+    <div class="processing-step__text">Обрабатываем фото</div>
+    <div class="processing-step__sub">Это займёт несколько секунд</div>
+
+    <div class="processing-step__list">
+        <div *ngFor="let step of steps; let i = index" class="processing-step__item"
+             [class.active]="step.status === 'active'"
+             [class.done]="step.status === 'done'">
+            <div class="processing-step__ico">
+                <span *ngIf="step.status === 'done'">
+                    <img ngSrc="/assets/images/collector/check.svg" alt="Готово" width="11" height="11">
+                </span>
+                <span *ngIf="step.status !== 'done'">{{ i + 1 }}</span>
+            </div>
+            <div class="processing-step__label">{{ step.text }}</div>
+        </div>
+    </div>
+</div>
