@@ -12,20 +12,26 @@
 
   <div class="collector-hunter__container">
     <!-- Уровень -->
-    <div class="collector-hunter__level-card">
+    <div *ngIf="userLevel" class="collector-hunter__level-card">
       <div class="collector-hunter__level-medal">
-        <img src="/assets/images/collector/level-medal.svg" alt="Медаль уровня" width="36" height="36">
+        <img src="{{ userLevel.level.image }}" alt="Медаль уровня" width="36" height="36">
       </div>
       <div class="collector-hunter__level-body">
         <div class="collector-hunter__level-title">Твой уровень</div>
-        <div class="collector-hunter__level-name">Цена-мастер</div>
+        <div class="collector-hunter__level-name">{{ userLevel.level.name }}</div>
         <div class="collector-hunter__level-progress">
-          <div class="collector-hunter__level-progress-bar" style="width: 65%"></div>
+          <div class="collector-hunter__level-progress-bar" style="width: {{ userLevel.progress }}%"></div>
         </div>
-        <div class="collector-hunter__level-stats">
-          <span>327 из 500 очков</span>
-          <span>До «Легенды» →</span>
+
+        <div *ngIf="!userLevel.nextLevel" class="collector-hunter__level-stats">
+          <span>{{ userLevel.score }} очков</span>
+          <span>«{{ userLevel.level.name }}»</span>
         </div>
+        <div *ngIf="userLevel.nextLevel" class="collector-hunter__level-stats">
+          <span>{{ userLevel.score }} из {{ userLevel.nextLevel.score }} очков</span>
+          <span>До «{{ userLevel.nextLevel.name }}» →</span>
+        </div>
+
       </div>
     </div>
 
@@ -35,20 +41,21 @@
         <img src="/assets/images/collector/tip-icon.svg" alt="Совет" width="22" height="22">
       </div>
       <div class="collector-hunter__tip-text">
-        <b>Совет дня:</b> загружай цены сразу после покупки — чеки ещё горячие, а мы быстрее обработаем. Двойные баллы за первые 3 цены дня!
+        <b>Совет дня:</b> загружай цены сразу после покупки — чеки ещё горячие, а мы быстрее обработаем.
+          <!-- Двойные баллы за первые 3 цены дня! -->
       </div>
     </div>
 
     <!-- Способы загрузки -->
     <div class="collector-hunter__section-title">Как загрузить цену?</div>
     <div class="collector-hunter__methods-grid">
-      <div class="collector-hunter__method-card" *ngFor="let method of methods">
+      <div class="collector-hunter__method-card" *ngFor="let method of collectMethods">
         <div class="collector-hunter__method-icon">
-          <img [src]="'/assets/images/collector/' + method.icon" [alt]="method.title" width="64" height="64">
+          <img [src]="method.icon" [alt]="method.title" width="64" height="64">
         </div>
         <div class="collector-hunter__method-info">
           <div class="collector-hunter__method-title">{{ method.title }}</div>
-          <div class="collector-hunter__method-desc">{{ method.desc }}</div>
+          <div class="collector-hunter__method-desc">{{ method.description }}</div>
         </div>
         <div class="collector-hunter__method-reward">
           <img src="/assets/images/collector/coin.svg" alt="Монета" width="16" height="16">
@@ -58,21 +65,29 @@
     </div>
 
     <!-- История -->
-    <div class="collector-hunter__section-title">Твои подвиги сегодня</div>
+      <ng-container *ngIf="historySlice?.hasContent()">
+        <div class="collector-hunter__section-title">Твои подвиги сегодня</div>
 
-    <div class="collector-hunter__history-card" *ngFor="let historyItem of history">
-      <div class="collector-hunter__history-thumb">
-        <img [src]="'/assets/images/collector/' + historyItem.thumbnail" [alt]="historyItem.title" width="48" height="48">
-      </div>
-      <div class="collector-hunter__history-info">
-        <div class="collector-hunter__history-title">{{ historyItem.title }}</div>
-        <div class="collector-hunter__history-meta">{{ historyItem.meta }}</div>
-      </div>
-      <div class="collector-hunter__history-reward">
-        <img src="/assets/images/collector/coin.svg" alt="Монета" width="14" height="14">
-        +{{ historyItem.reward }}
-      </div>
-    </div>
+        <div class="collector-hunter__history-card" *ngFor="let reward of historySlice.content">
+          <div class="collector-hunter__history-thumb">
+            <img [src]="reward.imageUrl" [alt]="reward.title" width="48" height="48">
+          </div>
+          <div class="collector-hunter__history-info">
+            <div class="collector-hunter__history-title">{{ reward.title }}</div>
+            <div class="collector-hunter__history-meta">{{ reward.date | timeAgo }} · {{ reward.meta }}</div>
+          </div>
+          <div class="collector-hunter__history-reward">
+            <img src="/assets/images/collector/coin.svg" alt="Монета" width="14" height="14">
+            +{{ reward.reward }}
+          </div>
+        </div>
+
+        <!-- Триггер подгрузки следующей страницы -->
+        <div *ngIf="historySlice.hasNext()" appInfiniteScroll (scrolled)="loadNextHistorySlice()" class="scroll-loader">
+            <mat-spinner *ngIf="isHistorySliceLoading"></mat-spinner>
+        </div>
+
+      </ng-container>
 
   </div>
 </div>
