@@ -11,6 +11,7 @@ import { ShopDivision } from '../domain/shop.division';
 import { Shop } from '../domain/shop';
 import { GroceryProductShopPrice } from '../domain/grocery.product.shop.price';
 import { Location } from '@angular/common';
+import { ShopService } from './shop.service';
 
 
 @Service()
@@ -22,7 +23,7 @@ export class ShoppingCartService {
             new ShoppingCartItem(
                 new GroceryShopProduct(
                     new GroceryProduct(1, 23123829138091, 'Молоко 3.2%', null, 'Вкусное молоко от Савушки', ProductUnit.MILLILITER, 1000, 'Савушкин, Витебска обл.', new Date()),
-                    new ShopDivision(1, new Shop(1, 'Евроопт', '/assets/icons/shops/evroopt.ico'), 'Минск, Казинца, 12А'),
+                    ShopService.AVAILABLE_SHOP_DIVISIONS[0],
                     2.89, 2.68, Currency.BYN, 1, new Date()
                 ),
                 2, 2.99, 2.82, new Date()
@@ -30,7 +31,7 @@ export class ShoppingCartService {
             new ShoppingCartItem(
                 new GroceryShopProduct(
                     new GroceryProduct(2, 2312312338091, 'Хлебушек', null, 'Вкусный хлебушек', ProductUnit.GRAM, 350, 'Минский хлебопекарня, ул. Горецкого, 52А', new Date()),
-                    new ShopDivision(2, new Shop(2, 'Копеечка', '/assets/icons/shops/kopeechka.ico'), 'Минск, Коласа, 17А'),
+                    ShopService.AVAILABLE_SHOP_DIVISIONS[1],
                     1.89, 3.68, Currency.BYN, 10, new Date()
                 ),
                 1, 1.90, 1.89, new Date()
@@ -38,7 +39,7 @@ export class ShoppingCartService {
             new ShoppingCartItem(
                 new GroceryShopProduct(
                     new GroceryProduct(3, 230002338091, 'Кефирчик', null, 'Вкусный кефир', ProductUnit.GRAM, 350, 'Минский кефир, ул. Гор, 12', new Date()),
-                    new ShopDivision(2, new Shop(2, 'Копеечка', '/assets/icons/shops/kopeechka.ico'), 'Минск, Коласа, 17А'),
+                    ShopService.AVAILABLE_SHOP_DIVISIONS[1],
                     1.89, 3.68, Currency.BYN, 10, new Date()
                 ),
                 3, 1.90, 1.89, new Date()

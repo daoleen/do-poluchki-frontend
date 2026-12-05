@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { UserRewardLevel } from '../../../domain/user.reward.level';
 import { RewardService } from '../../../service/reward.service';
 import { ErrorProcessorService } from '../../../service/error.processor.service';
@@ -7,6 +8,7 @@ import { Pageable } from '../../../domain/pageable';
 import { Direction } from '../../../enums/direction';
 import { Slice } from '../../../domain/slice';
 import { PriceCollectorReward } from '../../../domain/price.collector.reward';
+import { UploadPriceComponent } from '../upload-price/upload-price.component';
 
 
 @Component({
@@ -26,7 +28,9 @@ export class CollectorHunterComponent implements OnInit {
     historySlice: Slice<PriceCollectorReward> = null;
 
 
-    constructor(private rewardService: RewardService, private errorProcessor: ErrorProcessorService, private cdRef: ChangeDetectorRef) {
+    constructor(private rewardService: RewardService, private errorProcessor: ErrorProcessorService, private cdRef: ChangeDetectorRef,
+        private bottomSheet: MatBottomSheet)
+    {
     }
 
 
@@ -67,6 +71,14 @@ export class CollectorHunterComponent implements OnInit {
     }
 
 
+    uploadPrice(method: PriceCollectMethod): void {
+        this.bottomSheet.open(UploadPriceComponent, {
+            data: { method },
+            panelClass: 'upload-price-sheet'
+        });
+    }
+
+
     private loadHistoryRewards(pageable: Pageable): void {
         if (this.isHistorySliceLoading) {
             return; // уже идет подгрузка
@@ -95,5 +107,4 @@ export class CollectorHunterComponent implements OnInit {
             }
         });
     }
-
 }

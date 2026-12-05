@@ -1,0 +1,48 @@
+<div class="upload-step">
+    <div class="upload-price__header-row">
+        <div class="upload-price__title-ico">
+            <img src="/assets/images/collector/camera.svg" alt="Камера" width="22" height="22">
+        </div>
+        <h2 class="upload-price__title">Загрузи фото ценника</h2>
+    </div>
+    <div class="upload-price__sub">Сфоткай ценник на полке — мы распознаем цену и штрихкод автоматически</div>
+
+    <div class="upload-step__zone" [class.drag]="isDragOver"
+         (click)="openGallery()"
+         (dragover)="onDragOver($event)"
+         (dragleave)="onDragLeave($event)"
+         (drop)="onDrop($event)">
+        <div class="upload-step__ico">
+            <img src="/assets/images/collector/upload-arrow.svg" alt="Загрузить" width="32" height="32">
+        </div>
+        <div class="upload-step__zone-title">Перетащи фото сюда</div>
+        <div class="upload-step__zone-hint">или нажми, чтобы выбрать файл</div>
+    </div>
+
+    <div class="upload-step__actions">
+        <button class="upload-step__btn" type="button" (click)="openCamera()">
+            <span class="upload-step__btn-ico">
+                <img src="/assets/images/collector/camera.svg" alt="Камера" width="20" height="20">
+            </span>
+            <span class="upload-step__btn-name">Камера</span>
+        </button>
+        <button class="upload-step__btn" type="button" (click)="openGallery()">
+            <span class="upload-step__btn-ico">
+                <img src="/assets/images/collector/gallery.svg" alt="Галерея" width="20" height="20">
+            </span>
+            <span class="upload-step__btn-name">Галерея</span>
+        </button>
+    </div>
+
+    <input #fileInput type="file" accept="image/*" class="upload-step__file-input" (change)="onFileInput($event)">
+    <input #cameraInput type="file" accept="image/*" capture="environment" class="upload-step__file-input" (change)="onFileInput($event)">
+
+    <div class="upload-step__tips">
+        <span class="upload-step__tips-ico">
+            <img src="/assets/images/collector/tip-icon.svg" alt="Совет" width="18" height="18">
+        </span>
+        <div class="upload-step__tips-text">
+            <b>Совет:</b> Держи телефон ровно, чтобы ценник был в кадре полностью. Хорошее освещение = точнее распознавание!
+        </div>
+    </div>
+</div>

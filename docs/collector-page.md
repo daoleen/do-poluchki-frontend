@@ -61,3 +61,28 @@
 
 - **Скоуп**: Реализация бизнес-логики, доменных моделей, сервиса `RewardService`, динамической подгрузки методов, уровня пользователя и истории подвигов с бесконечным скроллом для экрана «Охотник за ценами».
 - **Тестирование**: Unit-тест для `CollectorHunterComponent` (`collector-hunter.component.spec.ts`) и `RewardService` (`reward.service.spec.ts`). Тест компонента замокан с учётом `provideHttpClient`, `Keycloak` и необходимых пайпов/директив.
+
+---
+
+# 📸 Экран загрузки фото ценника (DP-13)
+
+Модальное окно загрузки фотографии ценника (`UploadPriceComponent` в `src/app/component/collector/upload-price/`), добавленное в рамках тикета DP-13.
+
+## 🏗 Архитектура
+
+1. **Компонент-контейнер** (`UploadPriceComponent`):
+   - Открывается как **Angular Material `MatBottomSheet`** из метода `CollectorHunterComponent.uploadPrice(method: PriceCollectMethod)` (`MatBottomSheet.open(UploadPriceComponent, { data: { method }, panelClass: 'upload-price-sheet' })`).
+   - Данные передаются через `MAT_BOTTOM_SHEET_DATA` (`UploadPriceSheetData` — метод загрузки цены с наградой `reward`).
+   - Управляет текущим шагом: `upload → processing → result → success`; при закрытии (крестик, кнопка завершения, dismiss оверлея) состояние сбрасывается, `ObjectURL` превью освобождается в `ngOnDestroy`.
+   - `standalone: false`, `OnPush`, объявлен в `CollectorModule`.
+2. **Подкомпоненты-шаги** (все `standalone: false`, `OnPush`, лежат рядом с контейнером):
+   - `UploadPriceUploadStepComponent` — drag & drop зона, скрытые `<input type="file" accept="image/*">` (галерея) и с `capture="environment"` (камера), валидация `image/*`, output `fileSelected`.
+   - `UploadPriceProcessingStepComponent` — превью фото (`URL.createObjectURL`), CSS-спиннер, пошаговый чек-лист OCR (1. Загружаем фото, 2. Ищем ценник в кадре, 3. Распознаём текст и цифры, 4. Сверяем со штрихкодом) со статусами `active/done` (600 мс на шаг, интервал очищается в `ngOnDestroy`), output `completed`.
+   - `UploadPriceResultStepComponent` — редактируемые поля распознанных данных (название, цена, штрихкод) с бейджами уверенности OCR (96% / 100%, мок), селектор магазинов (Евроопт, Гиппо, Копеечка, Санта, Соседи), кнопка «Отправить цену» с бейджем «+N ₽» (reward из метода), output `submitted`.
+   - `UploadPriceSuccessStepComponent` — иконка успеха с pop-анимацией, карточка награды (+N очков, прогресс до уровня «Легенда», мок), output `finished` → закрытие bottom sheet.
+3. **Стили BottomSheet**: кастомизация панели через глобальный класс `upload-price-sheet` в `src/styles.scss` (mobile: снизу, скругление `28px 28px 0 0`, max-width 420px; desktop min-width 500px: центрированное окно). Внутренние стили используют токены `src/styles/_variables.scss` (`$accent`, `$accent-strong`, `$bg-warm`, `$main-dark`, `$text-muted`, `$card-border`, `$banner-chip`, `$banner-orange`, `$green-track`, `$green-dark`, `$brown-dark`, `$olive-bg`).
+
+## 📁 Статические ресурсы (дополнение)
+
+Добавлены в `public/assets/images/collector/`:
+- `upload-arrow.svg`, `camera.svg`, `gallery.svg`, `close.svg`, `check.svg`, `location-pin.svg`, `reward-clock.svg`, `success-check.svg` — все с обязательным `xmlns="http://www.w3.org/2000/svg"`.

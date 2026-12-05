@@ -1,0 +1,157 @@
+@use '../../../../../styles/variables' as *;
+
+:host {
+    display: block;
+}
+
+.upload-price__header-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.upload-price__title-ico {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, $banner-chip, $banner-orange);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    img {
+        display: block;
+    }
+}
+
+.upload-price__title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    padding-right: 40px;
+}
+
+.upload-price__sub {
+    font-size: 13px;
+    color: $text-muted;
+    margin-bottom: 18px;
+    line-height: 1.4;
+}
+
+.upload-step__zone {
+    background: $card-white;
+    border: 2px dashed $banner-orange;
+    border-radius: 20px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 14px;
+
+    &:hover,
+    &.drag {
+        border-color: $accent;
+        background: $banner-chip;
+    }
+}
+
+.upload-step__ico {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 12px;
+    background: linear-gradient(135deg, $banner-chip, $banner-orange);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $accent-strong;
+}
+
+.upload-step__zone-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.upload-step__zone-hint {
+    font-size: 12px;
+    color: $text-muted;
+}
+
+.upload-step__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.upload-step__btn {
+    background: $card-white;
+    border: 1.5px solid $card-border;
+    border-radius: 14px;
+    padding: 14px 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+    font-family: $font-main;
+
+    &:active {
+        transform: scale(0.96);
+        border-color: $accent;
+    }
+}
+
+.upload-step__btn-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: $banner-chip;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $accent;
+}
+
+.upload-step__btn-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.upload-step__file-input {
+    display: none;
+}
+
+.upload-step__tips {
+    background: $banner-chip;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: $brown-dark;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    b {
+        color: $brown-dark;
+    }
+}
+
+.upload-step__tips-ico {
+    flex-shrink: 0;
+    margin-top: 1px;
+
+    img {
+        display: block;
+    }
+}
+
+.upload-step__tips-text {
+    flex: 1;
+    min-width: 0;
+}

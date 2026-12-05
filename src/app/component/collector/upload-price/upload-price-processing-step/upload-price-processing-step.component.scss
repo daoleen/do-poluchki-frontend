@@ -1,0 +1,146 @@
+@use '../../../../../styles/variables' as *;
+
+:host {
+    display: block;
+}
+
+.upload-price__header-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.upload-price__title-ico {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, $banner-chip, $banner-orange);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    img {
+        display: block;
+    }
+}
+
+.upload-price__title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    padding-right: 40px;
+}
+
+.upload-price__sub {
+    font-size: 13px;
+    color: $text-muted;
+    margin-bottom: 18px;
+    line-height: 1.4;
+}
+
+.processing-step {
+    text-align: center;
+    padding: 10px 0 0;
+}
+
+.processing-step__preview {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 20px rgba(255, 122, 61, 0.12);
+}
+
+.processing-step__spinner {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 14px;
+    border: 4px solid $banner-chip;
+    border-top-color: $accent;
+    border-radius: 50%;
+    animation: processing-step__spin 0.9s linear infinite;
+}
+
+@keyframes processing-step__spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.processing-step__text {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.processing-step__sub {
+    font-size: 12px;
+    color: $text-muted;
+    margin-bottom: 14px;
+}
+
+.processing-step__list {
+    margin-top: 18px;
+    text-align: left;
+    background: $card-white;
+    border-radius: 14px;
+    padding: 12px 14px;
+}
+
+.processing-step__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 13px;
+    color: $text-muted;
+    transition: color 0.3s;
+
+    &.done {
+        color: $green-dark;
+
+        .processing-step__ico {
+            background: $green-track;
+            color: $card-white;
+        }
+    }
+
+    &.active {
+        color: $accent;
+        font-weight: 600;
+
+        .processing-step__ico {
+            background: $accent;
+            color: $card-white;
+            animation: processing-step__pulse 1s ease infinite;
+        }
+    }
+}
+
+.processing-step__ico {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: $card-border;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 11px;
+
+    img {
+        display: block;
+    }
+}
+
+@keyframes processing-step__pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
