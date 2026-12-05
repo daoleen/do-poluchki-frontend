@@ -129,7 +129,7 @@
           @let product = item.product.product;
 
           <!-- Иконка товара -->
-          <div class="product-cart__comparison-head">
+          <div class="product-cart__comparison-head" [class.product-cart__comparison-head--expanded]="productPricesInShops.has(product.id)" (click)="expandProductPricesInShops(product.id)">
               <div class="product-cart__comparison-icon">
                   <img [src]="product.photoLink" alt="product photo" />
               </div>
@@ -140,8 +140,8 @@
               </div>
 
               <div class="product-cart__comparison-dropdown">
-                  <img *ngIf="!productPricesInShops.has(product.id)" ngSrc="/assets/icons/arrow-right.svg" (click)="expandProductPricesInShops(product.id)" alt="Раскрыть цены в магазинах" height="12" width="12"/>
-                  <img *ngIf="productPricesInShops.has(product.id)" ngSrc="/assets/icons/arrow-down.svg" (click)="expandProductPricesInShops(product.id)" alt="Раскрыть цены в магазинах" height="12" width="12"/>
+                  <img *ngIf="!productPricesInShops.has(product.id)" ngSrc="/assets/icons/arrow-right.svg" alt="Раскрыть цены в магазинах" height="12" width="12"/>
+                  <img *ngIf="productPricesInShops.has(product.id)" ngSrc="/assets/icons/arrow-down.svg" alt="Раскрыть цены в магазинах" height="12" width="12"/>
               </div>
           </div>
 

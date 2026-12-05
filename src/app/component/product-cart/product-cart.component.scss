@@ -499,10 +499,11 @@
   &__comparison-card {
     width: 100%;
     background-color: $card-white;
-    border-radius: 22px;
+    border-radius: 20px;
     border: 1px solid $card-border;
-    padding: 12px;
-    margin-bottom: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    transition: all 0.2s ease;
 
     &:last-child {
       margin-bottom: 0;
@@ -511,20 +512,32 @@
 
   &__comparison-icon {
     flex-shrink: 0;
-    width: 34px;
-    height: 34px;
-    background-color: #F5F0DF;
-    border-radius: 11px;
+    width: 38px;
+    height: 38px;
+    background-color: #F8F5EC;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   }
 
   &__comparison-head {
     display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 12px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0;
+    cursor: pointer;
+
+    &--expanded {
+      margin-bottom: 10px;
+    }
   }
 
   &__comparison-info {
@@ -532,7 +545,7 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
   }
 
   &__comparison-name {
@@ -546,7 +559,7 @@
   }
 
   &__comparison-description {
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 500;
     color: $text-muted;
     white-space: nowrap;
@@ -557,7 +570,18 @@
   &__comparison-dropdown {
     flex-shrink: 0;
     cursor: pointer;
-    margin-top: 8px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #FAF6EE;
+    transition: background-color 0.15s;
+
+    &:hover {
+      background-color: #F0EAD8;
+    }
   }
 
   &__price-row {
