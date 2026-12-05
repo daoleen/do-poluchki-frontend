@@ -1,4 +1,4 @@
-import { MarketplaceProduct } from '../domain/MarketplaceProduct';
+import { MarketplaceProduct } from '../domain/marketplace.product';
 
 
 export class MarketplaceProductModel extends MarketplaceProduct {

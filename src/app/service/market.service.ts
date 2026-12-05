@@ -7,7 +7,7 @@ import { MarketplaceType } from '../enums/marketplace.type';
 import { ConnectedMarketplaceInfo } from '../domain/connected.marketplace.info';
 import { Pageable } from '../domain/pageable';
 import { Slice } from '../domain/slice';
-import { MarketplaceProduct } from '../domain/MarketplaceProduct';
+import { MarketplaceProduct } from '../domain/marketplace.product';
 import { Sort } from '../domain/sort';
 
 

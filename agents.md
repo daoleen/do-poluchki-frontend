@@ -9,6 +9,7 @@
 - **[Руководство по тестированию](docs/testing.md)** — запуск unit- и E2E-тестов (`Vitest`, `Playwright`).
 - **[Главная страница и верстка (DP-6)](docs/main-page.md)** — документация по структуре главной страницы, компоненту `MainComponent`, палитре цветов и дизайн-токенам (Figma), пайпам (`MonthPipe`, `SignedPercentPipe`, `TimeAgoPipe`).
 - **[Страница маркетплейсов (DP-7)](docs/marketplaces-page.md)** — документация по структуре страницы маркетплейсов (`MarketplacesComponent`, `MarketplaceProductCardComponent`, `MarketplaceProductExpandedCardComponent`, `InfiniteScrollDirective`, `MarketService`).
+- **[Корзина и сравнение цен (DP-8)](docs/product-cart-page.md)** — документация по структуре экрана «Корзина и сравнение цен» (`ProductCartComponent`, статические секции, распределение по магазинам, маршрут `route-map.svg`, сравнение цен на товары).
 
 ## ⚠️ Режим реализации задач
 - **Без тестов**: На данный момент тесты не пишем и не проверяем при реализации новых задач.

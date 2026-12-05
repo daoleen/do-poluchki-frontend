@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MarketplaceProductExpandedCardComponent } from './marketplace-product-expanded-card.component';
 import { MarketplaceProductModel } from '../../model/MarketplaceProductModel';
-import { MarketplaceProduct } from '../../domain/MarketplaceProduct';
+import { MarketplaceProduct } from '../../domain/marketplace.product';
 import { MarketplaceType } from '../../enums/marketplace.type';
 import { Currency } from '../../enums/currency';
 
