@@ -28,18 +28,16 @@
         <span class="product-cart__segment-selected-text">Где дешевле</span>
       </div>
     </div>
-    <button class="product-cart__segment-button">
-      <span class="product-cart__segment-button-text">Магазины · {{ shoppingCart.shopsCount }}</span>
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <div class="product-cart__segment-button">
+      <select class="product-cart__segment-select" [(ngModel)]="selectedShopFilter" (change)="onShopSelectChanged()">
+        <option [ngValue]="null" selected>Магазины · {{ shoppingCart.shopsCount }}</option>
+        <option *ngFor="let shop of shoppingCart.shops" [ngValue]="shop">{{ shop.name }}</option>
+      </select>
+      <span class="product-cart__segment-button-text">{{ selectedShopFilter?.name || ('Магазины · ' + shoppingCart.shopsCount) }}</span>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" class="product-cart__segment-chevron">
         <path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="#8A7B70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-
-        <!-- TODO вместо этого сделать через выпадающий список (этот выпадающий список нужно закостамайзить чтобы выглядело как сейчас),
-            в этом же select сверху должна показываться product-cart__segment-button-text (количество магазинов) -->
-        <select class="product-cart__segment-button-text">
-            <option *ngFor="let shop of shoppingCart.shops">{{ shop.name }}</option>
-        </select>
-    </button>
+    </div>
   </div>
 
   <!-- Итог оптимизации -->

@@ -8,6 +8,7 @@ import { GroceryProductShopPrice } from '../../domain/grocery.product.shop.price
 import { GroceryProduct } from '../../domain/grocery.product';
 import { ShoppingCartItem } from '../../domain/shopping.cart.item';
 import { ShoppingCartShopItems } from '../../model/shopping.cart.shop.items';
+import { Shop } from '../../domain/shop';
 
 
 @Component({
@@ -27,6 +28,7 @@ export class ProductCartComponent implements OnInit {
         '#EB984E', '#AF7AC5', '#5499C7', '#48C9B0', '#F4D03F'
     ];
 
+    selectedShopFilter: Shop = null;
     shoppingCart: ShoppingCart = null;
     productPricesInShops: Map<number, Array<GroceryProductShopPrice>> = new Map<number, Array<GroceryProductShopPrice>>();
     expandedShopItems: ShoppingCartShopItems = null;
@@ -87,6 +89,12 @@ export class ProductCartComponent implements OnInit {
             this.expandedShopItems = shopItems;
         }
 
+        this.cdRef.markForCheck();
+    }
+
+
+    onShopSelectChanged(): void {
+        // TODO: логика фильтрации
         this.cdRef.markForCheck();
     }
 
