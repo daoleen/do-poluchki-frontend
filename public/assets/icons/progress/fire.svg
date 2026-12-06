@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+    <defs>
+        <linearGradient id="bagFill" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+            <stop offset="100%" stop-color="#FFF3C4" stop-opacity="0.92"/>
+        </linearGradient>
+        <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="2.5"/>
+            <feOffset dx="0" dy="3" result="offsetblur"/>
+            <feComponentTransfer>
+                <feFuncA type="linear" slope="0.22"/>
+            </feComponentTransfer>
+            <feMerge>
+                <feMergeNode/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- ФИНИШНАЯ ЛЕНТА (разорванная пакетом) -->
+    <g filter="url(#softShadow)">
+        <!-- Левая палочка -->
+        <rect x="28" y="40" width="6" height="110" rx="3" fill="#FFFFFF"/>
+        <circle cx="31" cy="40" r="6" fill="#FFFFFF"/>
+        <!-- Правая палочка -->
+        <rect x="166" y="40" width="6" height="110" rx="3" fill="#FFFFFF"/>
+        <circle cx="169" cy="40" r="6" fill="#FFFFFF"/>
+
+        <!-- Лента (разорвана в центре) -->
+        <!-- Левая часть -->
+        <path d="M 34 85 Q 60 80 85 90 L 92 95 L 85 100 Q 60 92 34 95 Z"
+              fill="#FFFFFF" opacity="0.95"/>
+        <!-- Правая часть -->
+        <path d="M 166 85 Q 140 80 115 90 L 108 95 L 115 100 Q 140 92 166 95 Z"
+              fill="#FFFFFF" opacity="0.95"/>
+        <!-- Клеточки на ленте (шахматный узор финиша) -->
+        <g fill="#FFE082" opacity="0.7">
+            <rect x="42" y="86" width="5" height="4"/>
+            <rect x="52" y="86" width="5" height="4"/>
+            <rect x="62" y="87" width="5" height="4"/>
+            <rect x="72" y="88" width="5" height="4"/>
+            <rect x="47" y="91" width="5" height="4"/>
+            <rect x="57" y="91" width="5" height="4"/>
+            <rect x="67" y="92" width="5" height="4"/>
+            <rect x="77" y="93" width="5" height="4"/>
+
+            <rect x="123" y="88" width="5" height="4"/>
+            <rect x="133" y="87" width="5" height="4"/>
+            <rect x="143" y="86" width="5" height="4"/>
+            <rect x="153" y="86" width="5" height="4"/>
+            <rect x="118" y="93" width="5" height="4"/>
+            <rect x="128" y="92" width="5" height="4"/>
+            <rect x="138" y="91" width="5" height="4"/>
+            <rect x="148" y="91" width="5" height="4"/>
+        </g>
+    </g>
+
+    <!-- БЕГУЩИЙ ПАКЕТ (рвёт ленту!) -->
+    <g filter="url(#softShadow)" transform="translate(100, 100)">
+        <!-- Ручки пакета -->
+        <path d="M -16 -32 Q -16 -44 0 -44 Q 16 -44 16 -32"
+              stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+        <!-- Тело пакета -->
+        <path d="M -22 -32 L 22 -32 L 20 18 L -20 18 Z"
+              fill="url(#bagFill)" stroke="#FFFFFF" stroke-width="2"/>
+
+        <!-- Блик -->
+        <path d="M -16 -26 L -14 12" stroke="#FFFFFF" stroke-width="2" opacity="0.5" stroke-linecap="round"/>
+
+        <!-- Продукт выглядывает сверху -->
+        <circle cx="0" cy="-30" r="7" fill="#FFFFFF"/>
+        <circle cx="-2" cy="-32" r="1.5" fill="#FFE082" opacity="0.7"/>
+
+        <!-- НОГИ (бегущие!) -->
+        <!-- Левая нога (впереди) -->
+        <path d="M -10 18 L -18 35 L -22 38"
+              stroke="#FFFFFF" stroke-width="4" fill="none"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Правая нога (сзади, согнута) -->
+        <path d="M 10 18 L 14 28 L 6 34"
+              stroke="#FFFFFF" stroke-width="4" fill="none"
+              stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Кроссовки -->
+        <ellipse cx="-22" cy="39" rx="4" ry="2" fill="#FFFFFF"/>
+        <ellipse cx="6" cy="35" rx="4" ry="2" fill="#FFFFFF"/>
+    </g>
+
+    <!-- ЛОКОМОТИВНЫЕ ИСКРЫ (пакет разогнался!) -->
+    <g fill="#FFFFFF" opacity="0.9">
+        <path d="M 55 130 L 50 135 L 55 140 L 60 135 Z"/>
+        <circle cx="48" cy="125" r="2"/>
+        <circle cx="42" cy="138" r="1.5"/>
+        <path d="M 145 130 L 150 135 L 145 140 L 140 135 Z"/>
+        <circle cx="152" cy="125" r="2"/>
+        <circle cx="158" cy="138" r="1.5"/>
+    </g>
+
+    <!-- КОНФЕТТИ (праздник!) -->
+    <g opacity="0.95">
+        <rect x="40" y="55" width="5" height="5" fill="#FFFFFF" transform="rotate(25 42.5 57.5)"/>
+        <rect x="155" y="60" width="5" height="5" fill="#FFFFFF" transform="rotate(-20 157.5 62.5)"/>
+        <circle cx="25" cy="75" r="2.5" fill="#FFFFFF"/>
+        <circle cx="175" cy="75" r="2.5" fill="#FFFFFF"/>
+        <rect x="35" y="165" width="4" height="4" fill="#FFFFFF" transform="rotate(45 37 167)"/>
+        <rect x="160" y="160" width="4" height="4" fill="#FFFFFF" transform="rotate(-30 162 162)"/>
+    </g>
+
+    <!-- "90%+" — финишный счёт -->
+    <g transform="translate(100, 175)" filter="url(#softShadow)">
+        <text x="0" y="0" text-anchor="middle"
+              font-family="-apple-system, sans-serif"
+              font-size="18" font-weight="900"
+              fill="#FFFFFF">90%+</text>
+    </g>
+</svg>

@@ -1,0 +1,148 @@
+<div class="shopping-list">
+    <div class="shopping-list__container">
+
+        <!-- Шапка -->
+        <header class="shopping-list__header">
+            <div class="shopping-list__header-main">
+                <div class="shopping-list__header-icon">
+<!--                    <img ngSrc="/assets/icons/shopping_minicart.ico" alt="Список покупок" width="30" height="30" />-->
+                    <img ngSrc="/assets/icons/add-shopping-item.svg" alt="Список покупок" width="50" height="50" />
+                </div>
+                <div class="shopping-list__header-text">
+                    <h1 class="shopping-list__title">Список покупок</h1>
+                    <p class="shopping-list__subtitle">На неделю · {{ productsCount }} товаров</p>
+                </div>
+            </div>
+            <button class="shopping-list__add-product" type="button" aria-label="Добавить позицию" (click)="openAddItemSheet()">
+                <img ngSrc="/assets/icons/plus.svg" alt="Add position" width="22" height="22" />
+            </button>
+        </header>
+
+        <!-- Переключатель режимов -->
+        <div class="shopping-list__segment">
+            <div class="shopping-list__segment-control">
+                <div class="shopping-list__segment-selected">
+                    <span class="shopping-list__segment-selected-text">Список · {{ productsCount }}</span>
+                </div>
+                <a class="shopping-list__segment-item" [routerLink]="['/cart']">Где дешевле</a>
+            </div>
+        </div>
+
+        <!-- Карточка прогресса -->
+        <div class="shopping-list__progress-card">
+            <div class="shopping-list__progress-top">
+                <div>
+                    <div class="shopping-list__progress-title">На неделю</div>
+                    <div class="shopping-list__progress-subtitle">Собрано {{ boughtCount }} из {{ productsCount }} позиций</div>
+                </div>
+                <div class="shopping-list__progress-emoji">
+                    <img [src]="progress.iconUrl" alt="Прогресс" width="36" height="36" />
+                </div>
+            </div>
+            <div class="shopping-list__progress-bar-wrap">
+                <div class="shopping-list__progress-bar" [style.width.%]="boughtPercent"></div>
+            </div>
+            <div class="shopping-list__progress-stats">
+                <span>{{ boughtPercent }}% собрано</span>
+                <span>Осталось: {{ productsCount - boughtCount }}</span>
+            </div>
+            <div class="shopping-list__progress-motivation">{{ progress.motivation }}</div>
+        </div>
+
+        <!-- Поиск -->
+        <div class="shopping-list__search-wrap">
+            <img class="shopping-list__search-icon" ngSrc="/assets/icons/search.svg" alt="Поиск" width="18" height="18" />
+            <input
+                class="shopping-list__search-input"
+                type="text"
+                placeholder="Найти в списке..."
+                [(ngModel)]="searchQuery"
+                (ngModelChange)="onSearchChanged()" />
+        </div>
+
+        <!-- Фильтр-чипсы категорий -->
+        <div class="shopping-list__categories">
+            <div class="shopping-list__cat-chip" [class.shopping-list__cat-chip--active]="null === selectedCategory" (click)="selectCategory(null)">
+                <span>Все</span>
+                <span class="shopping-list__cat-count">{{ productsCount }}</span>
+            </div>
+
+            @for (group of productGroups; track group.category.id) {
+                <div class="shopping-list__cat-chip" [class.shopping-list__cat-chip--active]="group.category === selectedCategory" (click)="selectCategory(group.category)">
+                    <img [src]="group.category.imageUrl" [alt]="group.category.name" />
+                    <span>{{ group.category.name }}</span>
+                    <span class="shopping-list__cat-count">{{ group.items.length }}</span>
+                </div>
+            }
+        </div>
+
+        <!-- Список товаров -->
+        <div class="shopping-list__items">
+            @if (filteredProductGroups.length === 0) {
+                <div class="shopping-list__empty-state">
+                    <div class="shopping-list__empty-emoji"><img ngSrc="/assets/icons/shopping_minicart.ico" alt="Список покупок" width="70" height="70" /></div>
+                    <h3 class="shopping-list__empty-title">Ничего не найдено</h3>
+                    <p class="shopping-list__empty-text">Попробуй изменить фильтр или добавь новую позицию</p>
+                </div>
+            } @else {
+                @for (group of filteredProductGroups; track group.category.id) {
+                    <div class="shopping-list__cat-group">
+                        <div class="shopping-list__cat-group-header">
+                            <span class="shopping-list__cat-group-dot"></span>
+                            <img [src]="group.category.imageUrl" [alt]="group.category.name" />
+                            {{ group.category.name }} · {{ group.items.length }}
+                        </div>
+                        <div *ngFor="let item of group.items"
+                                class="shopping-list__item"
+                                [class.shopping-list__item--checked]="!item.active"
+                                (click)="toggleItem(item)">
+                            <div class="shopping-list__item-emoji">
+                                <img [src]="item.imageUrl" [alt]="item.name" />
+                            </div>
+                            <div class="shopping-list__item-info">
+                                <div class="shopping-list__item-name">{{ item.name }}</div>
+                                <div class="shopping-list__item-meta">
+                                    <span class="shopping-list__item-qty">{{ item.count }} шт.</span>
+                                    @if (item.hint) {
+                                        <span class="shopping-list__item-hint">{{ item.hint }}</span>
+                                    }
+                                </div>
+                            </div>
+                            <div class="shopping-list__checkbox">
+                                <img class="shopping-list__checkbox-check" src="/assets/icons/check-white.svg" alt="" width="16" height="16" />
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+
+        <!-- Кнопка добавления (FAB) -->
+        <button class="shopping-list__fab" type="button" (click)="openAddItemSheet()">
+            <img ngSrc="/assets/icons/plus.svg" alt="" width="20" height="20" />
+            <span>Добавить позицию</span>
+        </button>
+    </div>
+
+    <!-- Конфетти -->
+    @if (confettiPieces.length > 0) {
+        <div class="shopping-list__confetti">
+            @for (piece of confettiPieces; track $index) {
+                <div
+                    class="shopping-list__confetti-piece"
+                    [style.left.%]="piece.left"
+                    [style.background]="piece.color"
+                    [style.animation-delay.s]="piece.delay"
+                    [style.animation-duration.s]="piece.duration"
+                    [style.border-radius]="piece.borderRadius"></div>
+            }
+        </div>
+    }
+
+    <!-- Тост -->
+    <div class="shopping-list__toast" [class.shopping-list__toast--show]="toastVisible">
+        @if (toastText) {
+            <span>{{ toastText }}</span>
+        }
+    </div>
+</div>

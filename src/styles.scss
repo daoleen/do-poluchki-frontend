@@ -222,6 +222,25 @@ app-not-found {
     }
 }
 
+/* BottomSheet добавления позиции в список покупок (AddShoppingItemSheetComponent) */
+.shopping-item-sheet {
+    .mat-bottom-sheet-container {
+        padding: 0;
+        background: #FFF8EC;
+        border-radius: 28px 28px 0 0;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    @media (min-width: 500px) {
+        .mat-bottom-sheet-container {
+            border-radius: 28px;
+            margin-bottom: 20px;
+            max-height: 85vh;
+        }
+    }
+}
+
 /* Fix Angular Material tooltip background styling */
 .mat-mdc-tooltip .mdc-tooltip__surface {
   background-color: rgba(45, 42, 50, 0.9) !important;

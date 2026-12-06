@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+    <defs>
+        <linearGradient id="paperGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#FFF0DB"/>
+        </linearGradient>
+        <linearGradient id="appleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FF9A5E"/>
+            <stop offset="100%" stop-color="#E85A1F"/>
+        </linearGradient>
+        <linearGradient id="plusGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFD23F"/>
+            <stop offset="100%" stop-color="#FF7A3D"/>
+        </linearGradient>
+        <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+            <feOffset dx="0" dy="4" result="offsetblur"/>
+            <feComponentTransfer>
+                <feFuncA type="linear" slope="0.18"/>
+            </feComponentTransfer>
+            <feMerge>
+                <feMergeNode/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- БЛОКНОТ СО СПИСКОМ (основа) -->
+    <g filter="url(#softShadow)" transform="translate(30, 40)">
+        <!-- Тело блокнота -->
+        <rect x="0" y="0" width="110" height="130" rx="12" fill="url(#paperGrad)" stroke="#FFD23F" stroke-width="2"/>
+
+        <!-- Спираль сверху (как у настоящего блокнота) -->
+        <g fill="#FF7A3D">
+            <circle cx="20" cy="0" r="4"/>
+            <circle cx="40" cy="0" r="4"/>
+            <circle cx="60" cy="0" r="4"/>
+            <circle cx="80" cy="0" r="4"/>
+            <circle cx="100" cy="0" r="4"/>
+        </g>
+
+        <!-- Заголовок блокнота -->
+        <rect x="14" y="16" width="50" height="6" rx="3" fill="#FF7A3D" opacity="0.85"/>
+        <rect x="14" y="26" width="30" height="4" rx="2" fill="#FFD23F" opacity="0.8"/>
+
+        <!-- Готовые строки списка (отмечены галочками) -->
+        <!-- Строка 1 -->
+        <g transform="translate(14, 42)">
+            <circle cx="6" cy="6" r="6" fill="#4CAF50"/>
+            <path d="M 3 6 L 5.5 8.5 L 9 4" stroke="#FFFFFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="18" y="4" width="55" height="3" rx="1.5" fill="#8A8690" opacity="0.4"/>
+        </g>
+        <!-- Строка 2 -->
+        <g transform="translate(14, 62)">
+            <circle cx="6" cy="6" r="6" fill="#4CAF50"/>
+            <path d="M 3 6 L 5.5 8.5 L 9 4" stroke="#FFFFFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="18" y="4" width="45" height="3" rx="1.5" fill="#8A8690" opacity="0.4"/>
+        </g>
+        <!-- Строка 3 -->
+        <g transform="translate(14, 82)">
+            <circle cx="6" cy="6" r="6" fill="#4CAF50"/>
+            <path d="M 3 6 L 5.5 8.5 L 9 4" stroke="#FFFFFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="18" y="4" width="50" height="3" rx="1.5" fill="#8A8690" opacity="0.4"/>
+        </g>
+
+        <!-- ПУСТАЯ строка — туда "приземлится" продукт -->
+        <g transform="translate(14, 102)">
+            <circle cx="6" cy="6" r="6" fill="none" stroke="#FF7A3D" stroke-width="2" stroke-dasharray="3 2"/>
+            <rect x="18" y="4" width="40" height="3" rx="1.5" fill="#FF7A3D" opacity="0.3"/>
+            <rect x="18" y="9" width="25" height="2" rx="1" fill="#FF7A3D" opacity="0.2"/>
+        </g>
+    </g>
+
+    <!-- ЯБЛОЧКО, которое "влетает" в пустую строку -->
+    <g filter="url(#softShadow)" transform="translate(155, 95)">
+        <!-- Движение — штришки "влета" -->
+        <path d="M 22 -8 L 14 -6 M 24 0 L 15 0 M 22 8 L 14 6"
+              stroke="#FF7A3D" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+        <!-- Тело яблока -->
+        <circle cx="0" cy="0" r="16" fill="url(#appleGrad)"/>
+        <!-- Блик -->
+        <ellipse cx="-5" cy="-5" rx="4" ry="6" fill="#FFFFFF" opacity="0.5"/>
+        <circle cx="-6" cy="-7" r="1.5" fill="#FFFFFF" opacity="0.8"/>
+        <!-- Хвостик -->
+        <path d="M 0 -16 L 0 -20" stroke="#5D4037" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Листик -->
+        <path d="M 0 -19 Q 5 -22 8 -18 Q 5 -16 0 -19 Z" fill="#4CAF50"/>
+    </g>
+
+    <!-- БОЛЬШОЙ ПЛЮС (символ добавления) -->
+    <g transform="translate(155, 45)" filter="url(#softShadow)">
+        <circle cx="0" cy="0" r="22" fill="url(#plusGrad)"/>
+        <!-- Внутренний круг (светлее) -->
+        <circle cx="0" cy="0" r="18" fill="#FFD23F" opacity="0.3"/>
+        <!-- Плюс -->
+        <rect x="-10" y="-2.5" width="20" height="5" rx="2.5" fill="#FFFFFF"/>
+        <rect x="-2.5" y="-10" width="5" height="20" rx="2.5" fill="#FFFFFF"/>
+        <!-- Блик -->
+        <circle cx="-6" cy="-6" r="3" fill="#FFFFFF" opacity="0.5"/>
+    </g>
+
+    <!-- ИСКРЫ "МАГИИ ДОБАВЛЕНИЯ" -->
+    <g fill="#FF7A3D" opacity="0.85">
+        <path d="M 135 75 L 137 80 L 142 82 L 137 84 L 135 89 L 133 84 L 128 82 L 133 80 Z"/>
+        <circle cx="175" cy="125" r="2.5"/>
+        <circle cx="125" cy="130" r="2"/>
+    </g>
+    <g fill="#FFD23F" opacity="0.9">
+        <circle cx="180" cy="70" r="2"/>
+        <circle cx="140" cy="145" r="1.8"/>
+    </g>
+
+    <!-- Карандаш сверху (пишет новую строку) -->
+    <g transform="translate(100, 155) rotate(-30)" filter="url(#softShadow)">
+        <rect x="0" y="0" width="40" height="9" rx="1.5" fill="#FFD23F"/>
+        <rect x="0" y="0" width="40" height="3" fill="#FFE082"/>
+        <polygon points="40,0 40,9 49,4.5" fill="#FFE0B8"/>
+        <polygon points="45,2 45,7 49,4.5" fill="#2D2A32"/>
+        <rect x="-5" y="0" width="5" height="9" rx="1.5" fill="#FF7A3D"/>
+        <!-- Блик на карандаше -->
+        <rect x="5" y="1" width="20" height="1.5" fill="#FFFFFF" opacity="0.5"/>
+    </g>
+</svg>

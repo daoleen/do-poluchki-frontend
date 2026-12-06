@@ -10,6 +10,7 @@
 - **[Главная страница и верстка (DP-6)](docs/main-page.md)** — документация по структуре главной страницы, компоненту `MainComponent`, палитре цветов и дизайн-токенам (Figma), пайпам (`MonthPipe`, `SignedPercentPipe`, `TimeAgoPipe`).
 - **[Страница маркетплейсов (DP-7)](docs/marketplaces-page.md)** — документация по структуре страницы маркетплейсов (`MarketplacesComponent`, `MarketplaceProductCardComponent`, `MarketplaceProductExpandedCardComponent`, `InfiniteScrollDirective`, `MarketService`).
 - **[Корзина и сравнение цен (DP-8)](docs/product-cart-page.md)** — документация по структуре экрана «Корзина и сравнение цен» (`ProductCartComponent`, статические секции, распределение по магазинам, маршрут `route-map.svg`, сравнение цен на товары).
+- **[Список покупок (DP-9)](docs/shopping-list-page.md)** — документация по структуре экрана «Список покупок» (`ShoppingListComponent`, signals + computed, вычеркивание позиций, прогресс и конфетти, поиск и чипсы категорий, модалка добавления, маршрут `/list`).
 - **[Экран предзагрузки (DP-5)](docs/splash-screen.md)** — документация по SplashScreen (`SplashScreenComponent`, `SplashScreenService`, тайминги показа, ассеты, дисклеймер).
 - **[Охотник за ценами (DP-12), загрузка фото (DP-13) и экран результата (DP-14)](docs/collector-page.md)** — документация по структуре экрана «Охотник за ценами» (`CollectorHunterComponent`), модальному экрану загрузки фото (`UploadPriceComponent`) и экрану результата распознавания (`OcrRecognitionResultComponent`).
 

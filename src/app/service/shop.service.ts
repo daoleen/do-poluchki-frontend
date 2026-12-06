@@ -2,6 +2,7 @@ import { Service } from '@angular/core';
 import { Shop } from '../domain/shop';
 import { Observable, of } from 'rxjs';
 import { ShopDivision } from '../domain/shop.division';
+import { GroceryProductCategory } from '../domain/grocery.product.category';
 
 
 @Service()
@@ -19,9 +20,17 @@ export class ShopService {
 
     public static AVAILABLE_SHOP_DIVISIONS: Array<ShopDivision> = [
         new ShopDivision(1, ShopService.AVAILABLE_SHOPS[0], 'Минск, Казинца, 12А'),
-        new ShopDivision(2, ShopService.AVAILABLE_SHOPS[1], 'Минск, Коласа, 17А'),
-
+        new ShopDivision(2, ShopService.AVAILABLE_SHOPS[1], 'Минск, Коласа, 17А')
     ]
+
+
+    public static AVAILABLE_PRODUCT_CATEGORIES: Array<GroceryProductCategory> = [
+        new GroceryProductCategory(1, 'Молочное', '/assets/images/collector/history-milk.svg'),
+        new GroceryProductCategory(2, 'Мясо и рыба', null),
+        new GroceryProductCategory(3, 'Овощи и фрукты', null),
+        new GroceryProductCategory(4, 'Хлеб и бакалея', '/assets/images/collector/history-bread.svg'),
+        new GroceryProductCategory(5, 'Другое', null),
+    ];
 
 
     getAvailableShops(): Observable<Array<Shop>> {

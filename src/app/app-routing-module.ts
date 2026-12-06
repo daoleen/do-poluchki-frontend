@@ -6,6 +6,7 @@ import { MainComponent } from './component/main/main.component';
 import { MarketplacesComponent } from './component/marketplaces/marketplaces.component';
 import { ProductCartComponent } from './component/product-cart/product-cart.component';
 import { CollectorModule } from './component/collector/collector-module';
+import { ShoppingListComponent } from './component/shopping-list/shopping-list.component';
 
 
 const routes: Routes = [
@@ -26,6 +27,11 @@ const routes: Routes = [
     {
         path: 'cart',
         component: ProductCartComponent,
+        canActivate: [UserGuard]
+    },
+    {
+        path: 'shopping-list',
+        component: ShoppingListComponent,
         canActivate: [UserGuard]
     },
     {

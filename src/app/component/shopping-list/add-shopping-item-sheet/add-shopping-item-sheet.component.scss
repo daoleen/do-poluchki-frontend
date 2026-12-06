@@ -1,0 +1,107 @@
+@use '../../../../styles/variables' as *;
+
+.add-item-sheet {
+    padding: 20px;
+    box-sizing: border-box;
+
+    // Компонент рендерится в оверлее вне .shopping-list, поэтому box-sizing нужно задать здесь
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    &__handle {
+        width: 40px;
+        height: 4px;
+        background-color: $card-border;
+        border-radius: 2px;
+        margin: 0 auto 16px;
+    }
+
+    &__title {
+        font-size: 20px;
+        font-weight: 800;
+        margin-bottom: 16px;
+        text-align: center;
+
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    &__field {
+        margin-bottom: 12px;
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: $text-muted;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid $card-border;
+            border-radius: 12px;
+            background-color: $card-white;
+            font-family: $font-main;
+            font-size: 15px;
+            color: $main-dark;
+            outline: none;
+            transition: border-color 0.2s;
+
+            &:focus {
+                border-color: $accent;
+            }
+        }
+    }
+
+    &__row {
+        display: flex;
+        gap: 8px;
+
+        .add-item-sheet__field {
+            flex: 1;
+            min-width: 0;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    &__btn {
+        flex: 1;
+        padding: 14px;
+        border: none;
+        border-radius: 14px;
+        font-family: $font-main;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.15s;
+
+        &:active {
+            transform: scale(0.97);
+        }
+
+        &--primary {
+            background-color: $accent;
+            color: $card-white;
+        }
+
+        &--secondary {
+            background-color: $card-white;
+            color: $main-dark;
+            border: 2px solid $card-border;
+        }
+    }
+}
