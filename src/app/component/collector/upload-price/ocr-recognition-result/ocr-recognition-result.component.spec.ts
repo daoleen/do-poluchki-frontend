@@ -52,7 +52,7 @@ describe('OcrRecognitionResultComponent', () => {
     it('should reset data when switching to manual mode', () => {
         component.setMode(OcrRecognitionMode.MANUAL);
         expect(component.ocrProductResult.ocrRecognitionMode).toBe(OcrRecognitionMode.MANUAL);
-        expect(component.selectedShop).toBeNull();
+        expect(component.ocrProductResult.shopDivision).toBeNull();
         expect(component.ocrProductResult.regularPrice).toBeNull();
     });
 });
