@@ -1,0 +1,603 @@
+<div class="ocr-result__container">
+  <!-- Header -->
+  <div class="ocr-result__header">
+    <div class="ocr-result__head-row">
+      <button class="ocr-result__round-btn" type="button" (click)="goback()">
+        <span class="ocr-ico ocr-ico--back ocr-result__round-btn-icon"></span>
+      </button>
+      <div class="ocr-result__head-titles">
+        <h1 class="ocr-result__title">Результат распознавания</h1>
+        <p class="ocr-result__subtitle">Проверьте данные перед отправкой</p>
+      </div>
+      <button class="ocr-result__round-btn" type="button">
+        <span class="ocr-ico ocr-ico--help ocr-result__round-btn-icon"></span>
+      </button>
+    </div>
+    <div class="ocr-result__badge-row">
+      <div class="ocr-result__status-badge" [ngClass]="{
+        'ocr-result__status-badge--success': ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.SUCCESS,
+        'ocr-result__status-badge--partial': ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.PARTIAL,
+        'ocr-result__status-badge--manual': ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.MANUAL
+      }">
+        <span class="ocr-ico ocr-result__status-icon"
+              [ngClass]="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.SUCCESS ? 'ocr-ico--check-c' : (ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.PARTIAL ? 'ocr-ico--alert' : 'ocr-ico--x-c')"></span>
+        <span class="ocr-result__status-text" *ngIf="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.SUCCESS">Распознано успешно</span>
+        <span class="ocr-result__status-text" *ngIf="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.PARTIAL">Распознано частично</span>
+        <span class="ocr-result__status-text" *ngIf="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.MANUAL">Требуется ручной ввод</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ocr-result__content">
+    <!-- Demo switcher -->
+    <div class="ocr-result__switcher">
+      <button
+        *ngFor="let option of switcherOptions"
+        [class.on]="ocrProductResult.ocrRecognitionMode === option.value"
+        (click)="setMode(option.value)"
+        class="ocr-result__switcher-option">
+        <span class="ocr-ico ocr-result__switcher-icon" [ngClass]="'ocr-ico--' + option.icon"></span>
+        {{ option.label }}
+      </button>
+    </div>
+
+    <!-- ============ STATE 1: SUCCESS ============ -->
+    <div class="ocr-result__mode-content">
+      <div class="ocr-result__banner"
+           [class.ocr-result__banner--success]="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.SUCCESS"
+           [class.ocr-result__banner--warn]="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.PARTIAL"
+           [class.ocr-result__banner--err]="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.MANUAL"
+      >
+        <div class="ocr-result__banner-ico">
+          <span class="ocr-ico"
+                [class.ocr-ico--spark]="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.SUCCESS"
+                [class.ocr-ico--alert]="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.PARTIAL"
+                [class.ocr-ico--pencil]="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.MANUAL"
+          ></span>
+        </div>
+        <div class="ocr-result__banner-text">
+            <ng-container *ngIf="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.SUCCESS">
+                <b>Отличное фото! Всё чётко</b>
+                <span>Ценник читается на {{ ocrProductResult.totalConfidence }}% — проверь и отправляй</span>
+            </ng-container>
+
+            <ng-container *ngIf="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.PARTIAL">
+                <b>Распознано частично</b>
+                <span>Некоторые элементы прочитать не удалось — введите их вручную</span>
+            </ng-container>
+
+            <ng-container *ngIf="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.MANUAL">
+                <b>Не удалось распознать</b>
+                <span>Фото тёмное и размытое. Введите данные руками — это тоже полезно!</span>
+            </ng-container>
+        </div>
+      </div>
+
+      <!-- Price photo -->
+      <div class="ocr-result__photo">
+        <img src="/assets/images/collector/price-photo{{ (ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.MANUAL) ? '-dark' : '' }}.svg" alt="Ценник" class="ocr-result__photo-scene">
+        <div class="ocr-result__chip ocr-result__chip--photo">
+          <span class="ocr-ico ocr-ico--image ocr-result__chip-icon"></span>
+          Фото ценника
+        </div>
+        <div class="ocr-result__chip ocr-result__chip--conf"
+             [class.ocr-result__chip--success]="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.SUCCESS"
+             [class.ocr-result__chip--warn]="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.PARTIAL"
+             [class.ocr-result__chip--err]="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.MANUAL"
+        >
+          <span class="ocr-ico ocr-ico--bolt-fill ocr-result__chip-icon"></span>
+          {{ ocrProductResult.totalConfidence }}%
+        </div>
+        <div *ngIf="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.PARTIAL" class="ocr-result__photo-blur-spot">
+          <span>?</span>
+        </div>
+        <div class="ocr-result__photo-actions">
+<!--          <button class="ocr-result__mini-btn" type="button">-->
+<!--            <span class="ocr-ico ocr-ico&#45;&#45;image ocr-result__mini-btn-icon"></span>-->
+<!--            Открыть-->
+<!--          </button>-->
+          <button class="ocr-result__mini-btn" type="button" (click)="goback()">
+            <span class="ocr-ico ocr-ico--camera ocr-result__mini-btn-icon"></span>
+            Переснять
+          </button>
+        </div>
+      </div>
+
+      <!-- Recognized data card -->
+      <div class="ocr-result__card">
+        <div class="ocr-result__card-title">
+          <span class="ocr-ico ocr-ico--tag ocr-result__card-title-icon"></span>
+            {{ (ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.MANUAL) ? 'Введите данные вручную' : 'Распознанные данные' }}
+        </div>
+
+        <!-- Barcode -->
+        <div class="ocr-result__field">
+          <div class="ocr-result__flabel">
+            <span>Штрихкод</span>
+            <span *ngIf="ocrProductResult.barcodeConfidence >= OcrProductResult.MIDDLE_CONFIDENCE" class="ocr-result__conf ocr-result__conf--{{ getConfidencePostfix(ocrProductResult.barcodeConfidence) }}">
+              <span class="ocr-ico ocr-ico--check ocr-result__conf-icon"></span>
+              {{ ocrProductResult.barcodeConfidence }}%
+            </span>
+
+            <span *ngIf="ocrProductResult.barcodeConfidence < OcrProductResult.MIDDLE_CONFIDENCE" class="ocr-result__conf ocr-result__conf--{{ getConfidencePostfix(ocrProductResult.barcodeConfidence) }}">
+              <span class="ocr-ico ocr-ico--x ocr-result__conf-icon"></span>
+              не распознан
+            </span>
+          </div>
+          <div class="ocr-result__barcode-row">
+            <input
+              [(ngModel)]="ocrProductResult.barcode"
+              type="text"
+              class="ocr-result__inp ocr-result__inp--mono"
+              [class.ocr-result__inp--manual]="ocrProductResult.barcodeConfidence < OcrProductResult.MIDDLE_CONFIDENCE"
+              placeholder="Введите штрихкод"
+              readonly />
+            <img src="/assets/images/collector/barcode-visual.svg" alt="Штрихкод" class="ocr-result__bc-visual">
+          </div>
+          <div *ngIf="ocrProductResult.barcodeConfidence >= OcrProductResult.MIDDLE_CONFIDENCE" class="ocr-result__hint">
+            <span class="ocr-ico ocr-ico--check-c ocr-result__hint-icon"></span>
+            <span>Товар найден в базе: «{{ ocrProductResult.name }}»</span>
+          </div>
+            <div *ngIf="ocrProductResult.barcodeConfidence < OcrProductResult.MIDDLE_CONFIDENCE" class="ocr-result__hint">
+                <span class="ocr-ico ocr-ico--bulb ocr-result__hint-icon"></span>
+                <span>Штрихкод очень важен для идентификации товара</span>
+            </div>
+        </div>
+
+        <!-- Product name -->
+        <div class="ocr-result__field">
+          <div class="ocr-result__flabel">
+            <span>Название товара</span>
+            <span *ngIf="ocrProductResult.nameConfidence >= OcrProductResult.MIDDLE_CONFIDENCE" class="ocr-result__conf ocr-result__conf--{{ getConfidencePostfix(ocrProductResult.nameConfidence) }}">
+              <span class="ocr-ico ocr-ico--check ocr-result__conf-icon"></span>
+              {{ ocrProductResult.nameConfidence }}%
+            </span>
+            <span *ngIf="ocrProductResult.nameConfidence < OcrProductResult.MIDDLE_CONFIDENCE" class="ocr-result__conf ocr-result__conf--lo">
+              <span class="ocr-ico ocr-ico--x ocr-result__conf-icon"></span>
+                  не распознано
+            </span>
+          </div>
+          <input
+            [(ngModel)]="ocrProductResult.name"
+            type="text"
+            class="ocr-result__inp"
+            [class.ocr-result__inp--manual]="ocrProductResult.nameConfidence < OcrProductResult.MIDDLE_CONFIDENCE"
+            placeholder="Введите название товара" />
+          <div *ngIf="ocrProductResult.nameConfidence >= OcrProductResult.MIDDLE_CONFIDENCE" class="ocr-result__hint">
+            <span class="ocr-ico ocr-ico--bulb ocr-result__hint-icon"></span>
+            <span>Можно отредактировать — просто нажми на поле</span>
+          </div>
+        </div>
+
+        <!-- Prices -->
+        <div class="ocr-result__field">
+          <div class="ocr-result__flabel">
+            <span>Цена</span>
+              <span class="ocr-result__conf ocr-result__conf--lo">
+              <span *ngIf="ocrProductResult.regularPriceConfidence < OcrProductResult.MIDDLE_CONFIDENCE" class="ocr-ico ocr-ico--x ocr-result__conf-icon"></span>
+              не распознана
+            </span>
+          </div>
+          <div class="ocr-result__prices">
+            <div class="ocr-result__pblock" [class.ocr-result__pblock--miss-grey]="ocrProductResult.regularPriceConfidence < OcrProductResult.MIDDLE_CONFIDENCE">
+              <div class="ocr-result__price_confidence__tag ocr-result__conf--{{ getConfidencePostfix(ocrProductResult.regularPriceConfidence) }}">
+                  {{ ocrProductResult.regularPriceConfidence }}%
+              </div>
+              <div class="ocr-result__plabel">
+                  Без скидки
+              </div>
+              <div class="ocr-result__prow">
+                <input
+                  [(ngModel)]="ocrProductResult.regularPrice"
+                  type="text"
+                  inputmode="decimal"
+                  class="ocr-result__pinp"
+                  placeholder="0,00" />
+                <span class="ocr-result__cur">{{ ocrProductResult.currency }}</span>
+              </div>
+            </div>
+            <div class="ocr-result__pblock ocr-result__pblock--disc" [class.ocr-result__pblock--miss]="ocrProductResult.discountPriceConfidence < OcrProductResult.MIDDLE_CONFIDENCE">
+                <div class="ocr-result__price_confidence__tag ocr-result__conf--{{ getConfidencePostfix(ocrProductResult.discountPriceConfidence) }}">
+                    {{ ocrProductResult.discountPriceConfidence }}%
+                </div>
+              <div *ngIf="ocrProductResult.discountPrice" class="ocr-result__dtag">−{{ calculateDiscount() }}%</div>
+              <div class="ocr-result__plabel">
+                <span class="ocr-ico ocr-ico--tag ocr-result__plabel-icon"></span>
+                Со скидкой
+              </div>
+              <div class="ocr-result__prow">
+                <input
+                  [(ngModel)]="ocrProductResult.discountPrice"
+                  type="text"
+                  inputmode="decimal"
+                  class="ocr-result__pinp"
+                  placeholder="0,00" />
+                <span class="ocr-result__cur">{{ ocrProductResult.currency }}</span>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="ocrProductResult.discountPriceConfidence >= OcrProductResult.MIDDLE_CONFIDENCE" class="ocr-result__hint">
+            <span class="ocr-ico ocr-ico--clock ocr-result__hint-icon"></span>
+            <span>Сегодня, минуту назад · геолокация сохранена</span>
+          </div>
+          <div *ngIf="ocrProductResult.discountPriceConfidence < OcrProductResult.MIDDLE_CONFIDENCE"  class="ocr-result__hint">
+              <span class="ocr-ico ocr-ico--bulb ocr-result__hint-icon"></span>
+              <span>Достаточно одной цены — скидки может и не быть</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Where bought card -->
+      <div class="ocr-result__card">
+        <div class="ocr-result__shop_confidence__tag ocr-result__conf--{{ getConfidencePostfix(ocrProductResult.shopDivisionConfidence) }}" matTooltip="Точность распознавания" matTooltipShowDelay="1000">
+          {{ ocrProductResult.shopDivisionConfidence }}%
+        </div>
+
+        <div class="ocr-result__card-title">
+          <span class="ocr-ico ocr-ico--pin ocr-result__card-title-icon"></span>
+          Где куплено?
+        </div>
+
+        <div class="ocr-result__shops">
+          <div class="ocr-result__shop" *ngFor="let store of shops; let i = index"
+            [class.ocr-result__shop--on]="ocrProductResult.shopDivision?.shop === store" (click)="selectShop(store)"
+          >
+            <div class="ocr-result__shop-logo" [ngStyle]="{'background-color': (store.logo ? 'unset' : shopColors[i]) }">
+                <img *ngIf="store.logo" [src]="store.logo" [alt]="store.name" />
+                <span *ngIf="!store.logo">{{ store.name.charAt(0) }}</span>
+            </div>
+            {{ store.name }}
+          </div>
+        </div>
+
+        <div *ngIf="ocrProductResult.shopDivision" class="ocr-result__geo">
+          <span class="ocr-ico ocr-ico--pin ocr-result__geo-icon"></span>
+          <span>{{ ocrProductResult.shopDivision.address }} · 120 м от вас</span>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="ocr-result__actions">
+        <button class="ocr-result__btn ocr-result__btn--sec" type="button" (click)="goback()">
+          <span class="ocr-ico ocr-ico--refresh ocr-result__btn-icon"></span>
+          Переделать
+        </button>
+        <button class="ocr-result__btn ocr-result__btn--prim" type="button" (click)="validateAndConfirm()">
+          <span class="ocr-ico ocr-ico--check ocr-result__btn-icon"></span>
+          Подтвердить
+        </button>
+      </div>
+
+      <!-- Reject button -->
+      <button class="ocr-result__reject" type="button" (click)="close()">
+        <span class="ocr-ico ocr-ico--x-c ocr-result__reject-icon"></span>
+        Отклонить — это не тот товар
+      </button>
+    </div>
+
+<!--    &lt;!&ndash; ============ STATE 2: PARTIAL ============ &ndash;&gt;-->
+<!--    <div *ngIf="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.PARTIAL" class="ocr-result__mode-content">-->
+<!--      <div class="ocr-result__banner ocr-result__banner&#45;&#45;warn">-->
+<!--        <div class="ocr-result__banner-ico">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;alert"></span>-->
+<!--        </div>-->
+<!--        <div class="ocr-result__banner-text">-->
+<!--          <b>Распознано частично</b>-->
+<!--          <span>Цену со скидкой прочитать не удалось — введи её вручную</span>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      &lt;!&ndash; Price photo &ndash;&gt;-->
+<!--      <div class="ocr-result__photo">-->
+<!--        <img src="/assets/images/collector/price-photo.svg" alt="Ценник" class="ocr-result__photo-scene">-->
+<!--        <div class="ocr-result__chip ocr-result__chip&#45;&#45;photo">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;image ocr-result__chip-icon"></span>-->
+<!--          Фото ценника-->
+<!--        </div>-->
+<!--        <div class="ocr-result__chip ocr-result__chip&#45;&#45;conf ocr-result__chip&#45;&#45;warn">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;bolt-fill ocr-result__chip-icon"></span>-->
+<!--          {{ ocrProductResult.totalConfidence }}%-->
+<!--        </div>-->
+<!--        <div class="ocr-result__photo-blur-spot">-->
+<!--          <span>?</span>-->
+<!--        </div>-->
+<!--        <div class="ocr-result__photo-actions">-->
+<!--          <button class="ocr-result__mini-btn" type="button">-->
+<!--            <span class="ocr-ico ocr-ico&#45;&#45;image ocr-result__mini-btn-icon"></span>-->
+<!--            Приблизить-->
+<!--          </button>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      &lt;!&ndash; Recognized data card &ndash;&gt;-->
+<!--      <div class="ocr-result__card">-->
+<!--        <div class="ocr-result__card-title">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;tag ocr-result__card-title-icon"></span>-->
+<!--          Распознанные данные-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Barcode &ndash;&gt;-->
+<!--        <div class="ocr-result__field">-->
+<!--          <div class="ocr-result__flabel">-->
+<!--            <span>Штрихкод</span>-->
+<!--            <span class="ocr-result__conf ocr-result__conf&#45;&#45;hi">-->
+<!--              <span class="ocr-ico ocr-ico&#45;&#45;check ocr-result__conf-icon"></span>-->
+<!--                {{ ocrProductResult.barcodeConfidence }}%-->
+<!--            </span>-->
+<!--          </div>-->
+<!--          <input-->
+<!--            [(ngModel)]="ocrProductResult.barcode"-->
+<!--            type="text"-->
+<!--            class="ocr-result__inp ocr-result__inp&#45;&#45;mono"-->
+<!--            placeholder="Введите штрихкод"-->
+<!--            readonly />-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Product name &ndash;&gt;-->
+<!--        <div class="ocr-result__field">-->
+<!--          <div class="ocr-result__flabel">-->
+<!--            <span>Название товара</span>-->
+<!--            <span class="ocr-result__conf ocr-result__conf&#45;&#45;mid">~ {{ ocrProductResult.nameConfidence }}%</span>-->
+<!--          </div>-->
+<!--          <input-->
+<!--            [(ngModel)]="ocrProductResult.name"-->
+<!--            type="text"-->
+<!--            class="ocr-result__inp"-->
+<!--            placeholder="Введите название товара" />-->
+<!--          <div class="ocr-result__hint ocr-result__hint&#45;&#45;warn">-->
+<!--            <span class="ocr-ico ocr-ico&#45;&#45;alert ocr-result__hint-icon"></span>-->
+<!--            <span>Проверь название — часть букв распознана неуверенно</span>-->
+<!--          </div>-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Prices &ndash;&gt;-->
+<!--        <div class="ocr-result__field">-->
+<!--          <div class="ocr-result__flabel">-->
+<!--            <span>Цена со скидкой</span>-->
+<!--            <span class="ocr-result__conf ocr-result__conf&#45;&#45;lo">-->
+<!--              <span class="ocr-ico ocr-ico&#45;&#45;x ocr-result__conf-icon"></span>-->
+<!--              не распознана-->
+<!--            </span>-->
+<!--          </div>-->
+<!--          <div class="ocr-result__prices">-->
+<!--            <div class="ocr-result__pblock">-->
+<!--              <div class="ocr-result__plabel">Без скидки</div>-->
+<!--              <div class="ocr-result__prow">-->
+<!--                <input-->
+<!--                  [(ngModel)]="ocrProductResult.regularPrice"-->
+<!--                  type="text"-->
+<!--                  inputmode="decimal"-->
+<!--                  class="ocr-result__pinp"-->
+<!--                  placeholder="0,00" />-->
+<!--                <span class="ocr-result__cur">{{ ocrProductResult.currency }}</span>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--            <div class="ocr-result__pblock ocr-result__pblock&#45;&#45;disc ocr-result__pblock&#45;&#45;miss">-->
+<!--              <div class="ocr-result__plabel">-->
+<!--                <span class="ocr-ico ocr-ico&#45;&#45;pencil ocr-result__plabel-icon"></span>-->
+<!--                Со скидкой-->
+<!--              </div>-->
+<!--              <div class="ocr-result__prow">-->
+<!--                <input-->
+<!--                  [(ngModel)]="ocrProductResult.discountPrice"-->
+<!--                  type="text"-->
+<!--                  inputmode="decimal"-->
+<!--                  class="ocr-result__pinp"-->
+<!--                  placeholder="Введи" />-->
+<!--                <span class="ocr-result__cur">{{ ocrProductResult.currency }}</span>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="ocr-result__hint ocr-result__hint&#45;&#45;warn">-->
+<!--            <span class="ocr-ico ocr-ico&#45;&#45;alert ocr-result__hint-icon"></span>-->
+<!--            <span>Цена со скидкой размыта. Введите значение с ценника вручную или переснимите фото.</span>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      &lt;!&ndash; Where bought card &ndash;&gt;-->
+<!--      <div class="ocr-result__card">-->
+<!--        <div class="ocr-result__card-title">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;pin ocr-result__card-title-icon"></span>-->
+<!--          Где куплено?-->
+<!--        </div>-->
+
+<!--        <div class="ocr-result__shops">-->
+<!--          <div class="ocr-result__shop" *ngFor="let store of shops; let i = index"-->
+<!--            [class.ocr-result__shop&#45;&#45;on]="ocrProductResult.shopDivision?.shop === store" (click)="selectShop(store)">-->
+<!--              <div class="ocr-result__shop-logo" [ngStyle]="{'background-color': shopColors[i]}">-->
+<!--                  <img *ngIf="store.logo" [src]="store.logo" [alt]="store.name" />-->
+<!--                  <span *ngIf="!store.logo">{{ store.name.charAt(0) }}</span>-->
+<!--              </div>-->
+<!--            {{ store.name }}-->
+<!--          </div>-->
+<!--        </div>-->
+
+<!--        <div class="ocr-result__geo">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;pin ocr-result__geo-icon"></span>-->
+<!--          <span>Минск, ул. Притыцкого, 42 · 120 м от тебя</span>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      &lt;!&ndash; Action buttons &ndash;&gt;-->
+<!--      <div class="ocr-result__actions">-->
+<!--        <button class="ocr-result__btn ocr-result__btn&#45;&#45;sec" type="button">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;camera ocr-result__btn-icon"></span>-->
+<!--          Переснять-->
+<!--        </button>-->
+<!--        <button class="ocr-result__btn ocr-result__btn&#45;&#45;prim" type="button" (click)="validateAndConfirm()">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;check ocr-result__btn-icon"></span>-->
+<!--          Подтвердить-->
+<!--        </button>-->
+<!--      </div>-->
+
+<!--      &lt;!&ndash; Reject button &ndash;&gt;-->
+<!--      <button class="ocr-result__reject" type="button">-->
+<!--        <span class="ocr-ico ocr-ico&#45;&#45;x-c ocr-result__reject-icon"></span>-->
+<!--        Отклонить результат-->
+<!--      </button>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; ============ STATE 3: MANUAL ============ &ndash;&gt;-->
+<!--    <div *ngIf="ocrProductResult.ocrRecognitionMode === OcrRecognitionMode.MANUAL" class="ocr-result__mode-content">-->
+<!--      <div class="ocr-result__banner ocr-result__banner&#45;&#45;err">-->
+<!--        <div class="ocr-result__banner-ico">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;pencil"></span>-->
+<!--        </div>-->
+<!--        <div class="ocr-result__banner-text">-->
+<!--          <b>Не удалось распознать</b>-->
+<!--          <span>Фото тёмное и размытое. Введи данные руками — это тоже полезно!</span>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      &lt;!&ndash; Price photo &ndash;&gt;-->
+<!--      <div class="ocr-result__photo">-->
+<!--        <img src="/assets/images/collector/price-photo-dark.svg" alt="Ценник" class="ocr-result__photo-scene">-->
+<!--        <div class="ocr-result__chip ocr-result__chip&#45;&#45;photo">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;image ocr-result__chip-icon"></span>-->
+<!--          Фото ценника-->
+<!--        </div>-->
+<!--        <div class="ocr-result__chip ocr-result__chip&#45;&#45;conf ocr-result__chip&#45;&#45;err">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;x ocr-result__chip-icon"></span>-->
+<!--          {{ ocrProductResult.totalConfidence }}%-->
+<!--        </div>-->
+<!--        <div class="ocr-result__photo-actions">-->
+<!--          <button class="ocr-result__mini-btn" type="button">-->
+<!--            <span class="ocr-ico ocr-ico&#45;&#45;camera ocr-result__mini-btn-icon"></span>-->
+<!--            Новое фото-->
+<!--          </button>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      &lt;!&ndash; Manual data card &ndash;&gt;-->
+<!--      <div class="ocr-result__card">-->
+<!--        <div class="ocr-result__card-title">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;pencil ocr-result__card-title-icon"></span>-->
+<!--          Введите данные вручную-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Barcode &ndash;&gt;-->
+<!--        <div class="ocr-result__field">-->
+<!--          <div class="ocr-result__flabel">-->
+<!--            <span>Штрихкод</span>-->
+<!--            <span class="ocr-result__conf ocr-result__conf&#45;&#45;lo">-->
+<!--              <span class="ocr-ico ocr-ico&#45;&#45;x ocr-result__conf-icon"></span>-->
+<!--              не распознан-->
+<!--            </span>-->
+<!--          </div>-->
+<!--          <input-->
+<!--            [(ngModel)]="ocrProductResult.barcode"-->
+<!--            type="text"-->
+<!--            inputmode="numeric"-->
+<!--            class="ocr-result__inp ocr-result__inp&#45;&#45;manual ocr-result__inp&#45;&#45;mono"-->
+<!--            placeholder="4810547012345" />-->
+<!--          <div class="ocr-result__hint">-->
+<!--            <span class="ocr-ico ocr-ico&#45;&#45;bulb ocr-result__hint-icon"></span>-->
+<!--            <span>Не знаешь штрихкод? Пропусти — найдём товар по названию</span>-->
+<!--          </div>-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Product name &ndash;&gt;-->
+<!--        <div class="ocr-result__field">-->
+<!--          <div class="ocr-result__flabel">-->
+<!--            <span>Название товара</span>-->
+<!--            <span class="ocr-result__conf ocr-result__conf&#45;&#45;lo">-->
+<!--              <span class="ocr-ico ocr-ico&#45;&#45;x ocr-result__conf-icon"></span>-->
+<!--              не распознано-->
+<!--            </span>-->
+<!--          </div>-->
+<!--          <input-->
+<!--            [(ngModel)]="ocrProductResult.name"-->
+<!--            type="text"-->
+<!--            class="ocr-result__inp ocr-result__inp&#45;&#45;manual"-->
+<!--            placeholder="Например: Молоко 3,2% 1л" />-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Prices &ndash;&gt;-->
+<!--        <div class="ocr-result__field">-->
+<!--          <div class="ocr-result__flabel">-->
+<!--            <span>Цена</span>-->
+<!--            <span class="ocr-result__conf ocr-result__conf&#45;&#45;lo">-->
+<!--              <span class="ocr-ico ocr-ico&#45;&#45;x ocr-result__conf-icon"></span>-->
+<!--              не распознана-->
+<!--            </span>-->
+<!--          </div>-->
+<!--          <div class="ocr-result__prices">-->
+<!--            <div class="ocr-result__pblock ocr-result__pblock&#45;&#45;miss-grey">-->
+<!--              <div class="ocr-result__plabel">Без скидки</div>-->
+<!--              <div class="ocr-result__prow">-->
+<!--                <input-->
+<!--                  [(ngModel)]="ocrProductResult.regularPrice"-->
+<!--                  type="text"-->
+<!--                  inputmode="decimal"-->
+<!--                  class="ocr-result__pinp"-->
+<!--                  placeholder="0,00" />-->
+<!--                <span class="ocr-result__cur">{{ ocrProductResult.currency }}</span>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--            <div class="ocr-result__pblock ocr-result__pblock&#45;&#45;disc ocr-result__pblock&#45;&#45;miss">-->
+<!--              <div class="ocr-result__plabel">-->
+<!--                <span class="ocr-ico ocr-ico&#45;&#45;pencil ocr-result__plabel-icon"></span>-->
+<!--                Со скидкой-->
+<!--              </div>-->
+<!--              <div class="ocr-result__prow">-->
+<!--                <input-->
+<!--                  [(ngModel)]="ocrProductResult.discountPrice"-->
+<!--                  type="text"-->
+<!--                  inputmode="decimal"-->
+<!--                  class="ocr-result__pinp"-->
+<!--                  placeholder="0,00" />-->
+<!--                <span class="ocr-result__cur">{{ ocrProductResult.currency }}</span>-->
+<!--              </div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--          <div class="ocr-result__hint">-->
+<!--            <span class="ocr-ico ocr-ico&#45;&#45;bulb ocr-result__hint-icon"></span>-->
+<!--            <span>Достаточно одной цены — скидки может и не быть</span>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      &lt;!&ndash; Where bought card &ndash;&gt;-->
+<!--      <div class="ocr-result__card">-->
+<!--        <div class="ocr-result__card-title">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;pin ocr-result__card-title-icon"></span>-->
+<!--          Где куплено?-->
+<!--        </div>-->
+
+<!--        <div class="ocr-result__shops">-->
+<!--          <div *ngFor="let store of shops; let i = index" class="ocr-result__shop">-->
+<!--              <div class="ocr-result__shop-logo" [ngStyle]="{'background-color': shopColors[i]}">-->
+<!--                  <img *ngIf="store.logo" [src]="store.logo" [alt]="store.name" />-->
+<!--                  <span *ngIf="!store.logo">{{ store.name.charAt(0) }}</span>-->
+<!--              </div>-->
+<!--            {{ store.name }}-->
+<!--          </div>-->
+<!--        </div>-->
+
+<!--        <div class="ocr-result__geo">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;pin ocr-result__geo-icon"></span>-->
+<!--          <span>Минск, ул. Притыцкого, 42 · 120 м от тебя</span>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      &lt;!&ndash; Action buttons &ndash;&gt;-->
+<!--      <div class="ocr-result__actions">-->
+<!--        <button class="ocr-result__btn ocr-result__btn&#45;&#45;sec" type="button">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;camera ocr-result__btn-icon"></span>-->
+<!--          Новое фото-->
+<!--        </button>-->
+<!--        <button class="ocr-result__btn ocr-result__btn&#45;&#45;prim" type="button" (click)="validateAndConfirm()">-->
+<!--          <span class="ocr-ico ocr-ico&#45;&#45;check ocr-result__btn-icon"></span>-->
+<!--          Отправить-->
+<!--        </button>-->
+<!--      </div>-->
+
+      <!-- Reject button -->
+<!--      <button class="ocr-result__reject" type="button">-->
+<!--        <span class="ocr-ico ocr-ico&#45;&#45;x-c ocr-result__reject-icon"></span>-->
+<!--        Отклонить и выйти-->
+<!--      </button>-->
+<!--    </div>-->
+  </div>
+</div>

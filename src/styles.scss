@@ -221,3 +221,13 @@ app-not-found {
         }
     }
 }
+
+/* Fix Angular Material tooltip background styling */
+.mat-mdc-tooltip .mdc-tooltip__surface {
+  background-color: rgba(45, 42, 50, 0.9) !important;
+  color: #fff !important;
+  border-radius: 8px !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}

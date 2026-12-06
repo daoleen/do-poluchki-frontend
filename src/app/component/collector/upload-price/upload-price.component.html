@@ -6,6 +6,7 @@
 
     <app-upload-price-upload-step *ngIf="step === UploadPriceStep.UPLOAD" (fileSelected)="onFileSelected($event)"></app-upload-price-upload-step>
     <app-upload-price-processing-step *ngIf="step === UploadPriceStep.PROCESSING" [fileUrl]="fileUrl" (completed)="onProcessingCompleted()"></app-upload-price-processing-step>
-    <app-upload-price-result-step *ngIf="step === UploadPriceStep.RESULT" [result]="ocrProductResult" [reward]="method?.reward ?? -1" (submitted)="onSubmitted()"></app-upload-price-result-step>
+<!--    <app-upload-price-result-step *ngIf="step === UploadPriceStep.RESULT" [result]="ocrProductResult" [reward]="method?.reward ?? -1" (submitted)="onSubmitted()"></app-upload-price-result-step>-->
+    <app-ocr-recognition-result *ngIf="step === UploadPriceStep.RESULT" [ocrProductResult]="ocrProductResult" (submitted)="onSubmitted($event)"></app-ocr-recognition-result>
     <app-upload-price-success-step *ngIf="step === UploadPriceStep.SUCCESS" [reward]="method?.reward ?? -1" (finished)="onFinished()"></app-upload-price-success-step>
 </div>

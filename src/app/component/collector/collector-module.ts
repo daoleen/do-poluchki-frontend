@@ -12,15 +12,18 @@ import { UploadPriceUploadStepComponent } from './upload-price/upload-price-uplo
 import { UploadPriceProcessingStepComponent } from './upload-price/upload-price-processing-step/upload-price-processing-step.component';
 import { UploadPriceResultStepComponent } from './upload-price/upload-price-result-step/upload-price-result-step.component';
 import { UploadPriceSuccessStepComponent } from './upload-price/upload-price-success-step/upload-price-success-step.component';
+import { OcrRecognitionResultComponent } from './upload-price/ocr-recognition-result/ocr-recognition-result.component';
+import { MatTooltip } from '@angular/material/tooltip';
 
 @NgModule({
     declarations: [
-        CollectorHunterComponent, 
+        CollectorHunterComponent,
         UploadPriceComponent,
         UploadPriceUploadStepComponent,
         UploadPriceProcessingStepComponent,
         UploadPriceResultStepComponent,
-        UploadPriceSuccessStepComponent
+        UploadPriceSuccessStepComponent,
+        OcrRecognitionResultComponent,
     ],
     imports: [
         CommonModule,
@@ -29,7 +32,8 @@ import { UploadPriceSuccessStepComponent } from './upload-price/upload-price-suc
         MatProgressSpinner,
         MatBottomSheetModule,
         FormsModule,
-        NgOptimizedImage
+        NgOptimizedImage,
+        MatTooltip,
     ],
 })
 export class CollectorModule {}

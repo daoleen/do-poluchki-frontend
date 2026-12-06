@@ -13,6 +13,7 @@
   - `ProductCartComponent` (`product-cart.component.ts/.html/.scss`) — компонент экрана «Корзина и сравнение цен» и верстки по дизайн-макетам (`OnPush`, `standalone: false`, статические данные в шаблоне, распределение по магазинам, интерактивная карта маршрута `route-map.svg`, сравнение цен на товары). Подробнее см. [docs/product-cart-page.md](product-cart-page.md).
   - `CollectorHunterComponent` (`collector-hunter.component.ts/.html/.scss`) — компонент экрана «Охотник за ценами» и верстки по дизайн-макетам (`OnPush`, `standalone: false`, мок-данные в шаблоне). Подробнее см. [docs/collector-page.md](collector-page.md).
   - `UploadPriceComponent` (`component/collector/upload-price/`) — модальное окно (MatBottomSheet) загрузки фото ценника с 4 шагами: выбор файла (drag & drop, камера/галерея), обработка OCR, редактирование результата, экран успеха. Подробнее см. [docs/collector-page.md](collector-page.md).
+  - `OcrRecognitionResultComponent` (`component/collector/upload-price/ocr-recognition-result/`) — экран результата распознавания цен по макету Save-photo-price.html (DP-14). Подробнее см. [docs/collector-page.md](collector-page.md).
   - `HomeComponent`.
 
 ## 2. Технологический стек

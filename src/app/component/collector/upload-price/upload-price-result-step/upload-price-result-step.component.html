@@ -17,11 +17,11 @@
         <div class="result-step__row">
             <div class="result-step__field">
                 <div class="result-step__label">Цена</div>
-                <input class="result-step__value result-step__value--price" type="text" [(ngModel)]="result.price">
+                <input class="result-step__value result-step__value--price" type="text" [(ngModel)]="result.regularPrice">
             </div>
             <div class="result-step__confidence">
                 <img src="/assets/images/collector/check.svg" alt="" width="10" height="10">
-                {{ result.priceConfidence }}%
+                {{ result.regularPriceConfidence }}%
             </div>
         </div>
         <div class="result-step__row">
