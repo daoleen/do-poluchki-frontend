@@ -1,25 +1,18 @@
 <div class="success-step">
-    <div class="upload-price__header-row">
-        <div class="upload-price__title-ico">
-            <img src="/assets/images/collector/party.svg" alt="Успех" width="22" height="22">
-        </div>
-        <h2 class="upload-price__title">Супер! Цена принята</h2>
+    <div class="ocr-result__modal-check">
+        <img ngSrc="/assets/icons/result-success.svg" alt="Success" width="96" height="96" />
     </div>
+    <h3 class="upload-price__title">Супер! Цена принята</h3>
     <div class="upload-price__sub">Ты помогаешь другим экономить.<br>Спасибо, что делишься!</div>
 
-    <div class="success-step__ico">
-        <img src="/assets/images/collector/success-check.svg" alt="Успех" width="44" height="44">
+    <div class="ocr-result__points">
+        <span class="ocr-ico ocr-ico--coin ocr-result__points-icon"></span>
+        +{{ reward }} очков
     </div>
 
-    <div class="success-step__reward">
-        <div class="success-step__reward-ico">
-            <img src="/assets/images/collector/reward-clock.svg" alt="Награда" width="28" height="28">
-        </div>
-        <div>
-            <div class="success-step__reward-pts">+{{ reward }} очков</div>
-            <div *ngIf="rewardLevel?.nextLevel" class="success-step__reward-txt">До уровня «{{ rewardLevel.nextLevel.name }}» осталось {{ rewardLevel.nextLevel.score - rewardLevel.score }}</div>
-        </div>
-    </div>
+    <!-- Progress bar -->
+    <div class="ocr-result__bar"><i [style.width]="rewardLevel.progress + '%'"></i></div>
+    <div class="ocr-result__lvl" *ngIf="rewardLevel?.nextLevel">До уровня «{{ rewardLevel.nextLevel.name }}» осталось {{ rewardLevel.nextLevel.score - rewardLevel.score }} очков</div>
 
     <button class="upload-price__submit-btn" type="button" (click)="finished.emit()">
         Отлично, поехали дальше!

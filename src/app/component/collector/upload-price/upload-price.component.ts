@@ -3,6 +3,9 @@ import { MAT_BOTTOM_SHEET_DATA, MatBottomSheetRef } from '@angular/material/bott
 import { PriceCollectMethod } from '../../../domain/price.collect.method';
 import { UploadPriceStep } from '../../../enums/upload.price.step';
 import { OcrProductResult } from '../../../domain/ocr.product.result';
+import { Currency } from '../../../enums/currency';
+import { ShopService } from '../../../service/shop.service';
+import { ProductPriceCommand } from '../../../command/product.price.command';
 
 export interface UploadPriceSheetData {
     method: PriceCollectMethod;
@@ -23,7 +26,9 @@ export class UploadPriceComponent implements OnDestroy {
     fileUrl: string = null;
 
     // TODO: это лишь тестовые данные
-    ocrProductResult: OcrProductResult = new OcrProductResult('Молоко Савушкин 3.2%', 3.49, 4810134000152, 96, 100);
+    ocrProductResult: OcrProductResult = new OcrProductResult('Молоко Савушкин 3.2%', 4810134000152, 3.49,
+        3.21, Currency.BYN, ShopService.AVAILABLE_SHOP_DIVISIONS[0], 98, 32, 78,
+        28, 87, 97);
 
 
     constructor(private bottomSheetRef: MatBottomSheetRef<UploadPriceComponent>, @Inject(MAT_BOTTOM_SHEET_DATA) data: UploadPriceSheetData) {
@@ -49,8 +54,14 @@ export class UploadPriceComponent implements OnDestroy {
     }
 
 
-    onSubmitted(): void {
-        this.step = UploadPriceStep.SUCCESS;
+    onSubmitted(command: ProductPriceCommand|null): void {
+        if (command === null) {
+            this.step = UploadPriceStep.UPLOAD;
+        } else if (!command) {
+            this.close();
+        } else {
+            this.step = UploadPriceStep.SUCCESS;
+        }
     }
 
 

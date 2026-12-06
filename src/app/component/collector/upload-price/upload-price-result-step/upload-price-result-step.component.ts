@@ -49,7 +49,7 @@ export class UploadPriceResultStepComponent implements OnInit {
 
 
     onSubmit(): void {
-        const command: ProductPriceCommand = new ProductPriceCommand(this.result.name, this.result.price, this.result.barcode);
-        this.submitted.emit(command);
+        // const command: ProductPriceCommand = new ProductPriceCommand(this.result.name, this.result.price, this.result.barcode);
+        // this.submitted.emit(command);
     }
 }

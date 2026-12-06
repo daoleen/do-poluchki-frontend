@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <defs>
+    <linearGradient id="dgShelf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7EAD8"/><stop offset="1" stop-color="#E3CFB2"/>
+    </linearGradient>
+    <linearGradient id="dgWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D8B98D"/><stop offset="1" stop-color="#B8956A"/>
+    </linearGradient>
+    <linearGradient id="dgPack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".75" stop-color="#F2F4F7"/><stop offset="1" stop-color="#DDE2E8"/>
+    </linearGradient>
+    <linearGradient id="dgBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5AA6F0"/><stop offset="1" stop-color="#2E6FC4"/>
+    </linearGradient>
+    <linearGradient id="dgTag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF2"/><stop offset="1" stop-color="#FFF4D2"/>
+    </linearGradient>
+    <filter id="dfSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#7A5B33" flood-opacity=".28"/>
+    </filter>
+    <filter id="dfBlurHard"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <rect width="400" height="300" fill="#241F2B"/>
+  <g opacity=".18" filter="url(#dfBlurHard)">
+    <rect width="400" height="300" fill="url(#dgShelf)"/>
+    <rect x="0" y="212" width="400" height="88" fill="url(#dgWood)"/>
+    <g transform="translate(30,86)" filter="url(#dfSoft)">
+      <path d="M0 16 L35 0 L70 16 V126 H0 Z" fill="url(#dgPack)" stroke="#D3D8DF"/>
+      <rect x="6" y="34" width="58" height="30" rx="3" fill="url(#dgBlue)"/>
+    </g>
+    <g transform="translate(206,92)" filter="url(#dfSoft)">
+      <rect width="168" height="104" rx="6" fill="url(#dgTag)" stroke="#E5C24B" stroke-width="2"/>
+      <path d="M0 6a6 6 0 016-6h156a6 6 0 016 6v20H0z" fill="#FF7A3D"/>
+    </g>
+  </g>
+  <circle cx="200" cy="132" r="46" fill="#fff" opacity=".08"/>
+  <circle cx="200" cy="132" r="46" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="6 7"/>
+  <path d="M190 122a10.5 10.5 0 0120.5 3.4c0 7-10.5 8-10.5 14.6" stroke="#fff" stroke-opacity=".75" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="200" cy="152" r="3.4" fill="#fff" fill-opacity=".75"/>
+  <text x="200" y="212" text-anchor="middle" fill="#fff" fill-opacity=".8" font-family="Arial" font-size="13" font-weight="bold">Ценник не найден в кадре</text>
+  <text x="200" y="232" text-anchor="middle" fill="#fff" fill-opacity=".5" font-family="Arial" font-size="11">Слишком темно и размыто</text>
+</svg>
