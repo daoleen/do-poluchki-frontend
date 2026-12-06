@@ -1,0 +1,39 @@
+<div class="splash" [class.splash--hiding]="splash.fadingOut()">
+    <!-- Плавающие ценники на фоне -->
+    <div class="splash__bg-tag splash__bg-tag--t1">−5%</div>
+    <div class="splash__bg-tag splash__bg-tag--t2">−15%</div>
+    <div class="splash__bg-tag splash__bg-tag--t3">−22%</div>
+    <div class="splash__bg-tag splash__bg-tag--t4">−10%</div>
+    <div class="splash__bg-tag splash__bg-tag--t5">SALE</div>
+    <div class="splash__bg-tag splash__bg-tag--t6">−7%</div>
+
+    <!-- Логотип -->
+    <div class="splash__logo-wrap">
+        <img src="/assets/images/splash/clock-logo.svg" alt="До получки!" class="splash__logo">
+    </div>
+
+    <h1 class="splash__title">До получки<span>!</span></h1>
+
+    <!-- Ротация фраз -->
+    <p class="splash__tagline" [style.opacity]="phraseVisible() ? 1 : 0">
+        <span class="splash__icon-slot">
+            <img [src]="'/assets/images/splash/' + currentPhrase.icon" [alt]="''"/>
+        </span>
+        <span>{{ currentPhrase.text }}</span>
+    </p>
+
+    <!-- Прогресс -->
+    <div class="splash__progress-wrap">
+        <div class="splash__progress-bar">
+            <div class="splash__progress-fill" [style.width.%]="progress()"></div>
+        </div>
+        <div class="splash__progress-label">{{ progressLabel }}</div>
+    </div>
+
+    <!-- Правовой дисклеймер -->
+    <p class="splash__disclaimer">
+        * Приложение является независимым информационным сервисом и не аффилировано
+        с торговыми сетями "Евроопт", "Копеечка" и др. Все товарные знаки принадлежат
+        их законным владельцам. Цены носят информационный характер
+    </p>
+</div>

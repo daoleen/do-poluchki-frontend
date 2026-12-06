@@ -1,7 +1,7 @@
 ---
 name: coder-agent
 description: Специализированный субагент-разработчик. Реализует код по готовому ТЗ, проверяет компиляцию и успешную сборку проекта (build).
-model: qwen3-coder-30b-a3b-instruct
+model: provod/glm-5.3-flash
 tools: read, edit, write, bash, grep, find, ls
 ---
 

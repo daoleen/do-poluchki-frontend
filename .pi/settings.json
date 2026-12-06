@@ -3,7 +3,7 @@
   "defaultProvider": "provod",
   "defaultModel": "glm-5.3-flash",
   "agentOverrides": {
-    "coder-agent": { "model": "provod/qwen3-coder-30b-a3b-instruct" },
+    "coder-agent": { "model": "provod/glm-5.3-flash" },
     "tester-agent": { "model": "provod/codestral-2508" },
     "docs-agent": { "model": "gemini/gemini-3.5-flash-lite" },
     "task-describer-agent": { "model": "provod/glm-5.3-flash" },

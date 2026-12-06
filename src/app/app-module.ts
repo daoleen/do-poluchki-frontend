@@ -32,6 +32,7 @@ import { ProductCartComponent } from './component/product-cart/product-cart.comp
 import { PricePipe } from './pipe/price.pipe';
 import { ProductUnitPipe } from './pipe/product.unit.pipe';
 import { RelativeDatePipe } from './pipe/relative.date.pipe';
+import { SplashScreenComponent } from './component/splash/splash-screen.component';
 
 const escapedApiUrl = environment.apiUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -64,6 +65,7 @@ export const httpTargetInterceptor: HttpInterceptorFn = (req, next) => {
         PricePipe,
         ProductUnitPipe,
         RelativeDatePipe,
+SplashScreenComponent,
     ],
     imports: [
         BrowserModule,
