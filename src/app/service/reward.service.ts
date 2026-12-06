@@ -12,6 +12,7 @@ import { ProductUnit } from '../enums/product.unit';
 import { Sort } from '../domain/sort';
 import { RewardLevel } from '../domain/reward.level';
 import { UserRewardLevel } from '../domain/user.reward.level';
+import { ShopService } from './shop.service';
 
 
 @Service()
@@ -62,14 +63,14 @@ export class RewardService {
             new PriceCollectorReward(
                 PriceCollectMethodType.PHOTO_PRICE_TAG,
                 new ShopDivision(1, new Shop(1, 'Гиппо', 'evroopt.svg'), 'Уручье 17'),
-                new GroceryProduct(2, 123213213123, 'Молоко «Савушкин» 3.2%', '', '', ProductUnit.MILLILITER, 1000, '', new Date()),
+                new GroceryProduct(2, 123213213123, 'Молоко «Савушкин» 3.2%', ShopService.AVAILABLE_PRODUCT_CATEGORIES[0], '', '', ProductUnit.MILLILITER, 1000, '', new Date()),
                 1, '/assets/images/collector/history-milk.svg', 7,
                 new Date(new Date().getTime() - 17 * 3600 * 1000)
             ),
             new PriceCollectorReward(
                 PriceCollectMethodType.PHOTO_PRICE_TAG,
                 new ShopDivision(1, new Shop(1, 'Копеечка', 'evroopt.svg'), 'Уручье 17'),
-                new GroceryProduct(2, 123213213123, 'Хлеб «Нарочанский»', '', '', ProductUnit.MILLILITER, 1000, '', new Date()),
+                new GroceryProduct(2, 123213213123, 'Хлеб «Нарочанский»', ShopService.AVAILABLE_PRODUCT_CATEGORIES[3], '', '', ProductUnit.MILLILITER, 1000, '', new Date()),
                 1, '/assets/images/collector/history-bread.svg', 4,
                 new Date(new Date().getTime() - 57 * 3600 * 1000)
             )

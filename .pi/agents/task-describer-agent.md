@@ -1,7 +1,7 @@
 ---
 name: task-describer-agent
 description: Специализированный субагент для подготовки технических заданий (ТЗ). Помогает вести диалог с пользователем, задавать уточняющие вопросы пачками по 3-7 штук и формировать итоговое ТЗ в tasks/pending/<ticket>.md.
-model: glm-5.3-flash
+model: google/gemini-3.5-flash-lite
 tools: read, edit, write, bash, grep, find, ls
 ---
 

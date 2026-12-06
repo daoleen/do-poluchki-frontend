@@ -1,0 +1,29 @@
+<div class="add-item-sheet">
+    <div class="add-item-sheet__handle"></div>
+    <h2 class="add-item-sheet__title"><img src="/assets/icons/plus.svg" alt="Добавить" /> Новая позиция</h2>
+
+    <div class="add-item-sheet__field">
+        <label for="new-item-name">Что купить</label>
+        <input id="new-item-name" type="text" placeholder="Например: Молоко 3,2%" [(ngModel)]="name" />
+    </div>
+
+    <div class="add-item-sheet__row">
+        <div class="add-item-sheet__field">
+            <label for="new-item-qty">Количество</label>
+            <input id="new-item-qty" type="number" min="1" placeholder="1 шт" [(ngModel)]="qty" />
+        </div>
+        <div class="add-item-sheet__field">
+            <label for="new-item-cat">Категория</label>
+            <select id="new-item-cat" [(ngModel)]="categoryId">
+                @for (category of categories; track category.id) {
+                    <option [ngValue]="category.id">{{ category.name }}</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="add-item-sheet__actions">
+        <button class="add-item-sheet__btn add-item-sheet__btn--secondary" type="button" (click)="close()">Отмена</button>
+        <button class="add-item-sheet__btn add-item-sheet__btn--primary" type="button" (click)="submit()">Добавить</button>
+    </div>
+</div>

@@ -33,6 +33,9 @@ import { PricePipe } from './pipe/price.pipe';
 import { ProductUnitPipe } from './pipe/product.unit.pipe';
 import { RelativeDatePipe } from './pipe/relative.date.pipe';
 import { SplashScreenComponent } from './component/splash/splash-screen.component';
+import { ShoppingListComponent } from './component/shopping-list/shopping-list.component';
+import { AddShoppingItemSheetComponent } from './component/shopping-list/add-shopping-item-sheet/add-shopping-item-sheet.component';
+import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 
 const escapedApiUrl = environment.apiUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -65,7 +68,9 @@ export const httpTargetInterceptor: HttpInterceptorFn = (req, next) => {
         PricePipe,
         ProductUnitPipe,
         RelativeDatePipe,
-SplashScreenComponent,
+        SplashScreenComponent,
+        ShoppingListComponent,
+        AddShoppingItemSheetComponent,
     ],
     imports: [
         BrowserModule,
@@ -75,6 +80,7 @@ SplashScreenComponent,
         NgOptimizedImage,
         FormsModule,
         MatProgressSpinner,
+        MatBottomSheetModule,
     ],
     providers: [
         provideBrowserGlobalErrorListeners(),
@@ -100,10 +106,7 @@ SplashScreenComponent,
         provideHttpClient(withInterceptors([httpTargetInterceptor, includeBearerTokenInterceptor])),
     ],
     bootstrap: [App],
-    exports: [
-        InfiniteScrollDirective,
-        TimeAgoPipe
-    ]
+    exports: [InfiniteScrollDirective, TimeAgoPipe],
 })
 export class AppModule {
     constructor(private injector: Injector) {

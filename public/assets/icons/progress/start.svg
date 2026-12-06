@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD23F"/>
+      <stop offset="100%" stop-color="#FF7A3D"/>
+    </linearGradient>
+    <linearGradient id="paperGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFF0DB"/>
+    </linearGradient>
+    <linearGradient id="checkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4CAF50"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="bagGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF9A5E"/>
+      <stop offset="100%" stop-color="#E85A1F"/>
+    </linearGradient>
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="0" dy="4" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.25"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Круглый фон -->
+  <circle cx="100" cy="100" r="92" fill="url(#bgGrad)"/>
+  
+  <!-- Декоративные блики -->
+  <circle cx="40" cy="50" r="6" fill="#FFFFFF" opacity="0.4"/>
+  <circle cx="160" cy="45" r="4" fill="#FFFFFF" opacity="0.5"/>
+  <circle cx="155" cy="150" r="5" fill="#FFFFFF" opacity="0.35"/>
+  
+  <!-- Звёздочки -->
+  <g fill="#FFFFFF" opacity="0.8">
+    <path d="M 35 90 L 37 96 L 43 98 L 37 100 L 35 106 L 33 100 L 27 98 L 33 96 Z"/>
+    <path d="M 170 100 L 171.5 104 L 176 105 L 171.5 106 L 170 110 L 168.5 106 L 164 105 L 168.5 104 Z"/>
+  </g>
+
+  <!-- Блокнот/список (тень) -->
+  <g filter="url(#softShadow)">
+    <rect x="52" y="50" width="96" height="110" rx="10" fill="url(#paperGrad)"/>
+  </g>
+  
+  <!-- Загиб уголка блокнота -->
+  <path d="M 138 50 L 148 50 L 148 60 Z" fill="#FFE0B8"/>
+  <path d="M 138 50 L 148 60 L 138 60 Z" fill="#FFD23F" opacity="0.6"/>
+  
+  <!-- Линии-заголовки блокнота -->
+  <rect x="62" y="62" width="50" height="6" rx="3" fill="#FF7A3D" opacity="0.8"/>
+  <rect x="62" y="74" width="30" height="4" rx="2" fill="#FFD23F" opacity="0.7"/>
+  
+  <!-- Пункт 1 — отмечен -->
+  <rect x="62" y="92" width="76" height="14" rx="4" fill="#FFF0DB"/>
+  <circle cx="70" cy="99" r="6" fill="url(#checkGrad)"/>
+  <path d="M 67 99 L 69.5 101.5 L 73.5 96.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="82" y="96" width="48" height="3" rx="1.5" fill="#8A8690" opacity="0.5"/>
+  <rect x="82" y="101" width="30" height="2" rx="1" fill="#8A8690" opacity="0.3"/>
+  
+  <!-- Пункт 2 — отмечен -->
+  <rect x="62" y="112" width="76" height="14" rx="4" fill="#FFF0DB"/>
+  <circle cx="70" cy="119" r="6" fill="url(#checkGrad)"/>
+  <path d="M 67 119 L 69.5 121.5 L 73.5 116.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="82" y="116" width="40" height="3" rx="1.5" fill="#8A8690" opacity="0.5"/>
+  <rect x="82" y="121" width="25" height="2" rx="1" fill="#8A8690" opacity="0.3"/>
+  
+  <!-- Пункт 3 — пустой (ждёт) -->
+  <rect x="62" y="132" width="76" height="14" rx="4" fill="#FFF0DB"/>
+  <circle cx="70" cy="139" r="6" fill="none" stroke="#FF7A3D" stroke-width="2" stroke-dasharray="2 2"/>
+  <rect x="82" y="136" width="44" height="3" rx="1.5" fill="#FF7A3D" opacity="0.6"/>
+  <rect x="82" y="141" width="28" height="2" rx="1" fill="#FF7A3D" opacity="0.4"/>
+
+  <!-- Пакет с продуктами (справа внизу) -->
+  <g filter="url(#softShadow)" transform="translate(120, 130)">
+    <!-- Ручки пакета -->
+    <path d="M 12 8 Q 12 -2 22 -2 Q 32 -2 32 8" stroke="#E85A1F" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <!-- Тело пакета -->
+    <path d="M 4 8 L 40 8 L 38 42 L 6 42 Z" fill="url(#bagGrad)"/>
+    <!-- Блик на пакете -->
+    <path d="M 8 12 L 10 38" stroke="#FFFFFF" stroke-width="2" opacity="0.4" stroke-linecap="round"/>
+    <!-- Выглядывающая морковка -->
+    <path d="M 14 8 L 14 -4 L 16 -6 L 18 -4 L 18 8 Z" fill="#FF7A3D"/>
+    <path d="M 14 -4 Q 13 -8 15 -9 M 16 -6 Q 16 -10 18 -10" stroke="#4CAF50" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <!-- Яблочко -->
+    <circle cx="28" cy="4" r="5" fill="#FF5252"/>
+    <path d="M 28 -1 L 28 -3" stroke="#5D4037" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M 28 -3 Q 30 -4 31 -3" stroke="#4CAF50" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <circle cx="26" cy="2" r="1.2" fill="#FFFFFF" opacity="0.7"/>
+  </g>
+
+  <!-- Карандаш (сверху справа, как будто пишет) -->
+  <g transform="translate(135, 45) rotate(35)">
+    <rect x="0" y="0" width="30" height="7" rx="1" fill="#FFD23F"/>
+    <rect x="0" y="0" width="30" height="2" fill="#FFE082"/>
+    <polygon points="30,0 30,7 37,3.5" fill="#FFE0B8"/>
+    <polygon points="34,1.5 34,5.5 37,3.5" fill="#2D2A32"/>
+    <rect x="-4" y="0" width="4" height="7" rx="1" fill="#FF5252"/>
+  </g>
+</svg>

@@ -1,5 +1,6 @@
 import { ProductUnit } from '../enums/product.unit';
 import { EnumUtil } from '../util/enum.util';
+import { GroceryProductCategory } from './grocery.product.category';
 
 /**
  * Продукт из обычного продовольственного
@@ -8,6 +9,7 @@ export class GroceryProduct {
     id: number;
     barcode: number;    // штрихкод
     name: string;
+    category: GroceryProductCategory;
     photo: string;
     subtitle: string;
     unit: ProductUnit;
@@ -16,12 +18,13 @@ export class GroceryProduct {
     createdDate: Date;
 
 
-    constructor(id: number, barcode: number, name: string, photo: string, subtitle: string, unit: ProductUnit, unitCount: number,
-        manufacturer: string, createdDate: Date)
+    constructor(id: number, barcode: number, name: string, category: GroceryProductCategory, photo: string, subtitle: string,
+        unit: ProductUnit, unitCount: number, manufacturer: string, createdDate: Date)
     {
         this.id = id;
         this.barcode = barcode;
         this.name = name;
+        this.category = category;
         this.photo = photo;
         this.subtitle = subtitle;
         this.unit = unit;
@@ -32,8 +35,8 @@ export class GroceryProduct {
 
 
     static fromJson(json: any): GroceryProduct {
-        return new GroceryProduct(json.id, json.barcode, json.name, json.photo, json.subtitle, EnumUtil.toEnumValue(ProductUnit, json.unit),
-            json.unitCount, json.manufacturer, new Date(json.createdDate));
+        return new GroceryProduct(json.id, json.barcode, json.name, GroceryProductCategory.fromJson(json.category), json.photo,
+            json.subtitle, EnumUtil.toEnumValue(ProductUnit, json.unit), json.unitCount, json.manufacturer, new Date(json.createdDate));
     }
 
 
