@@ -19,8 +19,8 @@ export class ShopService {
 
 
     public static AVAILABLE_SHOP_DIVISIONS: Array<ShopDivision> = [
-        new ShopDivision(1, ShopService.AVAILABLE_SHOPS[0], 'Минск, Казинца, 12А'),
-        new ShopDivision(2, ShopService.AVAILABLE_SHOPS[1], 'Минск, Коласа, 17А')
+        new ShopDivision(1, ShopService.AVAILABLE_SHOPS[0], 'Минск, Казинца, 12А', '07:00–23:00'),
+        new ShopDivision(2, ShopService.AVAILABLE_SHOPS[1], 'Минск, Коласа, 17А', '10:00–12:00')
     ]
 
 

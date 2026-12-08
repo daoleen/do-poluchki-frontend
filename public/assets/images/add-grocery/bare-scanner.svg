@@ -1,0 +1,18 @@
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Рамка сканера (4 уголка) -->
+    <path d="M6 10 L6 6 L10 6" stroke="#FF7A3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 6 L24 6 L24 10" stroke="#FF7A3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M24 20 L24 24 L20 24" stroke="#FF7A3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10 24 L6 24 L6 20" stroke="#FF7A3D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Штрихкод (3 полоски) -->
+    <rect x="11" y="12" width="1.5" height="6" rx="0.75" fill="#FF7A3D"/>
+    <rect x="14" y="12" width="2" height="6" rx="1" fill="#FF7A3D"/>
+    <rect x="17.5" y="12" width="1.5" height="6" rx="0.75" fill="#FF7A3D"/>
+
+    <!-- Луч сканирования -->
+    <line x1="9" y1="15" x2="21" y2="15" stroke="#FF7A3D" stroke-width="1.2" stroke-linecap="round" opacity="0.6">
+        <animate attributeName="y1" values="11;19;11" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="11;19;11" dur="2s" repeatCount="indefinite"/>
+    </line>
+</svg>

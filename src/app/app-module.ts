@@ -23,6 +23,7 @@ import { MonthPipe } from './pipe/month.pipe';
 import { SignedPercentPipe } from './pipe/signed.percent.pipe';
 import { TimeAgoPipe } from './pipe/time.ago.pipe';
 import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 import { MarketplacesComponent } from './component/marketplaces/marketplaces.component';
 import { MarketplaceProductExpandedCardComponent } from './component/marketplace-product-expanded-card/marketplace-product-expanded-card.component';
 import { MarketplaceProductCardComponent } from './component/marketplace-product-card/marketplace-product-card.component';
@@ -36,6 +37,8 @@ import { SplashScreenComponent } from './component/splash/splash-screen.componen
 import { ShoppingListComponent } from './component/shopping-list/shopping-list.component';
 import { AddShoppingItemSheetComponent } from './component/shopping-list/add-shopping-item-sheet/add-shopping-item-sheet.component';
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
+import { AddGroceryProductComponent } from './component/add-grocery-product/add-grocery-product.component';
+import { PriceChartComponent } from './component/add-grocery-product/price-chart/price-chart.component';
 
 const escapedApiUrl = environment.apiUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -71,6 +74,8 @@ export const httpTargetInterceptor: HttpInterceptorFn = (req, next) => {
         SplashScreenComponent,
         ShoppingListComponent,
         AddShoppingItemSheetComponent,
+        AddGroceryProductComponent,
+        PriceChartComponent,
     ],
     imports: [
         BrowserModule,
@@ -79,6 +84,7 @@ export const httpTargetInterceptor: HttpInterceptorFn = (req, next) => {
         MatDrawer,
         NgOptimizedImage,
         FormsModule,
+        ReactiveFormsModule,
         MatProgressSpinner,
         MatBottomSheetModule,
     ],
