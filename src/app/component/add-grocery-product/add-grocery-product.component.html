@@ -1,0 +1,258 @@
+<div class="add-grocery-product">
+    <div class="add-grocery-product__container">
+
+        <!-- Шапка -->
+        <header class="add-grocery-product__header">
+            <button class="add-grocery-product__back-btn" type="button" aria-label="Назад" (click)="goBack()">
+                <img src="/assets/icons/add-grocery/arrow-back.svg" alt="Назад" width="20" height="20"/>
+            </button>
+            <div class="add-grocery-product__header-title">Добавить товар</div>
+            <button class="add-grocery-product__scan-btn" type="button" aria-label="Сканировать штрихкод" (click)="onScanClick()">
+                <img src="/assets/icons/add-grocery/scan-camera.svg" alt="Сканер" width="20" height="20"/>
+            </button>
+        </header>
+
+        <!-- Поиск -->
+        <div class="add-grocery-product__search-wrap">
+            <form [formGroup]="searchForm">
+            <img class="add-grocery-product__search-icon" src="/assets/icons/add-grocery/search.svg" alt="Поиск" width="18" height="18"/>
+                <input
+                        class="add-grocery-product__search-box"
+                        type="text"
+                        placeholder="Например, «Молоко» или «Хлеб»"
+                        autocomplete="off"
+                        formControlName="query"
+                        (input)="onSearchInput()"/>
+
+            <!-- Саджесты поиска -->
+            <div class="add-grocery-product__suggestions"
+                 [class.add-grocery-product__suggestions--open]="suggestionsVisible && (suggestions.length > 0 || noResults)">
+                <ng-container *ngIf="!noResults; else noResultsTpl">
+                    <div class="add-grocery-product__suggestion-item"
+                         *ngFor="let suggestion of suggestions"
+                         (click)="selectSuggestion(suggestion)">
+                        <div class="add-grocery-product__suggestion-thumb">
+                            <img [src]="suggestion.product.photoLink" [alt]="suggestion.product.name"/>
+                        </div>
+                        <div class="add-grocery-product__suggestion-info">
+                            <div class="add-grocery-product__suggestion-name">
+                                <ng-container *ngFor="let part of suggestion.nameParts">
+                                    <mark *ngIf="part.highlighted">{{ part.text }}</mark>
+                                    <ng-container *ngIf="!part.highlighted">{{ part.text }}</ng-container>
+                                </ng-container>
+                            </div>
+                            <div class="add-grocery-product__suggestion-sub">
+                                {{ suggestion.product.manufacturer }} · {{ suggestion.product.unitCount | productUnit:suggestion.product.unit }}
+                            </div>
+                        </div>
+                    </div>
+                </ng-container>
+                <ng-template #noResultsTpl>
+                    <div class="add-grocery-product__suggestions-empty">
+                        Ничего не нашли 😔
+                        <span>Попробуйте другое название</span>
+                    </div>
+                </ng-template>
+            </div>
+            </form>
+        </div>
+
+        <!-- Контент -->
+        <div class="add-grocery-product__content">
+
+            <!-- Empty state -->
+            <div class="add-grocery-product__empty-state" *ngIf="screenState === AddGroceryProductScreenState.EMPTY">
+                <img src="/assets/images/add-grocery/empty-search.svg" alt="Начните вводить название" width="120" height="120"/>
+                <h3>Начните вводить название</h3>
+                <p>Или отсканируйте штрихкод — мы найдём товар за секунду <img ngSrc="/assets/images/add-grocery/bare-scanner.svg" alt="Сканер" width="30" height="30" /></p>
+            </div>
+
+            <!-- Loading skeleton -->
+            <div class="add-grocery-product__skeleton" *ngIf="screenState === AddGroceryProductScreenState.LOADING || searching">
+                <div class="add-grocery-product__skeleton-card">
+                    <div class="add-grocery-product__skeleton-row">
+                        <div class="add-grocery-product__skeleton-image add-grocery-product__skeleton--shimmer"></div>
+                        <div class="add-grocery-product__skeleton-lines">
+                            <div class="add-grocery-product__skeleton-line add-grocery-product__skeleton--shimmer"></div>
+                            <div class="add-grocery-product__skeleton-line add-grocery-product__skeleton--short add-grocery-product__skeleton--shimmer"></div>
+                            <div class="add-grocery-product__skeleton-line add-grocery-product__skeleton--short add-grocery-product__skeleton--shimmer"></div>
+                        </div>
+                    </div>
+                    <div class="add-grocery-product__skeleton-line add-grocery-product__skeleton--chart add-grocery-product__skeleton--shimmer"></div>
+                </div>
+            </div>
+
+            <!-- Error state -->
+            <div class="add-grocery-product__error-state" *ngIf="screenState === AddGroceryProductScreenState.ERROR">
+                <div class="add-grocery-product__error-icon">⚠️</div>
+                <h3>Не удалось загрузить товар</h3>
+                <p>Проверьте соединение и попробуйте ещё раз</p>
+                <button class="add-grocery-product__retry-btn" type="button" (click)="retryLoad()">Повторить</button>
+            </div>
+
+            <!-- Продукт -->
+            <ng-container *ngIf="screenState === AddGroceryProductScreenState.PRODUCT && details">
+
+                <!-- Карточка продукта -->
+                <div class="add-grocery-product__product-card">
+                    <div class="add-grocery-product__product-top">
+                        <div class="add-grocery-product__product-image">
+                            <img [src]="details.product.photoLink" [alt]="details.product.name"/>
+                        </div>
+                        <div class="add-grocery-product__product-info">
+                            <div class="add-grocery-product__product-name">{{ details.product.name }}</div>
+                            <div class="add-grocery-product__product-subtitle">{{ details.product.subtitle }}</div>
+                            <div class="add-grocery-product__product-tags">
+                                <span class="add-grocery-product__tag">{{ details.product.manufacturer }}</span>
+                                <span class="add-grocery-product__tag">{{ details.product.category.name }}</span>
+                                <span class="add-grocery-product__tag">{{ details.product.unitCount | productUnit:details.product.unit }}</span>
+                                <span class="add-grocery-product__tag add-grocery-product__tag--barcode">{{ details.product.barcode }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- График динамики цены -->
+                    <div class="add-grocery-product__price-chart">
+                        <div class="add-grocery-product__price-chart-header">
+                            <div class="add-grocery-product__price-chart-title">Динамика цены · 30 дней</div>
+                            <div class="add-grocery-product__price-badge" [ngClass]="trendBadgeClass">
+                                <ng-container *ngIf="details?.priceTrend === PriceTrend.DOWN">
+                                    <img ngSrc="/assets/images/add-grocery/good-price.svg" alt="trend" height="24" width="24"/>
+                                    Хорошая цена
+                                </ng-container>
+                                <ng-container *ngIf="details?.priceTrend === PriceTrend.UP">
+                                    <img ngSrc="/assets/images/add-grocery/growth-price.svg" alt="trend" height="24" width="24"/>
+                                    Цена растёт
+                                </ng-container>
+                                <ng-container *ngIf="details?.priceTrend === PriceTrend.FLET">
+                                    <img ngSrc="/assets/images/add-grocery/stable-price.svg" alt="trend" height="24" width="24"/>
+                                    Стабильно
+                                </ng-container>
+                            </div>
+                        </div>
+                        <app-price-chart
+                            [priceHistory]="details.minPriceHistory"
+                            [minPrice]="details.minPrice"
+                            [maxPrice]="details.maxMinPrice"
+                            [trend]="details.priceTrend">
+                        </app-price-chart>
+                        <div class="add-grocery-product__price-range">
+                            <span>мин · {{ details.minPrice | price }} BYN</span>
+                            <span>макс · {{ details.maxMinPrice | price }} BYN</span>
+                        </div>
+                    </div>
+
+                    <!-- Выбор количества -->
+                    <div class="add-grocery-product__quantity-block" [formGroup]="quantityForm">
+                        <div class="add-grocery-product__quantity-label">
+                            Количество
+                            <span>Выберите сколько взять</span>
+                        </div>
+                        <div class="add-grocery-product__quantity-controls">
+                            <button class="add-grocery-product__qty-btn" type="button" aria-label="Уменьшить"
+                                    [disabled]="minusDisabled" (click)="changeQty(-1)">−</button>
+                            <div class="add-grocery-product__qty-value">{{ qtyValue }}</div>
+                            <button class="add-grocery-product__qty-btn" type="button" aria-label="Увеличить"
+                                    [disabled]="plusDisabled" (click)="changeQty(1)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Цены в магазинах -->
+                <div class="add-grocery-product__section-title">
+                    <img ngSrc="/assets/images/add-grocery/shop-prices.svg" alt="Цены" width="24" height="24" /> Цены в магазинах
+                    <span class="add-grocery-product__section-hint">нажмите, чтобы увидеть адреса</span>
+                </div>
+                <div class="add-grocery-product__stores-list">
+                    <ng-container *ngFor="let shopPrice of details.shopPrices; let i = index">
+                        @let nearestShopDivisionsPrices = getNearestShopDivisionsPrices(shopPrice.shopDivision.shop.id);
+
+                        <div class="add-grocery-product__store-item" [class.add-grocery-product__store-item--expanded]="expandedShopIndex === i" (click)="toggleStore(i)">
+                            <div class="add-grocery-product__store-logo" [style.background-color]="(!shopPrice.shopDivision.shop.logo) ? storeColor(i) : ''">
+                                <img *ngIf="shopPrice.shopDivision.shop.logo" [src]="shopPrice.shopDivision.shop.logo" [alt]="shopPrice.shopDivision.shop.name" />
+                                <span *ngIf="!shopPrice.shopDivision.shop.logo">
+                                    {{ shopPrice.shopDivision.shop.name.substring(0, 2) | uppercase }}
+                                </span>
+                            </div>
+                            <div class="add-grocery-product__store-info">
+                                <div class="add-grocery-product__store-name">
+                                    {{ shopPrice.shopDivision.shop.name }}
+                                    <span class="add-grocery-product__store-best" *ngIf="i === 0">Лучшая</span>
+                                </div>
+                                <div class="add-grocery-product__store-qty">
+                                    {{ nearestShopDivisionsPrices.length }} {{ pluralizeShops(nearestShopDivisionsPrices.length) }} рядом
+                                </div>
+                            </div>
+                            <div class="add-grocery-product__store-price">
+                                <div class="add-grocery-product__store-price-value">{{ shopPrice.price | price }}</div>
+                                <div class="add-grocery-product__store-price-currency">{{ shopPrice.currency }}</div>
+                            </div>
+                            <img class="add-grocery-product__chevron"
+                                 src="/assets/icons/add-grocery/chevron-down.svg" alt="Адреса"
+                                 width="16" height="16"/>
+                        </div>
+
+                        <!-- Адреса магазинов -->
+                        <div class="add-grocery-product__nearby-list"
+                             *ngIf="expandedShopIndex === i">
+
+                            <div class="add-grocery-product__nearby-item" *ngFor="let nearby of nearestShopDivisionsPrices">
+                                <div class="add-grocery-product__nearby-address">
+                                    <div class="add-grocery-product__nearby-address-name">{{ nearby.shopDivision.address }}</div>
+                                    <div *ngIf="nearby.shopDivision.workingHours" class="add-grocery-product__nearby-address-meta">{{ nearby.shopDivision.workingHours }}</div>
+                                </div>
+                                <div class="add-grocery-product__nearby-distance">
+                                    <img src="/assets/icons/add-grocery/location-pin.svg" alt="Расстояние" width="12" height="12"/>
+                                    {{ getShopDivisionDistance(nearby.shopDivision) }}
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                </div>
+
+                <!-- Альтернативы дешевле -->
+                <div class="add-grocery-product__similar-block" *ngIf="details.alternatives.length > 0">
+                    <div class="add-grocery-product__similar-header">
+                        <div class="add-grocery-product__similar-header-icon">
+                            <img src="/assets/icons/add-grocery/alternatives.svg" alt="Альтернативы" width="14" height="14"/>
+                        </div>
+                        <div class="add-grocery-product__similar-title">Альтернативы дешевле</div>
+                        <div class="add-grocery-product__similar-sub">{{ details.alternatives.length }} шт.</div>
+                    </div>
+                    <div class="add-grocery-product__similar-item" *ngFor="let alternative of details.alternatives" (click)="loadProductDetails(alternative.product.id)">
+                        <div class="add-grocery-product__similar-thumb">
+                            <img src="/assets/icons/add-grocery/alternative-product.svg" alt="Товар" width="24" height="24"/>
+                        </div>
+                        <div class="add-grocery-product__similar-info">
+                            <div class="add-grocery-product__similar-name">{{ alternative.product.name }}</div>
+                            <div class="add-grocery-product__similar-meta">{{ alternative.product.subtitle }}</div>
+                        </div>
+                        <div class="add-grocery-product__similar-price">{{ alternative.price | price }}</div>
+                    </div>
+                </div>
+            </ng-container>
+        </div>
+
+        <!-- CTA-бар -->
+        <div class="add-grocery-product__cta-bar" *ngIf="screenState === AddGroceryProductScreenState.PRODUCT && details">
+            <div class="add-grocery-product__cta-total">
+                <div class="add-grocery-product__cta-total-label">Итого в корзину</div>
+                <div class="add-grocery-product__cta-total-value">{{ ctaTotal | price }} <span>{{ details.bestPrice?.currency }}</span></div>
+            </div>
+            <button class="add-grocery-product__cta-btn"
+                    type="button"
+                    [class.add-grocery-product__cta-btn--added]="added"
+                    [disabled]="adding"
+                    (click)="addToCart()">
+                <img src="/assets/icons/add-grocery/cart-white.svg" alt="В корзину" width="18" height="18"/>
+                <span>{{ added ? 'Добавлено' : (adding ? 'Добавляем...' : 'В корзину') }}</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Тост -->
+    <div class="add-grocery-product__toast"
+         [class.add-grocery-product__toast--show]="toastVisible">
+        {{ toastText }}
+    </div>
+</div>

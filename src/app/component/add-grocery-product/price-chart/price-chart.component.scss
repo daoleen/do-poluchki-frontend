@@ -1,0 +1,19 @@
+.price-chart__svg {
+    width: 100%;
+    height: 60px;
+    display: block;
+}
+
+.price-chart__line {
+    stroke: #FF7A3D;
+    stroke-width: 2;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.price-chart__point {
+    fill: #FF7A3D;
+    stroke: #fff;
+    stroke-width: 2;
+}

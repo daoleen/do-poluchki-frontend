@@ -56,20 +56,20 @@ export class RewardService {
         const content: Array<PriceCollectorReward> = [
             new PriceCollectorReward(
                 PriceCollectMethodType.PHOTO_CHECK,
-                new ShopDivision(1, new Shop(1, 'Евроопт', 'evroopt.svg'), 'пр. Дзержинского 21Б'),
+                new ShopDivision(1, new Shop(1, 'Евроопт', 'evroopt.svg'), 'пр. Дзержинского 21Б', '07:00–23:00'),
                 null, 8, '/assets/images/collector/history-check.svg', 6,
                 new Date(new Date().getTime() - 5 * 3600 * 1000)
             ),
             new PriceCollectorReward(
                 PriceCollectMethodType.PHOTO_PRICE_TAG,
-                new ShopDivision(1, new Shop(1, 'Гиппо', 'evroopt.svg'), 'Уручье 17'),
+                new ShopDivision(1, new Shop(1, 'Гиппо', 'evroopt.svg'), 'Уручье 17', '07:00–22:00'),
                 new GroceryProduct(2, 123213213123, 'Молоко «Савушкин» 3.2%', ShopService.AVAILABLE_PRODUCT_CATEGORIES[0], '', '', ProductUnit.MILLILITER, 1000, '', new Date()),
                 1, '/assets/images/collector/history-milk.svg', 7,
                 new Date(new Date().getTime() - 17 * 3600 * 1000)
             ),
             new PriceCollectorReward(
                 PriceCollectMethodType.PHOTO_PRICE_TAG,
-                new ShopDivision(1, new Shop(1, 'Копеечка', 'evroopt.svg'), 'Уручье 17'),
+                new ShopDivision(1, new Shop(1, 'Копеечка', 'evroopt.svg'), 'Уручье 17', '09:00–11:00'),
                 new GroceryProduct(2, 123213213123, 'Хлеб «Нарочанский»', ShopService.AVAILABLE_PRODUCT_CATEGORIES[3], '', '', ProductUnit.MILLILITER, 1000, '', new Date()),
                 1, '/assets/images/collector/history-bread.svg', 4,
                 new Date(new Date().getTime() - 57 * 3600 * 1000)

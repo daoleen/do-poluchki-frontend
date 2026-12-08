@@ -1,0 +1,11 @@
+<svg class="price-chart__svg" viewBox="0 0 300 60" preserveAspectRatio="none">
+    <defs>
+        <linearGradient id="priceChartGradient" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#FF7A3D" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#FF7A3D" stop-opacity="0"/>
+        </linearGradient>
+    </defs>
+    <path class="price-chart__area" [attr.d]="areaPath" fill="url(#priceChartGradient)"/>
+    <path class="price-chart__line" [attr.d]="linePath"/>
+    <circle class="price-chart__point" [attr.cx]="lastPoint.x" [attr.cy]="lastPoint.y" r="4"/>
+</svg>
