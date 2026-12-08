@@ -1,0 +1,47 @@
+<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Тень под машиной -->
+    <ellipse cx="24" cy="40" rx="18" ry="3" fill="#000000" fill-opacity="0.08"/>
+
+    <!-- Кузов машины (нижняя часть) -->
+    <path d="M6 28C6 27 7 26 8 26H40C41 26 42 27 42 28V34C42 35 41 36 40 36H8C7 36 6 35 6 34V28Z" fill="#2196F3" stroke="#1976D2" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <!-- Крыша и окна -->
+    <path d="M12 26L16 18C17 16 18 15 20 15H28C30 15 31 16 32 18L36 26" fill="#BBDEFB" stroke="#1976D2" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <!-- Разделитель между окнами -->
+    <line x1="24" y1="15" x2="24" y2="26" stroke="#1976D2" stroke-width="1.5"/>
+
+    <!-- Переднее окно -->
+    <path d="M24 16L27 18C28 19 28 20 28 21V26H24V16Z" fill="#E3F2FD" stroke="#1976D2" stroke-width="1" stroke-linejoin="round"/>
+
+    <!-- Заднее окно -->
+    <path d="M24 16L21 18C20 19 20 20 20 21V26H24V16Z" fill="#E3F2FD" stroke="#1976D2" stroke-width="1" stroke-linejoin="round"/>
+
+    <!-- Передняя фара -->
+    <path d="M40 28C41 28 42 29 42 30V31C42 31.5 41.5 32 41 32H40V28Z" fill="#FFEB3B" stroke="#FBC02D" stroke-width="1" stroke-linejoin="round"/>
+
+    <!-- Задняя фара -->
+    <path d="M8 28C7 28 6 29 6 30V31C6 31.5 6.5 32 7 32H8V28Z" fill="#FF5252" stroke="#D32F2F" stroke-width="1" stroke-linejoin="round"/>
+
+    <!-- Передний бампер -->
+    <path d="M40 32C41 32 42 33 42 34C42 35 41 36 40 36" stroke="#1976D2" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Задний бампер -->
+    <path d="M8 32C7 32 6 33 6 34C6 35 7 36 8 36" stroke="#1976D2" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Переднее колесо -->
+    <circle cx="34" cy="36" r="4" fill="#424242" stroke="#212121" stroke-width="1.5"/>
+    <circle cx="34" cy="36" r="2" fill="#757575"/>
+    <circle cx="34" cy="36" r="0.8" fill="#BDBDBD"/>
+
+    <!-- Заднее колесо -->
+    <circle cx="14" cy="36" r="4" fill="#424242" stroke="#212121" stroke-width="1.5"/>
+    <circle cx="14" cy="36" r="2" fill="#757575"/>
+    <circle cx="14" cy="36" r="0.8" fill="#BDBDBD"/>
+
+    <!-- Линия кузова -->
+    <line x1="8" y1="30" x2="40" y2="30" stroke="#1976D2" stroke-width="0.8" stroke-opacity="0.5"/>
+
+    <!-- Ручка двери -->
+    <line x1="22" y1="29" x2="26" y2="29" stroke="#1976D2" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

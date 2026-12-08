@@ -39,6 +39,7 @@ import { AddShoppingItemSheetComponent } from './component/shopping-list/add-sho
 import { MatBottomSheetModule } from '@angular/material/bottom-sheet';
 import { AddGroceryProductComponent } from './component/add-grocery-product/add-grocery-product.component';
 import { PriceChartComponent } from './component/add-grocery-product/price-chart/price-chart.component';
+import { ProductCartSettingsComponent } from './component/product-cart-settings/product-cart-settings.component';
 
 const escapedApiUrl = environment.apiUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -76,6 +77,7 @@ export const httpTargetInterceptor: HttpInterceptorFn = (req, next) => {
         AddShoppingItemSheetComponent,
         AddGroceryProductComponent,
         PriceChartComponent,
+        ProductCartSettingsComponent,
     ],
     imports: [
         BrowserModule,
