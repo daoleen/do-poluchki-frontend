@@ -8,6 +8,7 @@ import { ProductCartComponent } from './component/product-cart/product-cart.comp
 import { CollectorModule } from './component/collector/collector-module';
 import { ShoppingListComponent } from './component/shopping-list/shopping-list.component';
 import { AddGroceryProductComponent } from './component/add-grocery-product/add-grocery-product.component';
+import { ProductCartSettingsComponent } from './component/product-cart-settings/product-cart-settings.component';
 
 
 const routes: Routes = [
@@ -33,6 +34,11 @@ const routes: Routes = [
     {
         path: 'cart/add',
         component: AddGroceryProductComponent,
+        canActivate: [UserGuard]
+    },
+    {
+        path: 'cart/settings',
+        component: ProductCartSettingsComponent,
         canActivate: [UserGuard]
     },
     {

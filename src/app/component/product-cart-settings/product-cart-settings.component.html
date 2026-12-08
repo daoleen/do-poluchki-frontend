@@ -1,0 +1,252 @@
+<div class="pcs">
+
+    <!-- Состояние загрузки -->
+    <div *ngIf="isLoading" class="pcs-loading">
+        <div class="pcs-skeleton pcs-skeleton--header"></div>
+        <div class="pcs-skeleton pcs-skeleton--card" *ngFor="let placeholder of [1, 2, 3, 4, 5]"></div>
+    </div>
+
+    <ng-container *ngIf="!isLoading && settings">
+
+        <!-- Header -->
+        <div class="pcs-header">
+            <button routerLink="/cart" class="pcs-header-back" type="button" aria-label="Назад">
+                <img src="/assets/icons/cart-settings/back-arrow.svg" alt="Назад"/>
+            </button>
+            <div class="pcs-header-title">Настройки поиска</div>
+            <button class="pcs-header-reset" type="button" (click)="onResetClicked()">Сбросить</button>
+        </div>
+
+        <!-- Content -->
+        <div class="pcs-content">
+
+            <!-- Район поиска -->
+            <div class="pcs-section">
+                <div class="pcs-section-title">⚐ Район поиска</div>
+                <div class="pcs-card pcs-map-container">
+                    <div class="pcs-toggle-row">
+                        <div>
+                            <div class="pcs-toggle-row-text">Искать только в районе</div>
+                            <div class="pcs-toggle-row-sub">Ограничить поиск ближайшими магазинами</div>
+                        </div>
+                        <label class="pcs-toggle">
+                            <input type="checkbox" [checked]="settings.location != null" (change)="onToggleLocation()">
+                            <span class="pcs-toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="pcs-map-placeholder" *ngIf="settings.location != null">
+                        <div class="pcs-map-label">{{ locationLabel }}</div>
+                        <button class="pcs-geo-btn" [class.active]="geoDetecting" type="button" title="Моё местоположение"
+                            (click)="detectLocation(); $event.stopPropagation()">
+                            <img src="/assets/icons/cart-settings/geo.svg" alt="Моё местоположение"/>
+                        </button>
+                    </div>
+
+                    <div class="pcs-info-message" *ngIf="!settings.location">
+                        <p>🔍 <strong>Поиск по всем магазинам</strong> — будем искать лучшие цены без ограничения по району. Маршрут может быть длиннее, но экономия максимальная!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Оптимизация маршрута -->
+            <div class="pcs-section">
+                <div class="pcs-section-title">⚖ Оптимизация маршрута</div>
+                <div class="pcs-card">
+                    <div class="pcs-toggle-row">
+                        <div>
+                            <div class="pcs-toggle-row-text">Лимит магазинов</div>
+                            <div class="pcs-toggle-row-sub">Ограничить количество точек в маршруте</div>
+                        </div>
+                        <label class="pcs-toggle">
+                            <input type="checkbox" [checked]="settings.maxShopsCount != null" (change)="onToggleMaxShopsCount()">
+                            <span class="pcs-toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="pcs-limit-control" *ngIf="settings.maxShopsCount">
+                        <button class="pcs-limit-btn" type="button" (click)="settings.maxShopsCount = settings.maxShopsCount - 1"
+                                [disabled]="settings.maxShopsCount <= 1">−</button>
+                        <div class="pcs-limit-value pcs-pulse">
+                            <div class="pcs-limit-number">{{ settings.maxShopsCount }}</div>
+                            <div class="pcs-limit-unit">магазина</div>
+                        </div>
+                        <button class="pcs-limit-btn" type="button" (click)="settings.maxShopsCount = settings.maxShopsCount + 1"
+                            [disabled]="settings.maxShopsCount >= 99">+</button>
+                    </div>
+
+                    <div class="pcs-info-message" *ngIf="!settings.maxShopsCount">
+                        <p>🛒 <strong>Без лимита магазинов</strong> — будем искать лучшие цены во всех магазинах, даже если маршрут будет длинным. Максимальная экономия!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Бюджет времени -->
+            <div class="pcs-section">
+                <div class="pcs-section-title">⏱️ Бюджет времени</div>
+                <div class="pcs-card">
+                    <div class="pcs-time-header pcs-toggle-row pcs-toggle-row--no-border">
+                        <div class="pcs-time-header-info">
+                            <h3 class="pcs-card-title">Максимум на шопинг</h3>
+                            <div class="pcs-card-sub">Ограничить время на поход по магазинам</div>
+                        </div>
+                        <div *ngIf="settings.maxShoppingTimeMinutes" class="pcs-time-value">{{ settings.maxShoppingTimeMinutes }} мин</div>
+                        <label class="pcs-toggle">
+                            <input type="checkbox" [checked]="settings.maxShoppingTimeMinutes" (change)="onToggleMaxShoppingTimeMinutes()">
+                            <span class="pcs-toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="pcs-time-slider-container" *ngIf="settings.maxShoppingTimeMinutes">
+                        <input type="range" class="pcs-time-slider" [min]="10" [max]="180"
+                            [step]="5" [(ngModel)]="settings.maxShoppingTimeMinutes" />
+                        <div class="pcs-time-labels">
+                            <span>10 мин</span>
+                            <span>1 час</span>
+                            <span>1.5 ч</span>
+                        </div>
+                    </div>
+
+                    <div class="pcs-info-message" *ngIf="!settings.maxShoppingTimeMinutes">
+                        <p>⏱️ <strong>Без ограничения времени</strong> — будем искать максимальную выгоду, даже если маршрут займёт больше времени. Экономия важнее!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Способ передвижения -->
+            <div class="pcs-section">
+                <div class="pcs-section-title">⚓ Способ передвижения</div>
+                <div class="pcs-card">
+                    <div class="pcs-toggle-row">
+                        <div>
+                            <div class="pcs-toggle-row-text">Учитывать способ передвижения</div>
+                            <div class="pcs-toggle-row-sub">Подобрать маршрут под выбранный транспорт</div>
+                        </div>
+                        <label class="pcs-toggle">
+                            <input type="checkbox" [checked]="settings.transportationMode != null"
+                                (change)="onToggleTransportationMode()">
+                            <span class="pcs-toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="pcs-transport-options" *ngIf="settings.transportationMode">
+                        <button class="pcs-transport-btn" type="button"
+                                [class.active]="settings.transportationMode === TransportationMode.WALK"
+                                (click)="selectTransportationMode(TransportationMode.WALK)"
+                        >
+                            <img src="/assets/icons/cart-settings/transport-walk.svg" alt="Пешком" />
+                            <div class="pcs-transport-label">Пешком</div>
+                        </button>
+
+                        <button class="pcs-transport-btn" type="button"
+                                [class.active]="settings.transportationMode === TransportationMode.BIKE"
+                                (click)="selectTransportationMode(TransportationMode.BIKE)"
+                        >
+                            <img src="/assets/icons/cart-settings/transport-bike.svg" alt="Вело" />
+                            <div class="pcs-transport-label">Вело</div>
+                        </button>
+
+                        <button class="pcs-transport-btn" type="button"
+                                [class.active]="settings.transportationMode === TransportationMode.CAR"
+                                (click)="selectTransportationMode(TransportationMode.CAR)"
+                        >
+                            <img src="/assets/icons/cart-settings/transport-car.svg" alt="Авто" />
+                            <div class="pcs-transport-label">Авто</div>
+                        </button>
+
+                        <button class="pcs-transport-btn" type="button"
+                                [class.active]="settings.transportationMode === TransportationMode.BUS"
+                                (click)="selectTransportationMode(TransportationMode.BUS)"
+                        >
+                            <img src="/assets/icons/cart-settings/transport-bus.svg" alt="Транспорт" />
+                            <div class="pcs-transport-label">Транспорт</div>
+                        </button>
+                    </div>
+
+                    <div class="pcs-info-message" *ngIf="!settings.transportationMode">
+                        <p>🚗 <strong>Без ограничения по транспорту</strong> — подберём любой удобный способ добраться. Главное — максимальная выгода!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Минимальная выгода -->
+            <div class="pcs-section">
+                <div class="pcs-section-title">⚛ Минимальная выгода</div>
+                <div class="pcs-card">
+                    <div class="pcs-savings-header pcs-toggle-row pcs-toggle-row--no-border">
+                        <div class="pcs-savings-header-info">
+                            <h3 class="pcs-card-title">Порог экономии</h3>
+                            <div class="pcs-card-sub">Минимальная выгода для добавления магазина</div>
+                        </div>
+                        <label class="pcs-toggle">
+                            <input type="checkbox" [checked]="settings.minDiscountAmountForAdditionalShop" (change)="onToggleMinDiscountAmountForAdditionalShop()">
+                            <span class="pcs-toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="pcs-savings-control" *ngIf="settings.minDiscountAmountForAdditionalShop">
+                        <input type="number" class="pcs-savings-input" [(ngModel)]="settings.minDiscountAmountForAdditionalShop"
+                            [step]="0.10" [min]="0.05" [max]="1000000000" />
+                        <span class="pcs-savings-suffix">BYN</span>
+                    </div>
+<!--                    <div class="pcs-savings-error-text" *ngIf="savingsError">Введите корректное значение от 0 до 50 BYN</div>-->
+
+                    <div class="pcs-info-message" *ngIf="!settings.minDiscountAmountForAdditionalShop">
+                        <p>💡 <strong>Без порога экономии</strong> — будем предлагать каждый магазин, где есть хоть какая-то выгода. Даже 10 копеек имеют значение!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Предпочитаемые сети -->
+            <div class="pcs-section">
+                <div class="pcs-section-title">⚚ Предпочитаемые сети</div>
+                <div class="pcs-card">
+                    <div class="pcs-toggle-row">
+                        <div>
+                            <div class="pcs-toggle-row-text">Учитывать предпочтения</div>
+                            <div class="pcs-toggle-row-sub">Выбирать только любимые магазины</div>
+                        </div>
+                        <label class="pcs-toggle">
+                            <input type="checkbox" [checked]="settings.excludedShopIds" (change)="onToggleExcludedShopIds()">
+                            <span class="pcs-toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="pcs-store-list" *ngIf="settings.excludedShopIds">
+                        <div class="pcs-store-item" *ngFor="let shop of availableShops; let i = index">
+                            <div class="pcs-store-info">
+                                <div class="pcs-store-icon" [style.background]="hasShopLogo(shop) ? 'transparent' : getShopIconBackground(i)">
+                                    <img *ngIf="hasShopLogo(shop)" [src]="shop.logo" [alt]="shop.name"/>
+                                    <span *ngIf="!hasShopLogo(shop)" class="pcs-store-letter">{{ getShopLetter(shop) }}</span>
+                                </div>
+                                <div>
+                                    <div class="pcs-store-name">{{ shop.name }}</div>
+                                    <div class="pcs-store-desc">{{ getShopSubtitle(shop) }}</div>
+                                </div>
+                            </div>
+                            <label class="pcs-toggle">
+                                <input type="checkbox" [checked]="!isShopExcluded(shop)" (change)="onShopPreferenceChanged(shop, $event)">
+                                <span class="pcs-toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="pcs-info-message" *ngIf="!settings.excludedShopIds">
+                        <p>⭐ <strong>Все магазины равнозначны</strong> — будем выбирать только по цене, без предпочтений. Лучшая цена wins!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Save Button -->
+        <div class="pcs-save-section">
+            <button class="pcs-save-btn" [class.saved]="saving" type="button" [disabled]="saving" (click)="onSaveClicked()">
+                <img class="pcs-save-icon" src="/assets/icons/cart-settings/save.svg" alt=""/>
+                <span>{{ saveButtonText }}</span>
+            </button>
+        </div>
+
+        <!-- Toast -->
+        <div class="pcs-toast" [class.show]="toastVisible">{{ toastMessage }}</div>
+    </ng-container>
+</div>

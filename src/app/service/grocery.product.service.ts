@@ -1,5 +1,5 @@
 import { Service } from '@angular/core';
-import { Observable, timer } from 'rxjs';
+import { Observable, of, timer } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { GroceryProduct } from '../domain/grocery.product';
 import { ProductUnit } from '../enums/product.unit';
@@ -8,6 +8,9 @@ import { ShopService } from './shop.service';
 import { GroceryShopProduct } from '../domain/grocery.shop.product';
 import { GroceryProductFullDetails } from '../domain/grocery.product.full.details';
 import { GroceryProductShopDivisionPrice } from '../domain/grocery.product.shop.division.price';
+import { ProductCartSettings } from '../domain/product.cart.settings';
+import { Location } from '../domain/location';
+import { TransportationMode } from '../enums/transportation.mode';
 
 
 /**
@@ -48,7 +51,7 @@ export class GroceryProductService {
     ];
 
 
-    private static readonly AVAILABLE_GROCERY_PRODUCT_FULL_DETAILS: Array<GroceryProductFullDetails> = [
+    public static readonly AVAILABLE_GROCERY_PRODUCT_FULL_DETAILS: Array<GroceryProductFullDetails> = [
         new GroceryProductFullDetails(
             GroceryProductService.AVAILABLE_GROCERY_PRODUCTS[0],
             [GroceryProductService.AVAILABLE_PRODUCT_SHOP_DIVISION_PRICES[0], GroceryProductService.AVAILABLE_PRODUCT_SHOP_DIVISION_PRICES[1]],
@@ -63,6 +66,22 @@ export class GroceryProductService {
             GroceryProductService.AVAILABLE_GROCERY_SHOP_PRODUCTS
         ),
     ];
+
+
+    public static PRODUCT_CART_SETTINGS: ProductCartSettings = new ProductCartSettings(new Location(123, 345),
+        3, 75, TransportationMode.BIKE, 0.5,
+        [ShopService.AVAILABLE_SHOPS[1].id]);
+
+
+    getProductCartSettings(): Observable<ProductCartSettings> {
+        return of(GroceryProductService.PRODUCT_CART_SETTINGS);
+    }
+
+
+    updateProductCartSettings(settings: ProductCartSettings): Observable<any> {
+        console.log(settings);
+        return of({});
+    }
 
 
     /**

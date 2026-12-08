@@ -1,0 +1,81 @@
+<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Тень под автобусом -->
+    <ellipse cx="24" cy="41" rx="19" ry="2.5" fill="#000000" fill-opacity="0.08"/>
+
+    <!-- Дорога -->
+    <line x1="4" y1="40" x2="44" y2="40" stroke="#BDBDBD" stroke-width="1" stroke-dasharray="3 2"/>
+
+    <!-- Основной корпус автобуса -->
+    <rect x="6" y="14" width="36" height="20" rx="3" fill="#FFC107" stroke="#F57F17" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <!-- Верхняя полоса корпуса -->
+    <rect x="6" y="14" width="36" height="4" rx="3" fill="#FFD54F" stroke="#F57F17" stroke-width="1" stroke-linejoin="round"/>
+
+    <!-- Табло маршрута -->
+    <rect x="10" y="15" width="8" height="3" rx="1" fill="#FFF9C4" stroke="#FBC02D" stroke-width="0.8"/>
+    <text x="14" y="17.5" font-size="2.5" font-weight="bold" fill="#E65100" text-anchor="middle" font-family="Arial">42</text>
+
+    <!-- Окна (3 штуки) -->
+    <rect x="19" y="17" width="6" height="7" rx="1" fill="#FFF8E1" stroke="#F57F17" stroke-width="1" stroke-linejoin="round"/>
+    <rect x="26" y="17" width="6" height="7" rx="1" fill="#FFF8E1" stroke="#F57F17" stroke-width="1" stroke-linejoin="round"/>
+    <rect x="33" y="17" width="6" height="7" rx="1" fill="#FFF8E1" stroke="#F57F17" stroke-width="1" stroke-linejoin="round"/>
+
+    <!-- Блик на окнах -->
+    <line x1="20" y1="18" x2="20" y2="22" stroke="#FFE082" stroke-width="0.8" stroke-linecap="round"/>
+    <line x1="27" y1="18" x2="27" y2="22" stroke="#FFE082" stroke-width="0.8" stroke-linecap="round"/>
+    <line x1="34" y1="18" x2="34" y2="22" stroke="#FFE082" stroke-width="0.8" stroke-linecap="round"/>
+
+    <!-- Двери (спереди) -->
+    <rect x="8" y="17" width="5" height="12" rx="1" fill="#FFECB3" stroke="#F57F17" stroke-width="1" stroke-linejoin="round"/>
+    <line x1="10.5" y1="17" x2="10.5" y2="29" stroke="#F57F17" stroke-width="0.8"/>
+    <circle cx="11.5" cy="23" r="0.6" fill="#F57F17"/>
+
+    <!-- Заднее окно водителя -->
+    <rect x="38" y="17" width="2" height="7" rx="0.5" fill="#FFF8E1" stroke="#F57F17" stroke-width="0.8"/>
+
+    <!-- Нижняя полоса корпуса -->
+    <rect x="6" y="28" width="36" height="6" rx="1" fill="#FFB300" stroke="#F57F17" stroke-width="1" stroke-linejoin="round"/>
+
+    <!-- Вентиляционная решётка сзади -->
+    <line x1="39" y1="30" x2="41" y2="30" stroke="#E65100" stroke-width="0.8" stroke-linecap="round"/>
+    <line x1="39" y1="31.5" x2="41" y2="31.5" stroke="#E65100" stroke-width="0.8" stroke-linecap="round"/>
+    <line x1="39" y1="33" x2="41" y2="33" stroke="#E65100" stroke-width="0.8" stroke-linecap="round"/>
+
+    <!-- Передняя фара -->
+    <rect x="4" y="29" width="2" height="3" rx="0.5" fill="#FFEB3B" stroke="#FBC02D" stroke-width="0.8"/>
+    <circle cx="5" cy="30.5" r="0.5" fill="#FFF9C4"/>
+
+    <!-- Задняя фара -->
+    <rect x="42" y="29" width="2" height="3" rx="0.5" fill="#FF5252" stroke="#D32F2F" stroke-width="0.8"/>
+    <circle cx="43" cy="30.5" r="0.5" fill="#FFCDD2"/>
+
+    <!-- Передний бампер -->
+    <rect x="4" y="32" width="3" height="2" rx="1" fill="#E65100"/>
+
+    <!-- Задний бампер -->
+    <rect x="41" y="32" width="3" height="2" rx="1" fill="#E65100"/>
+
+    <!-- Переднее колесо -->
+    <circle cx="14" cy="36" r="4.5" fill="#424242" stroke="#212121" stroke-width="1.5"/>
+    <circle cx="14" cy="36" r="2.5" fill="#757575"/>
+    <circle cx="14" cy="36" r="1" fill="#BDBDBD"/>
+    <circle cx="14" cy="36" r="0.4" fill="#E0E0E0"/>
+    <!-- Спицы колеса -->
+    <line x1="14" y1="33.5" x2="14" y2="38.5" stroke="#616161" stroke-width="0.5"/>
+    <line x1="11.5" y1="36" x2="16.5" y2="36" stroke="#616161" stroke-width="0.5"/>
+
+    <!-- Заднее колесо -->
+    <circle cx="34" cy="36" r="4.5" fill="#424242" stroke="#212121" stroke-width="1.5"/>
+    <circle cx="34" cy="36" r="2.5" fill="#757575"/>
+    <circle cx="34" cy="36" r="1" fill="#BDBDBD"/>
+    <circle cx="34" cy="36" r="0.4" fill="#E0E0E0"/>
+    <!-- Спицы колеса -->
+    <line x1="34" y1="33.5" x2="34" y2="38.5" stroke="#616161" stroke-width="0.5"/>
+    <line x1="31.5" y1="36" x2="36.5" y2="36" stroke="#616161" stroke-width="0.5"/>
+
+    <!-- Крыша (кондиционер/вентиляция) -->
+    <rect x="20" y="12" width="8" height="2" rx="1" fill="#FFE082" stroke="#F57F17" stroke-width="0.8"/>
+    <line x1="22" y1="12" x2="22" y2="14" stroke="#F57F17" stroke-width="0.5"/>
+    <line x1="24" y1="12" x2="24" y2="14" stroke="#F57F17" stroke-width="0.5"/>
+    <line x1="26" y1="12" x2="26" y2="14" stroke="#F57F17" stroke-width="0.5"/>
+</svg>

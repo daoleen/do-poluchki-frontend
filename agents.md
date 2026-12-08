@@ -14,6 +14,7 @@
 - **[Экран добавления товара (DP-10)](docs/add-grocery-product-page.md)** — документация по структуре экрана добавления продукта в корзину (`AddGroceryProductComponent`, `PriceChartComponent`, `GroceryProductService`, RxJS + Reactive Forms, саджесты поиска, история цен, альтернативы, маршрут `/cart/add`).
 - **[Экран предзагрузки (DP-5)](docs/splash-screen.md)** — документация по SplashScreen (`SplashScreenComponent`, `SplashScreenService`, тайминги показа, ассеты, дисклеймер).
 - **[Охотник за ценами (DP-12), загрузка фото (DP-13) и экран результата (DP-14)](docs/collector-page.md)** — документация по структуре экрана «Охотник за ценами» (`CollectorHunterComponent`), модальному экрану загрузки фото (`UploadPriceComponent`) и экрану результата распознавания (`OcrRecognitionResultComponent`).
+- **[Настройки поиска (DP-11)](docs/product-cart-settings-page.md)** — документация по странице настроек оптимизации корзины (`ProductCartSettingsComponent`, модель `ProductCartSettings`, расширения, маршрут `/cart/settings`).
 
 ## ⚠️ Режим реализации задач
 - **Без тестов**: На данный момент тесты не пишем и не проверяем при реализации новых задач.
